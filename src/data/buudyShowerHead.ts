@@ -5,17 +5,15 @@ export const SHOWER_HEAD_ID = "buudy-shower-head";
 const slug = SHOWER_HEAD_ID;
 
 export const showerHeadAsset = (filename: string) => productAsset(filename, slug);
+export const kiierrAsset = (id: string) => `/images/products/shower-head/kiierr/${id}.webp`;
 
 const gallery: ProductImage[] = [
-  { src: showerHeadAsset("01-chrome-hero.webp"), alt: "Buudy Filtered Showerhead in polished chrome, seen at an angle" },
-  { src: showerHeadAsset("02-installed.webp"), alt: "Round Buudy Filtered Showerhead fitted to a fixed chrome wall arm" },
-  { src: showerHeadAsset("10-filtration-infographic.webp"), alt: "20-stage filtration with a replaceable cartridge, shown beside the chrome filtered showerhead" },
-  { src: showerHeadAsset("03-running-spray.webp"), alt: "Water flowing from the filtered showerhead against dark grey tile" },
-  { src: showerHeadAsset("11-dimensions-infographic.webp"), alt: "Filtered showerhead dimensions: 152 mm diameter and 131 mm depth" },
-  { src: showerHeadAsset("12-fitting-infographic.webp"), alt: "G 1/2 connection at the joint between the head and fixed shower arm" },
-  { src: showerHeadAsset("04-spray-face.webp"), alt: "Straight-on view of the circular silver spray face" },
-  { src: showerHeadAsset("05-side-profile.webp"), alt: "Side view of the chrome cartridge housing and stepped fitting" },
-  { src: showerHeadAsset("06-head-and-cartridge.webp"), alt: "The filtered showerhead and its removable filter cartridge shown separately" },
+  { src: kiierrAsset("bdca26d4-46a2-41ef-95a4-71d8a34df401"), alt: "Buudy Filtered Showerhead in polished chrome finish, front angle" },
+  { src: kiierrAsset("6573e93e-bd54-47b8-b70d-352d76f97e5e"), alt: "Buudy Filtered Showerhead fitted to fixed wall shower arm in modern bathroom" },
+  { src: kiierrAsset("3f63e004-39cb-45cf-9afd-9abe90170997"), alt: "Running water stream from Buudy Filtered Showerhead against dark tile" },
+  { src: kiierrAsset("22c0d46d-acb7-47b8-b721-6aa6d69e8ccb"), alt: "Hand holding Buudy Filtered Showerhead showing 152 mm micro-nozzle spray face" },
+  { src: kiierrAsset("db515249-d30d-424c-b486-39418c7a7021"), alt: "20-stage replaceable filtration cartridge cutaway exploded view" },
+  { src: kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62"), alt: "Buudy Filtered Showerhead Black Friday bundle with extra cartridges and Teflon tape" },
 ];
 
 export const buudyShowerHead = {
@@ -25,14 +23,14 @@ export const buudyShowerHead = {
   status: "Black Friday bundle",
   priceCents: 14900,
   compareAtCents: 29900,
-  rating: 4.9,
+  rating: 4.8,
   reviewCount: 2643,
-  description: "A fixed, polished-chrome filtered showerhead with a 152 mm spray face and a replaceable filter cartridge.",
+  description: "A fixed, polished-chrome 20-stage filtered showerhead with a 152 mm spray face and replaceable filter cartridge.",
   gallery,
   hero: gallery[0],
 };
 
-export const showerHeadBundleDescription = "Filtered showerhead with its filter, plus 2 extra filters.";
+export const showerHeadBundleDescription = "Filtered showerhead with its 20-stage filter, plus 2 extra replacement filters (3 cartridges in total — 9 months of pure water).";
 
 export const showerHeadCartProduct: Product = {
   ...buudyShowerHead,
@@ -45,17 +43,20 @@ export const showerHeadCartProduct: Product = {
   seoTitle: buudyShowerHead.name,
   seoDescription: buudyShowerHead.description,
   currency: "GBP",
-  rating: 4.9,
+  rating: 4.8,
   reviewCount: 2643,
   customerCount: "2,600+",
   promoCode: "",
   promoLabel: "",
-  cartImage: showerHeadAsset("13-black-friday-bundle.webp"),
+  cartImage: kiierrAsset("bdca26d4-46a2-41ef-95a4-71d8a34df401"),
   gifts: [],
   specs: [],
   included: [
-    { quantity: "1", label: "Filtered showerhead with filter" },
-    { quantity: "2", label: "Replacement filters" },
+    { quantity: "1", label: "Buudy Filtered Showerhead (polished chrome, 152 mm face)" },
+    { quantity: "1", label: "20-Stage Filter Cartridge (pre-installed inside head)" },
+    { quantity: "2", label: "Extra Replacement Filter Cartridges (3 filters total)" },
+    { quantity: "1", label: "Roll of Teflon Thread-Seal Tape" },
+    { quantity: "1", label: "Rubber O-Ring Flow Seal" },
   ],
   highlights: [],
   faqs: [],

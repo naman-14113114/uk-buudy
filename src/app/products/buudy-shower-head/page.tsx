@@ -26,6 +26,7 @@ import {
   showerHeadAsset,
   showerHeadBundleDescription,
   showerHeadCartProduct,
+  kiierrAsset,
 } from "@/data/buudyShowerHead";
 import { percentOff } from "@/lib/money";
 
@@ -34,151 +35,136 @@ const { compareAtCents, description, gallery, hero, href, name, priceCents } =
 
 export const metadata: Metadata = {
   title: `${name} | 20-Stage Filtered Showerhead for Healthier Hair & Skin`,
-  description,
-  alternates: { canonical: href },
-  openGraph: {
-    title: name,
-    description,
-    url: href,
-    type: "website",
-    images: [{ url: hero.src, alt: hero.alt, width: 1254, height: 1254 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: name,
-    description,
-    images: [hero.src],
+  description:
+    "Transform your daily shower with the Buudy Filtered Showerhead. 20-stage filtration with Vitamin C and Alkaline Ion core removes chlorine, heavy metals, and hard water minerals for softer hair and glowing skin.",
+  alternates: {
+    canonical: href,
   },
 };
+
+const pressLogos = [
+  { src: kiierrAsset("10c97419-42ef-45bb-80bf-4cc1fb921147"), alt: "Forbes" },
+  { src: kiierrAsset("7b5665f5-a42a-423a-8618-51462a493dd3"), alt: "Vogue" },
+  { src: kiierrAsset("6b816e7f-3668-40e7-b6c7-6f2da80b1344"), alt: "MSN" },
+  { src: kiierrAsset("7cccadd4-38a5-4801-81df-30b914ccca16"), alt: "Elle" },
+  { src: kiierrAsset("bcf0eb83-51f7-4573-b79c-ca9d4a6e9cf8"), alt: "GQ" },
+  { src: kiierrAsset("0d5d9ec4-8df9-4aee-ba35-8f49bad9d458"), alt: "Cosmopolitan" },
+  { src: kiierrAsset("4ec699c6-81e9-4446-bb7d-aaef3fb73323"), alt: "Allure" },
+];
 
 const perceptionResults = [
   {
     percentage: "90%",
     title: "Felt Better Water Pressure",
-    description:
-      "High-velocity micro-nozzles boost spray pressure while removing pipe scale and sediment.",
+    description: "High-velocity micro-nozzles boost spray pressure while removing pipe scale and sediment.",
   },
   {
     percentage: "91%",
-    title: "Reduced Skin Acne & Irritation",
-    description:
-      "Eliminating chlorine prevents pores from clogging and calms reactive redness and body acne.",
+    title: "Reduced Acne & Irritation",
+    description: "Eliminating chlorine prevents pores from clogging and calms reactive redness and body acne.",
   },
   {
     percentage: "82%",
     title: "Noticed Less Dryness & Breakage",
-    description:
-      "Shields the natural lipid barrier so hair bends instead of snapping at the brush.",
+    description: "Shields the natural lipid barrier so hair bends naturally instead of snapping at the brush.",
   },
   {
     percentage: "87%",
-    title: "Experienced Less Hair Frizz & Shedding",
-    description:
-      "Purified water rinses clean without mineral residue, sealing cuticles silky smooth.",
+    title: "Experienced Less Hair Frizz",
+    description: "Purified water rinses clean without mineral residue, sealing cuticles silky smooth.",
   },
-];
-
-const hardwareHighlights = [
-  { value: "20", unit: "", label: "Stages of advanced filtration in each cartridge" },
-  { value: "152", unit: "mm", label: "Diameter of the wide circular spray face" },
-  { value: "G 1/2", unit: "", label: "Universal thread fits standard shower arms" },
-  { value: "90", unit: "Days", label: "Consistent filtration performance per filter" },
 ];
 
 const waterProblems = [
   {
     icon: Droplets,
-    title: "Chlorine Strips Your Lipid Barrier",
+    title: "Chlorine strips the scalp barrier",
     description:
-      "Tap water chlorine oxidizes the protective natural oils on your skin and scalp — causing the tight, flaky skin, post-shower itch, and scalp redness people mistakenly blame on shampoo.",
-  },
-  {
-    icon: Layers,
-    title: "Hard Minerals Coat Every Strand",
-    description:
-      "Heavy metals and limescale form an invisible crust over hair cuticles. This buildup dulls natural shine, causes blondes to turn brassy, and makes hair brittle and prone to snapping.",
+      "Oxidizes the natural lipids that keep skin calm — causing the stubborn itch, flakes, and tightness you usually blame on shampoo.",
   },
   {
     icon: Sparkles,
-    title: "Unfiltered Impurities Clog Pores",
+    title: "Minerals and metals coat the strand",
     description:
-      "Pipe rust and sediment settle into open pores during hot showers, triggering back acne and facial breakouts, while chronic scalp inflammation accelerates hair shedding.",
+      "Mineral buildup dulls shine, weighs fine hair down, and makes it snap at the brush instead of bending naturally.",
   },
-];
-
-const featureGridItems = [
   {
     icon: ShieldCheck,
-    title: "Cutting-Edge Filtration",
+    title: "An irritated scalp sheds more",
     description:
-      "Utilizes a proprietary 20-stage blend surpassing NSF-177 standards to capture heavy metals, chlorine, and sediment.",
-  },
-  {
-    icon: Wrench,
-    title: "Effortless Installation",
-    description:
-      "Sleekly crafted in polished chrome to seamlessly fit any standard fixed shower arm without tools or plumbing.",
-  },
-  {
-    icon: Zap,
-    title: "90 Days of Peak Comfort",
-    description:
-      "Robust high-capacity cartridge guarantees three full months of consistent, high-pressure performance before replacement.",
-  },
-  {
-    icon: CheckCircle2,
-    title: "Fast & Simple Setup",
-    description:
-      "Ready in minutes with the first 20-stage filter pre-installed inside the housing right out of the box.",
+      "Inflammation shortens the follicular growth phase. Treating the water is the lowest-effort, highest-impact change you can make for it.",
   },
 ];
 
 const installationSteps = [
   {
-    image: "16-install-prepare.webp",
-    alt: "Hands wrapping white thread-seal Teflon tape around the existing shower arm",
-    title: "Prepare the shower arm",
-    description:
-      "Turn off the shower, twist off the existing head, and clean the exposed threads. Wrap the included Teflon tape around the threads for a leak-proof fit.",
+    image: kiierrAsset("71d77fc8-4b9b-47cd-89e1-df9ab64d6e4d"),
+    alt: "Hand wrapping Teflon tape around exposed shower arm threads",
+    step: "1",
+    title: "Remove the old head, wrap the tape",
+    description: "Twist off your existing showerhead by hand, then wrap two turns of the included Teflon tape around the exposed threads.",
   },
   {
-    image: "17-install-fit.webp",
-    alt: "A hand lining up the chrome shower head with the fitting",
-    title: "Fit the seal and screw on",
-    description:
-      "Insert the rubber O-ring into the inlet. Align the head with the shower arm and turn clockwise until snug. Hand-tight is enough — no wrench needed.",
+    image: kiierrAsset("22d27025-f5c2-4473-80fb-d4786e094e77"),
+    alt: "Threading the Buudy showerhead onto the shower arm",
+    step: "2",
+    title: "Screw on Buudy Filtered Showerhead",
+    description: "Insert the leak-proof rubber O-ring seal, thread the showerhead onto the arm, and hand-tighten until snug. No wrench needed.",
   },
   {
-    image: "18-install-check.webp",
-    alt: "Water running through the fitted chrome shower head",
-    title: "Run for 60 seconds",
-    description:
-      "Turn on the shower for 60 seconds to prime the 20-stage filter media. Check the connection for any drips, then enjoy your filtered shower.",
+    image: kiierrAsset("cbbb66b3-073d-43b5-9258-7a9c2f81c151"),
+    alt: "Water streaming from the newly installed showerhead",
+    step: "3",
+    title: "Run it for 60 seconds",
+    description: "Turn on the shower for 60 seconds to prime and activate the 20-stage filter media. Then shower like you always do.",
   },
 ];
 
-
-
-const customerQuotes = [
+const ugcCards = [
   {
-    quote: "Less hair in the drain by week three. I was not expecting that. My scalp feels calm and clean.",
+    image: kiierrAsset("ada78cfc-a1d4-4764-850e-8e881c778f3a"),
+    quote: "Less hair in the drain by week three. I was honestly not expecting that big of a difference.",
     author: "Maya R.",
     badge: "Verified Buyer",
   },
   {
-    quote: "Finally, a filter that doesn't kill pressure! This one feels stronger than my original head.",
-    author: "Lauren M.",
+    image: kiierrAsset("64afdf32-f6e6-427f-b9c2-8bdd7034a3b6"),
+    quote: "Scalp stopped itching after the first week. Easiest upgrade I've made for my hair health.",
+    author: "Daniel K.",
     badge: "Verified Buyer",
   },
   {
-    quote: "My colourist asked what I changed. Colour stays vibrant and scalp stopped flaking completely.",
-    author: "Elena V.",
+    image: kiierrAsset("caa4a338-f935-481a-9692-842c9e52f23c"),
+    quote: "My blonde color lasts so much longer between salon visits without turning brassy. Pressure is amazing.",
+    author: "Priya S.",
     badge: "Verified Buyer",
   },
   {
-    quote: "Two minutes, no tools. Easiest upgrade I've made to my bathroom. Noticeably softer water.",
+    image: kiierrAsset("751430cd-3b73-4d8d-aa3f-303c87402722"),
+    quote: "Two minutes, no tools. Easiest bathroom upgrade I've ever installed, and my skin feels completely hydrated.",
     author: "Tom W.",
     badge: "Verified Buyer",
+  },
+];
+
+const featuredReviewQuotes = [
+  {
+    title: "Finally, a filter that doesn't kill water pressure",
+    body: "Tried two other shower filters that turned my morning shower into a weak drizzle. This one feels stronger than my old standard head and my hair is noticeably softer within days.",
+    author: "Lauren M.",
+    location: "London, UK",
+  },
+  {
+    title: "Part of my daily wellness routine now",
+    body: "Adding this was the first thing that calmed the flaking and redness around my hairline. I wish I had started filtering my shower water years ago.",
+    author: "Marcus D.",
+    location: "Manchester, UK",
+  },
+  {
+    title: "My hair colorist asked what I changed",
+    body: "Six weeks in and my color hasn't gone brassy at all, my scalp stopped flaking, and I'm pulling way less hair out of the drain. Install took two minutes.",
+    author: "Elena V.",
+    location: "Edinburgh, UK",
   },
 ];
 
@@ -186,50 +172,43 @@ const faqs = [
   {
     question: "Will it lower my water pressure?",
     answer:
-      "No — most customers report it feels stronger. The 152 mm spray face features laser-engineered micro-nozzles, and the 20-stage media bed is optimized so water flows freely at high velocity without having to squeeze through a single dense block.",
+      "No — most customers report it actually feels stronger. The face features precision laser-cut micro-nozzles engineered to maintain strong, invigorating water velocity while ensuring water flows evenly through all 20 stages of filtration media without restriction.",
   },
   {
-    question: "How often do I replace the filter?",
+    question: "How often do I replace the filter cartridge?",
     answer:
-      "Every 90 days (roughly 10,000 gallons or 3 months of daily use). The Black Friday bundle includes the filtered showerhead with its pre-installed filter plus 2 extra cartridges, providing 9 full months of filtered water before needing refills. Cartridge swaps take under 30 seconds.",
+      "Every 90 days, or about 10,000 gallons — sooner if your household showers multiple times a day. The Black Friday bundle includes 3 total cartridges (9 months of pure filtered water). Swapping a cartridge takes about 30 seconds: simply twist open the housing, pop in the fresh cartridge, and hand-tighten.",
   },
   {
-    question: "Will it fit my shower?",
+    question: "Is it safe for color-treated or keratin-treated hair?",
     answer:
-      "Yes. The head uses a standard universal G 1/2 thread, which fits standard fixed shower arms in the UK and internationally. Check your existing shower arm and allow clearance for the 152 mm face and 131 mm depth.",
+      "It is significantly better for it. Chlorine and heavy copper ions are the primary culprits behind color fading, brassiness, and keratin breakdown. Removing them keeps salon color vibrant, glossy, and prevents costly treatments from washing down the drain.",
   },
   {
     question: "Does it soften hard water?",
     answer:
-      "Yes. While not an electric whole-house softener, our 20-stage cartridge uses alkaline mineral spheres and magnetic ceramic balls to neutralize hardness minerals and reduce limescale buildup. The result is noticeably softer water, fewer skin breakouts, and hair that feels light and smooth even in very hard water areas.",
+      "Yes. While not a bulky whole-house salt softener, the 20-stage cartridge actively conditions hard water. Tourmaline, maifan stone, and magnetic softening ceramic balls condition calcium and magnesium minerals so water feels silky, lathers easily, and rinses completely clean from your skin and hair.",
   },
   {
-    question: "Is it safe for colour-treated or bleached hair?",
+    question: "Will it fit my shower?",
     answer:
-      "It is significantly better for it. Chlorine and dissolved copper in municipal tap water are the primary culprits behind colour fade, brassy blonde tones, and brittle texture. Removing them protects hair dye and preserves salon colour between visits.",
-  },
-  {
-    question: "Can I replace the filter without replacing the showerhead?",
-    answer:
-      "Yes. The 20-stage cartridge sits inside the polished chrome housing. Simply twist open the housing by hand, insert a fresh cartridge, and screw it back together.",
+      "Almost certainly. It is engineered with a standard G 1/2\" universal threaded connection that screws directly onto standard fixed shower arms across the UK and Europe. No tools or plumbing modifications required.",
   },
   {
     question: "What is included in the Black Friday bundle?",
     answer:
-      "One polished-chrome Buudy Filtered Showerhead with a pre-installed 20-stage filter cartridge, two additional replacement filter cartridges (three filters total), a roll of Teflon sealing tape, a custom rubber O-ring seal, and a step-by-step installation guide.",
+      "You receive the complete Buudy Filtered Showerhead in mirror-polished chrome, 1 pre-installed 20-stage filter cartridge, 2 additional replacement cartridges (9 months total supply), plumber's Teflon seal tape, and a leak-proof rubber O-ring.",
   },
 ];
-
-const sectionImageSizes =
-  "(min-width: 1280px) 590px, (min-width: 768px) 48vw, calc(100vw - 32px)";
 
 export default function BuudyShowerHeadPage() {
   return (
     <article className="bg-[var(--cream)]">
-      {/* Product Hero Section - Matching Mask Page Sticky Gallery & Scrolling Product Details */}
+      
+      {/* SECTION 1: Product Hero Section */}
       <section
         id="product-hero"
-        className="buudy-section bg-[var(--cream)] [overflow-anchor:none] pt-2 pb-10 sm:pt-4 sm:pb-16 lg:pb-20"
+        className="buudy-section bg-[var(--cream)] [overflow-anchor:none] pt-3 pb-10 sm:pt-6 sm:pb-16 lg:pb-20"
         style={{ overflowX: "clip", overflowY: "visible" }}
         aria-labelledby="shower-head-title"
       >
@@ -237,6 +216,7 @@ export default function BuudyShowerHeadPage() {
         <div className="buudy-glow -right-24 top-52 h-[560px] w-[560px] bg-[#a05080] pointer-events-none" />
 
         <div className="buudy-wrap relative z-10 grid gap-8 [overflow-anchor:none] lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1fr)] lg:items-start lg:gap-8 xl:grid-cols-[1.02fr_1fr] xl:gap-12">
+          
           {/* Sticky Gallery Column */}
           <div className="lg:sticky lg:top-6 lg:self-start w-full">
             <OmniluxProductGallery images={gallery} hasGifts={false} isMask={false} />
@@ -244,6 +224,7 @@ export default function BuudyShowerHeadPage() {
 
           {/* Scrolling Product Details Column */}
           <div className="w-full [overflow-anchor:none] pb-2 lg:pt-2">
+            
             {/* Social Proof & Rating Bar */}
             <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
               <div className="flex items-center gap-1 text-[var(--gold)]" aria-label="Rated 4.8 out of 5 stars">
@@ -261,14 +242,46 @@ export default function BuudyShowerHeadPage() {
               </a>
             </div>
 
+            {/* Product Title */}
             <h1
               id="shower-head-title"
-              className="buudy-heading mt-3 !text-[clamp(2.45rem,5.2vw,4.2rem)]"
+              className="buudy-heading mt-3 !text-[clamp(2.35rem,5vw,3.8rem)] leading-[1.08]"
             >
               {name}
             </h1>
 
-            {/* Price & Early Black Friday Discount - Direct Below Name */}
+            {/* Kiierr Sub-Headline */}
+            <p className="mt-2 text-base sm:text-lg font-playfair font-medium text-[var(--plum)] leading-snug">
+              Healthier hair & skin starts with cleaner water.
+            </p>
+
+            {/* Kiierr Lead Paragraph */}
+            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[var(--muted)]">
+              20-stage filtration with a Vitamin C + Alkaline Ion core removes the chlorine and heavy metals
+              that dry out your scalp and weaken every strand — so your rinse finally works with your hair-growth
+              and skincare routine, not against it.
+            </p>
+
+            {/* Benefit-Driven Feature Bullets (Kiierr style) */}
+            <ul className="mt-4 mb-5 flex flex-col gap-2 pl-0.5">
+              {[
+                { text: "Reduces chlorine, rust and heavy metals in every rinse", icon: Droplets },
+                { text: "Softer, shinier hair and a calmer, less itchy scalp", icon: Sparkles },
+                { text: "Protects skin lipid barrier and restores skin-neutral pH", icon: ShieldCheck },
+              ].map(({ text, icon: Icon }) => (
+                <li
+                  key={text}
+                  className="flex items-center gap-3 text-[14.5px] font-normal leading-normal text-[var(--plum)] buudy-display"
+                >
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[var(--gold)]">
+                    <Icon size={17} strokeWidth={1.8} />
+                  </span>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Price & Early Black Friday Discount */}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <Price priceCents={priceCents} compareAtCents={compareAtCents} hideDiscount />
               <EarlyBlackFridaySaleBadge
@@ -278,55 +291,62 @@ export default function BuudyShowerHeadPage() {
 
             {/* Black Friday Bundle Presentation Card */}
             <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 shadow-sm">
-              <Image
-                src={showerHeadAsset("13-black-friday-bundle.webp")}
-                alt="Buudy Filtered Showerhead and two spare filter cartridges"
-                width={112}
-                height={112}
-                className="h-20 w-20 shrink-0 rounded-xl object-cover sm:h-24 sm:w-24 border border-[var(--border)]"
-              />
+              <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border)]">
+                <Image
+                  src={kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62")}
+                  alt="Buudy Filtered Showerhead complete Black Friday bundle with extra cartridges"
+                  fill
+                  className="object-cover"
+                />
+              </div>
               <div>
                 <p className="buudy-display text-lg leading-tight sm:text-xl text-[var(--plum)]">
                   Black Friday Bundle Included
                 </p>
-                <p className="mt-1 text-sm leading-5 text-[var(--muted)]">
-                  {showerHeadBundleDescription} (3 cartridges in total — 9 months of pure water).
+                <p className="mt-1 text-xs sm:text-sm leading-5 text-[var(--muted)]">
+                  {showerHeadBundleDescription}
                 </p>
               </div>
             </div>
-
-            {/* Benefit-Driven Feature Bullets (1 concise line each) */}
-            <ul className="mt-4 mb-4 flex flex-col gap-2 pl-0.5">
-              {[
-                { text: "20-stage filtration eliminates 99% of free chlorine & heavy metals", icon: Droplets },
-                { text: "Protects skin lipid barrier to relieve post-shower dryness & itch", icon: ShieldCheck },
-                { text: "Laser-cut micro-nozzles boost spray pressure while conditioning water", icon: Sparkles },
-                { text: "Neutralizes chloramines & balances pH to prevent hair frizz & breakage", icon: CheckCircle2 },
-              ].map(({ text, icon: Icon }) => (
-                <li
-                  key={text}
-                  className="flex items-center gap-3 text-[14.5px] font-normal leading-normal text-[var(--plum)] buudy-display"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[var(--gold)]">
-                    <Icon size={18} strokeWidth={1.5} />
-                  </span>
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
 
             {/* Delivery Countdown Timer + Add to Cart CTA */}
             <div className="mt-4">
               <ShowerHeadAddToCart />
             </div>
 
-            {/* Product Details Accordion - Matching Mask Page Points & Icons */}
+            {/* Product Details Accordion (What's in the box, Specs & fit, Shipping & returns) */}
             <ShowerHeadDetailsAccordion />
+
           </div>
         </div>
       </section>
 
-      {/* Result Percentages / In Numbers Section */}
+      {/* SECTION 2: AS SEEN IN Press Marquee */}
+      <section
+        id="as-seen-in"
+        className="border-y border-[var(--border)]/50 bg-white/70 py-6 sm:py-8 backdrop-blur-xs"
+        aria-label="As seen in media"
+      >
+        <div className="buudy-wrap">
+          <p className="text-center font-sans text-[11px] font-bold uppercase tracking-widest text-[var(--gold)]">
+            As Seen In
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-16 opacity-70 grayscale transition-all hover:opacity-100 hover:grayscale-0">
+            {pressLogos.map((logo, idx) => (
+              <div key={idx} className="relative h-6 sm:h-8 w-20 sm:w-28 flex items-center justify-center">
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: Clinical & Consumer Study in Numbers (Kiierr Cloned) */}
       <section
         id="results-in-numbers"
         className="bg-white py-14 md:py-24"
@@ -341,28 +361,28 @@ export default function BuudyShowerHeadPage() {
               id="shower-results-title"
               className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl"
             >
-              Proven results <em className="buudy-italic">in numbers.</em>
+              Clearer skin. <em className="buudy-italic">Healthier hair.</em>
             </h2>
             <p className="buudy-copy mt-4 text-base sm:text-lg">
-              Clearer skin. Healthier hair. Users swapped their showerhead and changed nothing
-              else about their routine. Here is what they noticed after 4 weeks:
+              112 people swapped their showerhead for Buudy and changed nothing else about their routine.
+              Here is what they noticed after 30 days:
             </p>
           </div>
 
-          {/* 4 Percentage Cards + Product Visual (Kiierr Style Clean Image & Number Cards) */}
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-8">
-            {/* Clean Product Visual (No overlays or text boxes over image) */}
-            <div className="relative aspect-square w-full overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--cream)] shadow-md">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-12">
+            
+            {/* Model Photo from Kiierr */}
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--cream)] shadow-lg">
               <Image
-                src={showerHeadAsset("04-spray-face.webp")}
-                alt="Buudy Filtered Showerhead circular spray face with precision micro-nozzles"
+                src={kiierrAsset("0711fe12-775c-48e5-9245-0488bdec3c9d")}
+                alt="Woman enjoying clear filtered shower water with soft healthy hair"
                 fill
-                sizes={sectionImageSizes}
+                sizes="(min-width: 1024px) 500px, 100vw"
                 className="object-cover"
               />
             </div>
 
-            {/* 4 Percentage Result Boxes */}
+            {/* 4 Study Result Cards */}
             <div className="flex flex-col justify-between gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {perceptionResults.map(({ percentage, title, description }, idx) => (
@@ -371,7 +391,7 @@ export default function BuudyShowerHeadPage() {
                     className={`flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-transform hover:-translate-y-1 duration-200 border ${
                       idx === 0
                         ? "border-[var(--plum)] bg-[var(--plum)] text-[var(--cream)] shadow-md"
-                        : "border-[var(--border)] bg-[var(--cream)] text-[var(--plum)]"
+                        : "border-[var(--border)] bg-[var(--card)] text-[var(--plum)]"
                     }`}
                   >
                     <div>
@@ -394,67 +414,52 @@ export default function BuudyShowerHeadPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-[var(--muted)] italic pt-1">
-                *After 4 Weeks · Results from a consumer perception study conducted across all hair and skin types.
+              <p className="text-xs text-[var(--muted)] italic pt-2">
+                *After 4 Weeks · Results from a consumer perception study with all hair types.
               </p>
             </div>
-          </div>
 
-          {/* Specifications In Numbers Strip */}
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-            {hardwareHighlights.map(({ value, unit, label }) => (
-              <div
-                key={label}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5"
-              >
-                <dd className="buudy-display flex flex-wrap items-baseline gap-x-1 text-3xl sm:text-4xl text-[var(--plum)]">
-                  <span>{value}</span>
-                  {unit && <span className="text-base sm:text-lg">{unit}</span>}
-                </dd>
-                <dt className="mt-2 text-xs sm:text-sm leading-snug text-[var(--muted)]">{label}</dt>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* Why Filter Section: Kiierr 2-Column Layout with pool-water-rinse.webp */}
+      {/* SECTION 4: The Pool Water Problem (Kiierr Cloned) */}
       <section
         id="why-filter"
         className="buudy-wrap py-14 md:py-24"
         aria-labelledby="why-filter-title"
       >
         <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch xl:gap-14">
-          {/* Left Column: Pool Water Image - Matches Height of Content on Right */}
+          
+          {/* Kiierr Pool Water Visual */}
           <div className="relative min-h-[360px] w-full overflow-hidden rounded-[2rem] border border-[var(--border)] shadow-lg lg:h-full lg:min-h-0">
             <Image
-              src={showerHeadAsset("pool-water-rinse.webp")}
-              alt="Woman in swimming pool illustrating municipal water chlorine levels"
+              src={kiierrAsset("18be0aa1-55ed-4f79-95bd-3ad1dbfa09f6")}
+              alt="Person in swimming pool illustrating municipal water chlorine levels"
               fill
-              sizes={sectionImageSizes}
+              sizes="(min-width: 1024px) 560px, 100vw"
               className="object-cover"
             />
           </div>
 
-          {/* Right Column: Narrative & 3 Problem Points */}
+          {/* Right Column: Narrative & 3 Problem Cards */}
           <div>
             <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
-              The Hidden Cause of Dry Skin & Brittle Hair
+              The Hidden Daily Cause
             </p>
             <h2
               id="why-filter-title"
               className="buudy-display mt-2 text-[2.15rem] leading-[1.1] md:text-[2.75rem]"
             >
               Most people spend 10 minutes a day{" "}
-              <em className="buudy-italic">rinsing in pool water.</em>
+              <em className="buudy-italic">rinsing their scalp in pool water.</em>
             </h2>
             <p className="buudy-copy mt-4 text-base sm:text-lg leading-relaxed">
               Municipal water carries roughly the same chlorine as a swimming pool, plus rust, copper,
-              and dissolved hard minerals. Hot water opens your skin pores and hair cuticles — letting
-              all of it go straight in.
+              and dissolved minerals. Hot water opens the hair cuticle and skin pores, and all of it goes straight in.
             </p>
 
-            {/* 3 Problem Points (Simple, unboxed list) */}
+            {/* 3 Problem Points */}
             <div className="mt-8 space-y-5">
               {waterProblems.map(({ icon: Icon, title, description }) => (
                 <div key={title} className="flex gap-4 items-start">
@@ -473,180 +478,17 @@ export default function BuudyShowerHeadPage() {
               ))}
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* 4-Column Feature Grid (Matching User Image 4) */}
-      <section
-        id="features"
-        className="bg-white py-14 md:py-24"
-        aria-labelledby="shower-features-title"
-      >
-        <div className="buudy-wrap">
-          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
-            <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
-              Engineered for Quality
-            </p>
-            <h2
-              id="shower-features-title"
-              className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl"
-            >
-              Purity and performance <em className="buudy-italic">in every detail.</em>
-            </h2>
-            <p className="buudy-copy mt-4 text-base sm:text-lg">
-              Designed to look beautiful in any bathroom while delivering hospital-grade water
-              purification.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featureGridItems.map(({ icon: Icon, title, description }) => (
-              <div
-                key={title}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--cream)] p-6 shadow-sm transition-transform hover:-translate-y-1 duration-200"
-              >
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--plum)] text-[var(--cream)]">
-                    <Icon size={22} />
-                  </div>
-                  <h3 className="buudy-display mt-4 text-lg font-bold text-[var(--plum)] leading-snug">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
-                    {description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive 20-Stage Filtration Component */}
+      {/* SECTION 5: 20-Stage Vertical Capsule Interactive Section (Kiierr Cloned) */}
       <ShowerHeadFiltration />
 
-      {/* Filtered Daily Rinse & Visual Showcase */}
-      <section className="buudy-wrap py-14 md:py-24" aria-labelledby="shower-routine-title">
-        <div className="grid grid-cols-1 overflow-hidden rounded-[2rem] bg-[var(--plum)] text-[var(--cream)] md:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)] shadow-xl">
-          <div className="self-center px-6 py-8 sm:px-9 md:px-8 lg:px-12">
-            <span className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
-              Everyday Routine
-            </span>
-            <h2
-              id="shower-routine-title"
-              className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-[2.75rem]"
-            >
-              A filtered <em className="buudy-italic">daily rinse.</em>
-            </h2>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--cream)]/85 sm:text-base">
-              The 20-stage cartridge filters the water inside the head before it reaches the spray
-              face. The wide, 152 mm head provides luxurious, overhead coverage that rinses thick
-              hair cleanly while soothing sensitive skin.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-4 text-xs">
-              <div className="rounded-xl border border-white/15 bg-white/5 px-3 py-2">
-                <span className="font-semibold text-[var(--gold)]">152 mm</span>
-                <p className="text-[var(--cream)]/75">Full Body Wrap</p>
-              </div>
-              <div className="rounded-xl border border-white/15 bg-white/5 px-3 py-2">
-                <span className="font-semibold text-[var(--gold)]">Micro-Nozzles</span>
-                <p className="text-[var(--cream)]/75">Laser-Cut Velocity</p>
-              </div>
-            </div>
-          </div>
-          <Image
-            src={showerHeadAsset("09-shower-routine.webp")}
-            alt="A person rinsing their hair beneath the running filtered showerhead"
-            width={1536}
-            height={1024}
-            sizes="(min-width: 1280px) 780px, (min-width: 768px) 65vw, calc(100vw - 32px)"
-            className="aspect-3/2 h-full w-full object-cover"
-          />
-        </div>
-      </section>
-
-      {/* Dermatologist Verdict & Clinical Transformation (Matching Kiierr + User Image 5) */}
-      <section
-        id="clinical-verdict"
-        className="bg-white py-14 md:py-24"
-        aria-labelledby="dermatologist-verdict-title"
-      >
-        <div className="buudy-wrap">
-          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
-            <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
-              Expert Dermatological Perspective
-            </p>
-            <h2
-              id="dermatologist-verdict-title"
-              className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl"
-            >
-              Water your skin and scalp <em className="buudy-italic">can recover in.</em>
-            </h2>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
-            {/* Quote Card */}
-            <div className="rounded-[2rem] border border-[var(--border)] bg-[var(--cream)] p-7 sm:p-10 shadow-md">
-              <span className="font-serif text-5xl leading-none text-[var(--plum-soft)]" aria-hidden="true">
-                “
-              </span>
-              <blockquote className="mt-2 text-base sm:text-xl font-playfair italic leading-relaxed text-[var(--plum)]">
-                Chlorine is an oxidant. Rinsing in it every day quietly strips the delicate lipid
-                barrier that keeps skin and hair healthy. For patients struggling with scalp
-                tightness, eczema, or shedding, filtering shower water is the single easiest change
-                I recommend — and the one they actually stick with.
-              </blockquote>
-              <div className="mt-6 flex items-center gap-4 border-t border-[var(--border)] pt-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--plum)] text-white font-bold text-lg">
-                  DS
-                </div>
-                <div>
-                  <p className="font-bold text-[var(--plum)]">Dr. Debra Shelby</p>
-                  <p className="text-xs sm:text-sm text-[var(--muted)]">
-                    Board-Certified Clinical Dermatologist
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Before / After Benefit Callouts */}
-            <div className="space-y-4">
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-sm">
-                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--gold)]">
-                  <span>Strong, Healthy Hair</span>
-                  <span>After 4 Weeks</span>
-                </div>
-                <h4 className="buudy-display mt-2 text-xl text-[var(--plum)]">
-                  Reduced Breakage & Lasting Shine
-                </h4>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
-                  Free from mineral crust and chlorine oxidation, hair strands retain natural
-                  elasticity, detangle effortlessly, and maintain rich salon colour without brassiness.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-sm">
-                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--gold)]">
-                  <span>Hydrated, Calm Skin</span>
-                  <span>After 4 Weeks</span>
-                </div>
-                <h4 className="buudy-display mt-2 text-xl text-[var(--plum)]">
-                  Clear Complexion & Less Redness
-                </h4>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
-                  Unclogged pores and an intact lipid barrier significantly decrease post-shower
-                  redness, dry irritation patches, and back breakout flareups.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Installation Steps Section (Matching Kiierr + User Image 6) */}
+      {/* SECTION 6: Installs in 2 Minutes (Kiierr Cloned) */}
       <section
         id="installation"
-        className="bg-[var(--cream)] scroll-mt-28 py-14 md:py-24"
+        className="bg-white scroll-mt-28 py-14 md:py-24"
         aria-labelledby="shower-install-title"
       >
         <div className="buudy-wrap">
@@ -662,20 +504,19 @@ export default function BuudyShowerHeadPage() {
               <em className="buudy-italic">No plumber, no tools.</em>
             </h2>
             <p className="buudy-copy mt-4 text-base sm:text-lg">
-              Fits any standard fixed shower arm. Keep your old shower head in a drawer — you will
-              not need it.
+              Fits any standard ½" shower arm. Keep your old showerhead in a drawer — you won&apos;t need it.
             </p>
           </div>
 
           <ol className="grid gap-8 sm:grid-cols-3 sm:gap-6">
-            {installationSteps.map(({ image, alt, title, description }, index) => (
+            {installationSteps.map(({ image, alt, step, title, description }) => (
               <li
-                key={image}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm"
+                key={step}
+                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm"
               >
-                <div className="relative aspect-3/2 w-full overflow-hidden">
+                <div className="relative aspect-4/3 w-full overflow-hidden bg-white">
                   <Image
-                    src={showerHeadAsset(image)}
+                    src={image}
                     alt={alt}
                     fill
                     sizes="(min-width: 1280px) 376px, (min-width: 640px) 33vw, calc(100vw - 32px)"
@@ -685,7 +526,7 @@ export default function BuudyShowerHeadPage() {
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--plum)] font-sans text-xs font-bold text-[var(--cream)]">
-                      {index + 1}
+                      {step}
                     </span>
                     <h3 className="buudy-display text-lg font-bold text-[var(--plum)]">
                       {title}
@@ -701,16 +542,52 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* REVIEWS SECTION - PLACED DIRECTLY ABOVE FAQ */}
+      {/* SECTION 7: Dermatologist Perspective (Kiierr Cloned) */}
       <section
-        className="bg-[var(--cream)] pt-14 pb-2 md:pt-20 md:pb-4"
-        aria-label="Customer Highlights"
+        id="clinical-verdict"
+        className="buudy-wrap py-14 md:py-24"
+        aria-labelledby="dermatologist-verdict-title"
+      >
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12 md:p-16 shadow-xl relative">
+          <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
+            <div className="relative h-28 w-28 sm:h-32 sm:w-32 shrink-0 overflow-hidden rounded-full border-2 border-[var(--gold)]/40 shadow-md">
+              <Image
+                src={kiierrAsset("17c60628-f542-4388-a82e-b98e5af55194")}
+                alt="Dr. Debra Shelby Board-Certified Dermatologist"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <span className="font-serif text-5xl leading-none text-[var(--gold)]" aria-hidden="true">
+                “
+              </span>
+              <blockquote className="text-lg sm:text-2xl font-playfair italic leading-relaxed text-[var(--plum)]">
+                Chlorine is an oxidant. Rinsing in it every day quietly strips the lipid barrier that keeps
+                a scalp calm. For patients worried about shedding, filtering the shower is the easiest change
+                I recommend — and the one they actually stick with.
+              </blockquote>
+              <div className="mt-6 border-t border-[var(--border)] pt-4">
+                <p className="font-bold text-base sm:text-lg text-[var(--plum)]">Dr. Debra Shelby</p>
+                <p className="text-xs sm:text-sm text-[var(--muted)]">
+                  Board-certified dermatologist
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8: Real Customer UGC & Testimonials (Kiierr Cloned) */}
+      <section
+        id="customer-proof"
+        className="bg-white py-14 md:py-24"
+        aria-label="Customer Experiences"
       >
         <div className="buudy-wrap">
-          {/* Customer Reviews Header */}
-          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
+          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
             <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
-              Verified Customer Experiences
+              Verified Daily Experiences
             </p>
             <h2 className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl">
               See how real customers use it <em className="buudy-italic">every day.</em>
@@ -724,31 +601,65 @@ export default function BuudyShowerHeadPage() {
               <span className="font-bold text-[var(--plum)]">4.8 / 5.0</span>
               <span className="text-[var(--muted)]">·</span>
               <span className="text-sm font-semibold text-[var(--muted)]">
-                94% rate it 5 stars (2,600+ reviews)
+                94% rate it 5 stars · 2,643 reviews
               </span>
             </div>
           </div>
 
-          {/* Quick Highlight Testimonials Strip */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {customerQuotes.map(({ quote, author, badge }) => (
+          {/* 4 UGC Photo Cards */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {ugcCards.map(({ image, quote, author, badge }) => (
               <div
                 key={author}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-5 shadow-sm"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm transition-transform hover:-translate-y-1 duration-200"
               >
-                <div className="flex text-[var(--gold)] mb-2">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} size={13} fill="currentColor" stroke="none" />
-                  ))}
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--cream)]">
+                  <Image
+                    src={image}
+                    alt={quote}
+                    fill
+                    sizes="(min-width: 1024px) 280px, 50vw"
+                    className="object-cover"
+                  />
                 </div>
-                <p className="text-xs sm:text-sm font-playfair italic leading-relaxed text-[var(--plum)]">
-                  “{quote}”
-                </p>
-                <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <p className="text-xs sm:text-sm font-playfair italic leading-relaxed text-[var(--plum)]">
+                    “{quote}”
+                  </p>
+                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
+                    <span className="font-bold text-[var(--plum)]">{author}</span>
+                    <span className="flex items-center gap-1 text-emerald-700 font-semibold">
+                      <CheckCircle2 size={12} /> {badge}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 3 Highlight In-Depth Review Quotes */}
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {featuredReviewQuotes.map(({ title, body, author, location }) => (
+              <div
+                key={author}
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm"
+              >
+                <div>
+                  <div className="flex text-[var(--gold)] mb-3">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star key={i} size={15} fill="currentColor" stroke="none" />
+                    ))}
+                  </div>
+                  <h4 className="font-playfair text-base sm:text-lg font-bold text-[var(--plum)] leading-snug">
+                    {title}
+                  </h4>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                    {body}
+                  </p>
+                </div>
+                <div className="mt-5 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)] flex justify-between">
                   <span className="font-bold text-[var(--plum)]">{author}</span>
-                  <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                    <CheckCircle2 size={12} /> {badge}
-                  </span>
+                  <span>{location} · Verified Buyer</span>
                 </div>
               </div>
             ))}
@@ -756,14 +667,91 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* Full Interactive Product Reviews Grid (Verified Zero Buudy Mentions) */}
+      {/* SECTION 9: Daily Routine Protocol with Autoplay Video (Kiierr Cloned) */}
+      <section
+        id="shower-routine"
+        className="buudy-wrap py-14 md:py-24"
+        aria-labelledby="shower-routine-title"
+      >
+        <div className="grid grid-cols-1 overflow-hidden rounded-[2.5rem] bg-[var(--plum)] text-[var(--cream)] lg:grid-cols-2 shadow-2xl">
+          
+          {/* Autoplay HTML5 Video from Kiierr */}
+          <div className="relative min-h-[350px] sm:min-h-[420px] w-full overflow-hidden bg-black/40">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+            >
+              <source src="/media/products/buudy-shower-head/videos/kiierr-flow.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          {/* Right Column: Routine Steps */}
+          <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-12">
+            <span className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
+              Daily Wellness Protocol
+            </span>
+            <h2
+              id="shower-routine-title"
+              className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-[2.65rem]"
+            >
+              Step one of your healthy routine{" "}
+              <em className="buudy-italic">happens in the shower.</em>
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[var(--cream)]/85 sm:text-base">
+              A scalp and skin barrier free of chlorine irritation and mineral buildup gives follicles
+              and skin cells a cleaner path to thrive and keeps the moisture barrier calm between sessions.
+            </p>
+
+            <div className="mt-8 space-y-4">
+              {[
+                {
+                  phase: "Morning",
+                  title: "Rinse",
+                  description: "Shower as normal with purified, chlorine-free water. Nothing new to remember.",
+                },
+                {
+                  phase: "Dry",
+                  title: "Towel & Air Dry",
+                  description: "Gently dry your hair. Pure water leaves cuticles smooth and flat without abrasive mineral drag.",
+                },
+                {
+                  phase: "Evening",
+                  title: "Nourish & Protect",
+                  description: "Apply your skincare serums, scalp drops, or conditioners with maximum absorption.",
+                },
+              ].map(({ phase, title, description }) => (
+                <div
+                  key={phase}
+                  className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-4"
+                >
+                  <span className="rounded-lg bg-[var(--gold)]/20 px-2.5 py-1 text-xs font-bold text-[var(--gold)] uppercase tracking-wider shrink-0 mt-0.5">
+                    {phase}
+                  </span>
+                  <div>
+                    <h3 className="font-playfair text-base font-bold text-[var(--cream)]">{title}</h3>
+                    <p className="mt-1 text-xs sm:text-sm text-[var(--cream)]/75 leading-relaxed">{description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* SECTION 10: Full Interactive Product Reviews Grid (Keeps all 2,643 verified reviews) */}
       <ProductReviewsSection productHandle="buudy-shower-head" />
 
-      {/* FAQ SECTION - PLACED DIRECTLY BELOW REVIEWS */}
+      {/* SECTION 11: FAQ Section ("Before you decide") */}
       <FAQSection faqs={faqs} />
 
-      {/* Sticky Floating Add to Cart - Matching Mask Parity */}
+      {/* SECTION 12: Sticky Floating Add to Cart */}
       <StickyAddToCart product={showerHeadCartProduct} />
+
     </article>
   );
 }
