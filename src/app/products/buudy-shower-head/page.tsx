@@ -661,7 +661,7 @@ export default function BuudyShowerHeadPage() {
         <div className="grid grid-cols-1 overflow-hidden rounded-[2.5rem] bg-[var(--plum)] text-[var(--cream)] lg:grid-cols-2 shadow-2xl items-stretch">
           
           {/* Autoplay HTML5 Video from Kiierr - 100% height coverage without letterboxing */}
-          <div className="relative min-h-[360px] sm:min-h-[440px] lg:min-h-full w-full overflow-hidden bg-black">
+          <div className="relative w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-0 flex overflow-hidden bg-[var(--plum)]">
             <video
               autoPlay
               loop
@@ -669,29 +669,30 @@ export default function BuudyShowerHeadPage() {
               playsInline
               preload="metadata"
               className="absolute inset-0 h-full w-full object-cover"
+              style={{ width: "100%", height: "100%", objectFit: "cover", minHeight: "100%" }}
             >
               <source src="/media/products/buudy-shower-head/videos/kiierr-flow.mp4" type="video/mp4" />
             </video>
           </div>
 
           {/* Right Column: Routine Steps */}
-          <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-10">
+          <div className="flex flex-col justify-center px-6 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-8">
             <span className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
               Daily Wellness Protocol
             </span>
             <h2
               id="shower-routine-title"
-              className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-[2.65rem]"
+              className="buudy-display mt-2 text-[1.95rem] leading-[1.1] md:text-[2.35rem]"
             >
               Step one of your healthy routine{" "}
               <em className="buudy-italic">happens in the shower.</em>
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--cream)]/85 sm:text-base">
+            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[var(--cream)]/85">
               A scalp and skin barrier free of chlorine irritation and mineral buildup gives follicles
               and skin cells a cleaner path to thrive and keeps the moisture barrier calm between sessions.
             </p>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-5 space-y-2.5">
               {[
                 {
                   phase: "Morning",
@@ -711,14 +712,14 @@ export default function BuudyShowerHeadPage() {
               ].map(({ phase, title, description }) => (
                 <div
                   key={phase}
-                  className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-4"
+                  className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5"
                 >
-                  <span className="rounded-lg bg-[var(--gold)]/20 px-2.5 py-1 text-xs font-bold text-[var(--gold)] uppercase tracking-wider shrink-0 mt-0.5">
+                  <span className="rounded-lg bg-[var(--gold)]/20 px-2.5 py-1 text-[11px] font-bold text-[var(--gold)] uppercase tracking-wider shrink-0 mt-0.5">
                     {phase}
                   </span>
                   <div>
-                    <h3 className="font-playfair text-base font-bold text-[var(--cream)]">{title}</h3>
-                    <p className="mt-1 text-xs sm:text-sm text-[var(--cream)]/75 leading-relaxed">{description}</p>
+                    <h3 className="font-playfair text-sm sm:text-base font-bold text-[var(--cream)]">{title}</h3>
+                    <p className="mt-0.5 text-xs text-[var(--cream)]/75 leading-relaxed">{description}</p>
                   </div>
                 </div>
               ))}

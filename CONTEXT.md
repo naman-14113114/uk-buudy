@@ -9,6 +9,18 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-11-29 00:55:00 +05:30 - Eliminate Routine Protocol Video Bottom Gap
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
+- Tasks Completed:
+  1. Fixed Routine Protocol Video Container (`#shower-routine`):
+     - Removed `bg-black` from left video container to prevent letterboxing voids.
+     - Changed video container to `relative w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-0 flex overflow-hidden bg-[var(--plum)]`.
+     - Explicitly enforced video dimensions with inline styles and utility classes: `className="absolute inset-0 h-full w-full object-cover"` and `style={{ width: "100%", height: "100%", objectFit: "cover", minHeight: "100%" }}`.
+     - Tightened right column routine cards to compact padding (`px-6 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-8`, `gap-3.5`, `space-y-2.5`) ensuring 1:1 proportional vertical balance with the square video across all viewport sizes.
+- Verification:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: 100% SUCCESS — 114/114 static pages generated cleanly with Next.js Turbopack.
+
 ## 2026-11-29 00:35:00 +05:30 - Showerhead Kiierr Visual Alignment & Precision Layout Refinements
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
 - Tasks Completed:
