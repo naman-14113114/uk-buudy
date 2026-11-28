@@ -149,7 +149,7 @@ export function OmniluxProductGallery({
     const galleryItems: MediaItem[] = images
       .filter((img) => !img.pills)
       .map((img) => ({
-        type: "gallery",
+        type: img.src.endsWith(".mp4") || img.src.endsWith(".webm") ? "video" : "gallery",
         src: img.src,
         alt: img.alt,
         badge: img.badge,

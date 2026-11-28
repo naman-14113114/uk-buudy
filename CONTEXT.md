@@ -9,6 +9,35 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-11-29 00:35:00 +05:30 - Showerhead Kiierr Visual Alignment & Precision Layout Refinements
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
+- Tasks Completed:
+  1. Hero Buy Box & Gallery Refinements:
+     - Placed Price (£149 / £299) and Early Black Friday Discount Badge directly above the 3 benefit-driven bullets.
+     - Removed the lead description paragraph for a cleaner, higher-converting above-the-fold layout.
+     - Added Kiierr flow video `/media/products/buudy-shower-head/videos/kiierr-flow.mp4` as Slide 3 in the main hero gallery carousel (`src/data/buudyShowerHead.ts`).
+     - Enhanced `OmniluxProductGallery.tsx` to automatically identify `.mp4` and `.webm` gallery assets as video type with video thumbnail overlay and interactive player.
+     - Removed `#as-seen-in` press marquee section entirely.
+  2. Clinical & Consumer Study Section Alignment:
+     - Set section background to pure white (`bg-white`).
+     - Aligned left model photo container to exact Kiierr aspect ratio (`rounded-[24px]`, `aspect-[416/528]`, `max-w-[416px]`).
+     - Updated the 4 perception study cards to exact Kiierr colors and 4px progress bars:
+       * Card 1 (90% Water Pressure): `#B3372F` (terracotta), white text, white progress bar.
+       * Card 2 (91% Reduced Acne & Irritation): `#F1EEE8` (warm stone), charcoal text, terracotta progress bar.
+       * Card 3 (82% Less Dryness & Breakage): `#22262B` (charcoal), white text, peach progress bar (`#E8A49C`).
+       * Card 4 (87% Less Hair Frizz): `#FFFFFF` (white with border), charcoal text, charcoal progress bar.
+  3. Interactive 15-Stage Vertical Filtration Capsule:
+     - Mapped all 15 discs with Kiierr filter media textures (Mesh pre-filter, KDF-55, Vitamin C, Alkaline ion core, Carbon polish).
+     - Aligned disc counts to 2, 3, 2, 5, 3 (15 total discs) with default active Stage 1 (Mesh pre-filter) and watermark "1".
+     - Inactive layers set to `opacity-[0.28]`, active layer at 100% opacity with luminous glow.
+     - Header aligned to "Follow a drop of water through all fifteen stages."
+  4. Daily Routine Protocol Video Fit:
+     - Fixed HTML5 autoplay video layout with `absolute inset-0 h-full w-full object-cover` inside `relative min-h-[360px] sm:min-h-[440px] lg:min-h-full w-full overflow-hidden bg-black`.
+     - Eliminated bottom letterboxing/blank gap completely across all screen sizes.
+- Verification:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: 114/114 static pages generated cleanly with Next.js Turbopack.
+
 ## 2026-11-28 23:25:00 +05:30 - Complete Kiierr Cloned Showerhead Page with Buudy Brand Parity
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
 - Tasks Completed:

@@ -17,76 +17,76 @@ interface FilterStage {
 
 const filterStages: FilterStage[] = [
   {
-    id: "stage-1-5",
-    stageNumbers: "1–5",
+    id: "stage-1-2",
+    stageNumbers: "1–2",
     shortName: "Mesh pre-filter",
     watermarkNumber: "1",
     title: "The grit never gets in.",
     description:
-      "Water hits a surgical-grade stainless mesh and ultra-dense PP cotton screens first. Rust flakes, sand, and pipe scale stop here before they can reach the active media — or settle onto fine hair and leave it feeling gritty and dull.",
-    removes: ["Rust flakes", "Sand & silt", "Pipe scale", "Sediment"],
-    discCount: 4,
-    textureImage: "/images/products/shower-head/stages/mesh.webp",
-    glowClass: "ring-1 ring-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)]",
+      "Water hits a stainless mesh and a PP cotton screen first. Rust flakes, sand and pipe scale stop here, before they can reach the media — or settle onto fine hair and leave it feeling gritty and dull.",
+    removes: ["Rust", "Sand", "Pipe scale"],
+    discCount: 2,
+    textureImage: "/images/products/shower-head/kiierr/9cce2119-b442-40d4-a303-f91d3fc3303a.webp",
+    glowClass: "ring-1 ring-white/70 shadow-[0_0_12px_rgba(255,255,255,0.45)]",
   },
   {
-    id: "stage-6-10",
-    stageNumbers: "6–10",
+    id: "stage-3-5",
+    stageNumbers: "3–5",
     shortName: "KDF-55",
     watermarkNumber: "2",
     title: "Metals and chlorine, out by chemistry.",
     description:
-      "High-purity KDF-55 copper-zinc granules swap electrons with lead, mercury, and free chlorine, turning them into harmless compounds. Calcium sulfite keeps working at full efficiency in steaming hot water, where carbon alone gives up.",
-    removes: ["Free chlorine", "Lead & mercury", "Heavy metals", "Hydrogen sulfide"],
-    discCount: 4,
-    textureImage: "/images/products/shower-head/stages/kdf.webp",
-    glowClass: "ring-1 ring-[#e09858]/60 shadow-[0_0_12px_rgba(217,140,80,0.5)]",
+      "KDF-55 copper-zinc granules swap electrons with lead, mercury and free chlorine, turning them into harmless compounds. Calcium sulfite keeps working at full efficiency in steaming hot water, where carbon alone gives up.",
+    removes: ["Lead", "Mercury", "Free chlorine"],
+    discCount: 3,
+    textureImage: "/images/products/shower-head/kiierr/de95ad58-5bdc-4634-ae7f-f9d2bdf34792.webp",
+    glowClass: "ring-1 ring-[#e09858]/70 shadow-[0_0_12px_rgba(217,140,80,0.55)]",
   },
   {
-    id: "stage-11-13",
-    stageNumbers: "11–13",
+    id: "stage-6-7",
+    stageNumbers: "6–7",
     shortName: "Vitamin C core",
     watermarkNumber: "3",
     title: "The Vitamin C core.",
     description:
       "An ascorbic acid cartridge neutralizes chlorine and chloramine on contact — including the chloramines standard carbon filters let straight through. It is the stage you feel first: less scalp tightness, less redness, and restored skin-neutral pH.",
-    removes: ["Chloramines", "Residual oxidants", "Scalp itch & redness"],
-    discCount: 3,
-    textureImage: "/images/products/shower-head/stages/vitaminc.webp",
-    glowClass: "ring-1 ring-[#f0b040]/60 shadow-[0_0_12px_rgba(235,175,60,0.5)]",
+    removes: ["Chlorine", "Chloramine"],
+    discCount: 2,
+    textureImage: "/images/products/shower-head/kiierr/755926bc-e539-4bcb-8f3e-4cdfaf65e779.webp",
+    glowClass: "ring-1 ring-[#f0b040]/70 shadow-[0_0_12px_rgba(235,175,60,0.55)]",
   },
   {
-    id: "stage-14-17",
-    stageNumbers: "14–17",
+    id: "stage-8-12",
+    stageNumbers: "8–12",
     shortName: "Alkaline ion core",
     watermarkNumber: "4",
     title: "The Alkaline Ion core.",
     description:
       "Tourmaline, maifan stone and alkaline ceramic nudge pH toward skin-neutral and release negative ions. Water feels softer on the scalp and rinses cleaner from the strand, so conditioner can do its job.",
-    removes: ["Harsh pH", "Mineral residue", "Hard water dryness"],
-    discCount: 4,
-    textureImage: "/images/products/shower-head/stages/alkaline.webp",
-    glowClass: "ring-1 ring-[#f05c48]/70 shadow-[0_0_14px_rgba(235,80,60,0.6)]",
+    removes: ["Harsh pH", "Mineral residue"],
+    discCount: 5,
+    textureImage: "/images/products/shower-head/kiierr/32bb2787-c079-4c37-9b4e-fae220264090.webp",
+    glowClass: "ring-1 ring-[#f05c48]/80 shadow-[0_0_15px_rgba(235,80,60,0.65)]",
   },
   {
-    id: "stage-18-20",
-    stageNumbers: "18–20",
+    id: "stage-13-15",
+    stageNumbers: "13–15",
     shortName: "Carbon polish",
     watermarkNumber: "5",
     title: "A final polish.",
     description:
-      "Activated coconut shell carbon and microporous cotton remove chemical odors and volatile organic compounds. Magnetic softening ceramic balls condition calcium and magnesium ions so water feels silky and rinses completely clean from the strand.",
-    removes: ["Chemical odors", "Limescale crust", "Volatile organics", "Final fines"],
+      "Activated carbon and a microporous cotton layer take out odor, residual taste and any remaining fines before water reaches the spray face. Mineral balls condition water so conditioner rinses clean without residue.",
+    removes: ["Odor", "Remaining fines"],
     discCount: 3,
-    textureImage: "/images/products/shower-head/stages/carbon.webp",
-    glowClass: "ring-1 ring-white/60 shadow-[0_0_12px_rgba(180,185,195,0.5)]",
+    textureImage: "/images/products/shower-head/kiierr/9c7233c2-2ffc-4d1d-a118-f0e53d547fac.webp",
+    glowClass: "ring-1 ring-white/60 shadow-[0_0_12px_rgba(180,185,195,0.55)]",
   },
   {
     id: "what-reaches-you",
     stageNumbers: "↓",
     shortName: "What reaches you",
-    watermarkNumber: "✓",
-    title: "Water your skin and scalp can recover in.",
+    watermarkNumber: "6",
+    title: "Water your scalp can recover in.",
     description:
       "Chlorine-free, pH-balanced, metal-free — every rinse, for 90 days per cartridge. Pure, high-pressure water that protects your skin barrier, keeps blondes from turning brassy, and lets your hair shine naturally.",
     removes: ["99% of tap impurities", "Chlorine & heavy metals", "Hard water dryness"],
@@ -97,7 +97,7 @@ const filterStages: FilterStage[] = [
 ];
 
 export function ShowerHeadFiltration() {
-  const [activeIndex, setActiveIndex] = useState<number>(3); // Default to Alkaline Ion Core matching reference screenshot
+  const [activeIndex, setActiveIndex] = useState<number>(0); // Default to Stage 1 (Mesh pre-filter) matching Kiierr reference screenshot
   const activeStage = filterStages[activeIndex];
 
   return (
@@ -149,14 +149,14 @@ export function ShowerHeadFiltration() {
                         title={`Stage ${stage.stageNumbers}: ${stage.shortName}`}
                         className={`flex flex-col gap-[3px] cursor-pointer transition-all duration-300 ${
                           isGroupActive
-                            ? "opacity-100 scale-[1.01]"
-                            : "opacity-25 hover:opacity-50 grayscale-[25%]"
+                            ? "opacity-100"
+                            : "opacity-[0.28] hover:opacity-60"
                         }`}
                       >
                         {discs.map((_, dIdx) => (
                           <div
                             key={dIdx}
-                            className={`h-[13px] sm:h-[15px] w-full rounded-[3px] sm:rounded-[4px] bg-cover bg-center transition-all duration-300 ${
+                            className={`h-[15px] sm:h-[18px] w-full rounded-[4px] bg-cover bg-center transition-all duration-300 ${
                               isGroupActive ? stage.glowClass : ""
                             }`}
                             style={{
@@ -239,7 +239,7 @@ export function ShowerHeadFiltration() {
                 id="shower-filtration-title"
                 className="font-playfair text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] text-[#F3F1EC] tracking-tight"
               >
-                Follow a drop of water through all <em className="italic font-normal">20 stages.</em>
+                Follow a drop of water through all <em className="italic font-normal">fifteen stages.</em>
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#A8A29E] font-sans">
                 Tap a layer of the cartridge to see what it does.

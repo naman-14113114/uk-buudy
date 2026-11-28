@@ -42,36 +42,54 @@ export const metadata: Metadata = {
   },
 };
 
-const pressLogos = [
-  { src: kiierrAsset("10c97419-42ef-45bb-80bf-4cc1fb921147"), alt: "Forbes" },
-  { src: kiierrAsset("7b5665f5-a42a-423a-8618-51462a493dd3"), alt: "Vogue" },
-  { src: kiierrAsset("6b816e7f-3668-40e7-b6c7-6f2da80b1344"), alt: "MSN" },
-  { src: kiierrAsset("7cccadd4-38a5-4801-81df-30b914ccca16"), alt: "Elle" },
-  { src: kiierrAsset("bcf0eb83-51f7-4573-b79c-ca9d4a6e9cf8"), alt: "GQ" },
-  { src: kiierrAsset("0d5d9ec4-8df9-4aee-ba35-8f49bad9d458"), alt: "Cosmopolitan" },
-  { src: kiierrAsset("4ec699c6-81e9-4446-bb7d-aaef3fb73323"), alt: "Allure" },
-];
-
 const perceptionResults = [
   {
     percentage: "90%",
+    numericVal: 90,
     title: "Felt Better Water Pressure",
     description: "High-velocity micro-nozzles boost spray pressure while removing pipe scale and sediment.",
+    bg: "bg-[#B3372F]",
+    text: "text-white",
+    subtext: "text-white/85",
+    barBg: "bg-white/30",
+    barFill: "bg-white",
+    border: "border-transparent",
   },
   {
     percentage: "91%",
+    numericVal: 91,
     title: "Reduced Acne & Irritation",
     description: "Eliminating chlorine prevents pores from clogging and calms reactive redness and body acne.",
+    bg: "bg-[#F1EEE8]",
+    text: "text-[#22262B]",
+    subtext: "text-[#22262B]/75",
+    barBg: "bg-[#22262B]/15",
+    barFill: "bg-[#B3372F]",
+    border: "border-transparent",
   },
   {
     percentage: "82%",
+    numericVal: 82,
     title: "Noticed Less Dryness & Breakage",
     description: "Shields the natural lipid barrier so hair bends naturally instead of snapping at the brush.",
+    bg: "bg-[#22262B]",
+    text: "text-white",
+    subtext: "text-white/80",
+    barBg: "bg-white/20",
+    barFill: "bg-[#E8A49C]",
+    border: "border-transparent",
   },
   {
     percentage: "87%",
+    numericVal: 87,
     title: "Experienced Less Hair Frizz",
     description: "Purified water rinses clean without mineral residue, sealing cuticles silky smooth.",
+    bg: "bg-white",
+    text: "text-[#22262B]",
+    subtext: "text-[#22262B]/75",
+    barBg: "bg-[#22262B]/10",
+    barFill: "bg-[#22262B]",
+    border: "border-[#22262B]/15",
   },
 ];
 
@@ -255,12 +273,13 @@ export default function BuudyShowerHeadPage() {
               Healthier hair & skin starts with cleaner water.
             </p>
 
-            {/* Kiierr Lead Paragraph */}
-            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[var(--muted)]">
-              20-stage filtration with a Vitamin C + Alkaline Ion core removes the chlorine and heavy metals
-              that dry out your scalp and weaken every strand — so your rinse finally works with your hair-growth
-              and skincare routine, not against it.
-            </p>
+            {/* Price & Early Black Friday Discount placed directly above bullets */}
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Price priceCents={priceCents} compareAtCents={compareAtCents} hideDiscount />
+              <EarlyBlackFridaySaleBadge
+                discountText={`${percentOff(priceCents, compareAtCents)}% OFF`}
+              />
+            </div>
 
             {/* Benefit-Driven Feature Bullets (Kiierr style) */}
             <ul className="mt-4 mb-5 flex flex-col gap-2 pl-0.5">
@@ -280,14 +299,6 @@ export default function BuudyShowerHeadPage() {
                 </li>
               ))}
             </ul>
-
-            {/* Price & Early Black Friday Discount */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Price priceCents={priceCents} compareAtCents={compareAtCents} hideDiscount />
-              <EarlyBlackFridaySaleBadge
-                discountText={`${percentOff(priceCents, compareAtCents)}% OFF`}
-              />
-            </div>
 
             {/* Black Friday Bundle Presentation Card */}
             <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 shadow-sm">
@@ -321,32 +332,7 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 2: AS SEEN IN Press Marquee */}
-      <section
-        id="as-seen-in"
-        className="border-y border-[var(--border)]/50 bg-white/70 py-6 sm:py-8 backdrop-blur-xs"
-        aria-label="As seen in media"
-      >
-        <div className="buudy-wrap">
-          <p className="text-center font-sans text-[11px] font-bold uppercase tracking-widest text-[var(--gold)]">
-            As Seen In
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-16 opacity-70 grayscale transition-all hover:opacity-100 hover:grayscale-0">
-            {pressLogos.map((logo, idx) => (
-              <div key={idx} className="relative h-6 sm:h-8 w-20 sm:w-28 flex items-center justify-center">
-                <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: Clinical & Consumer Study in Numbers (Kiierr Cloned) */}
+      {/* SECTION 2: Clinical & Consumer Study in Numbers (Kiierr Cloned) */}
       <section
         id="results-in-numbers"
         className="bg-white py-14 md:py-24"
@@ -369,45 +355,44 @@ export default function BuudyShowerHeadPage() {
             </p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-12">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,416px)_1fr] lg:items-center xl:gap-12">
             
-            {/* Model Photo from Kiierr */}
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--cream)] shadow-lg">
+            {/* Model Photo from Kiierr with exact aspect ratio */}
+            <div className="relative aspect-[416/528] w-full max-w-[416px] mx-auto overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--cream)] shadow-md lg:mx-0">
               <Image
                 src={kiierrAsset("0711fe12-775c-48e5-9245-0488bdec3c9d")}
                 alt="Woman enjoying clear filtered shower water with soft healthy hair"
                 fill
-                sizes="(min-width: 1024px) 500px, 100vw"
+                sizes="(min-width: 1024px) 416px, 100vw"
                 className="object-cover"
               />
             </div>
 
-            {/* 4 Study Result Cards */}
+            {/* 4 Study Result Cards matching Kiierr colors and progress bars */}
             <div className="flex flex-col justify-between gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {perceptionResults.map(({ percentage, title, description }, idx) => (
+                {perceptionResults.map(({ percentage, numericVal, title, description, bg, text, subtext, barBg, barFill, border }) => (
                   <div
                     key={title}
-                    className={`flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-transform hover:-translate-y-1 duration-200 border ${
-                      idx === 0
-                        ? "border-[var(--plum)] bg-[var(--plum)] text-[var(--cream)] shadow-md"
-                        : "border-[var(--border)] bg-[var(--card)] text-[var(--plum)]"
-                    }`}
+                    className={`flex flex-col justify-between rounded-[20px] p-5 sm:p-6 transition-transform hover:-translate-y-1 duration-200 border ${border} ${bg} ${text} shadow-sm`}
                   >
                     <div>
-                      <span className="buudy-display text-4xl sm:text-5xl font-bold tracking-tight">
+                      <span className="font-playfair text-4xl sm:text-5xl font-bold tracking-tight">
                         {percentage}
                       </span>
+                      {/* 4px Progress Bar */}
+                      <div className={`mt-3.5 h-[4px] w-full rounded-full ${barBg} overflow-hidden`}>
+                        <div
+                          className={`h-full rounded-full ${barFill}`}
+                          style={{ width: `${numericVal}%` }}
+                        />
+                      </div>
                     </div>
                     <div className="mt-4">
-                      <h4 className="font-playfair text-lg font-bold sm:text-xl leading-snug">
+                      <h4 className="font-playfair text-base sm:text-lg font-bold leading-snug">
                         {title}
                       </h4>
-                      <p
-                        className={`mt-2 text-xs sm:text-sm leading-relaxed ${
-                          idx === 0 ? "text-[var(--cream)]/85" : "text-[var(--muted)]"
-                        }`}
-                      >
+                      <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${subtext}`}>
                         {description}
                       </p>
                     </div>
@@ -667,30 +652,30 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 9: Daily Routine Protocol with Autoplay Video (Kiierr Cloned) */}
+      {/* SECTION 8: Daily Routine Protocol with Autoplay Video (Kiierr Cloned) */}
       <section
         id="shower-routine"
         className="buudy-wrap py-14 md:py-24"
         aria-labelledby="shower-routine-title"
       >
-        <div className="grid grid-cols-1 overflow-hidden rounded-[2.5rem] bg-[var(--plum)] text-[var(--cream)] lg:grid-cols-2 shadow-2xl">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[2.5rem] bg-[var(--plum)] text-[var(--cream)] lg:grid-cols-2 shadow-2xl items-stretch">
           
-          {/* Autoplay HTML5 Video from Kiierr */}
-          <div className="relative min-h-[350px] sm:min-h-[420px] w-full overflow-hidden bg-black/40">
+          {/* Autoplay HTML5 Video from Kiierr - 100% height coverage without letterboxing */}
+          <div className="relative min-h-[360px] sm:min-h-[440px] lg:min-h-full w-full overflow-hidden bg-black">
             <video
               autoPlay
               loop
               muted
               playsInline
               preload="metadata"
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             >
               <source src="/media/products/buudy-shower-head/videos/kiierr-flow.mp4" type="video/mp4" />
             </video>
           </div>
 
           {/* Right Column: Routine Steps */}
-          <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-12">
+          <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-10">
             <span className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
               Daily Wellness Protocol
             </span>
