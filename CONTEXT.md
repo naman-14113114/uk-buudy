@@ -9,6 +9,24 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-11-29 16:48:00 +05:30 - Update Showerhead Hero and Gallery Images with High-Res Brand Assets
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
+- Tasks Completed:
+  1. Replaced Hero Image Everywhere:
+     - Replaced `bdca26d4-46a2-41ef-95a4-71d8a34df401.webp` with `ChatGPT Image Nov 29, 2026, 04_30_24 PM.png` (`public/images/products/buudy-shower-head/buudy-filtered-showerhead-hero.png`) across `gallery[0]`, `hero`, and `cartImage`.
+     - Deleted the old image `public/images/products/shower-head/kiierr/bdca26d4-46a2-41ef-95a4-71d8a34df401.webp`.
+  2. Inserted Ordered Gallery Assets:
+     - 1st: `buudy-filtered-showerhead-hero.png` (ChatGPT Image Nov 29, 2026, 04_30_24 PM.png)
+     - 2nd: `/media/products/buudy-shower-head/videos/kiierr-flow.mp4`
+     - 3rd: `02-shower-lifestyle.webp`
+     - 4th: `04-15-stage-filtration.jpg`
+     - 5th: `03-hair-results.png`
+     - 6th: `04-skin-results.png`
+     - 7th through 11th: Shifted remaining existing gallery media items down without removing any (`3f63e004`, `22c0d46d`, `db515249`, `5b1e0cf2`, `6573e93e`).
+- Verification:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: 100% SUCCESS — 114/114 static pages generated cleanly with Next.js Turbopack.
+
 ## 2026-11-29 16:35:00 +05:30 - Remove Pause and Interactions from Showerhead Proof Carousel
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
 - Tasks Completed:
@@ -2293,3 +2311,13 @@ This timestamp applies to the showerhead task entry immediately above. The first
 - Saved one image at E:/1st YEAR DTU/New folder/output/buudy-radiance-showerhead-2026-11-29-reference-edits/black-friday-corrected-spray-face-4k.png. Checked the fit preview and viewed the final square visually. Opened/decoded lossless RGB PNG, verified 4096 × 4096 and matched decoded RGB to the composed pixels. Compared all 16,777,216 pixels with the approved base. Only 2,113,111 pixels within the existing spray-face ellipse changed. Decoded RGB SHA-256 1a8c3de1c6f835c21ebac15f182f2da7be0e21871e018bf5e4fb10b4be0ebdb3. No changes to the previously delivered asset versions. No external browsing or product research needed because both reference and target were supplied and no claim was introduced or changed.
 - Standalone asset export outside the repo. No store code, asset replacements, routes, offers, checkout, production checks, builds, commit, pull, push, branch, PR or deployment. No remaining image task for this scope.
 - Final Git state before append: branch main, HEAD af1e2c256b6ab3485a4c55018b7aa99b6b04fe2d, origin/main af1e2c256b6ab3485a4c55018b7aa99b6b04fe2d, working changes none. Only this context appended in the repository.
+
+
+## 2026-11-29T16:37:47+05:30 — Remove source and competitor names from four UK Buudy graphics
+
+- Owner supplied four approved 4096-square layouts and requested removal of the added Kiierr and Cold Life credits/names. Scoped to text-only source removals on the cartridge, hair, and skin artwork and name-level cleanup on the survey artwork. Preserved all numeric results, layout and associated metrics on the cards. Kept the filtration assembly illustration caption because it describes the drawing.
+- UK Buudy E:/1st YEAR DTU/New folder/uk.Buudy Vercel Deployment, https://www.buudy.co.uk, origin https://github.com/naman-14113114/uk-buudy.git. Reviewed both AGENTS and full context files and the named project docs, previous layout renderer and exact four 4096-square attachment PNGs. Initial branch main, HEAD and fetched origin/main af1e2c256b6ab3485a4c55018b7aa99b6b04fe2d, 0 ahead/behind, with the previous append to CONTEXT.md as the only change. Reviewed remotes, staged/unstaged, full status and recent log.
+- On the recommendation image removed the added source eyebrow and bottom credit, laid out the generic “recommend the showerhead” wording with the original family and placement, and removed the three small name marks from the photographed packaging and showerhead medallion. Did not add a quote or explicit person endorsement. Used a narrowly scoped ImageGen retouch of the packaging crop for the blank metal medallion and registered it only in the local blend. The existing photo and packaging design remained. On the other three removed the credits and restored the underlying flat grey/photo from the existing artwork sources. First footer pass left raster remnants from the earlier flattened reference; replaced the two photo strips with geometry-aware local blends and rechecked the final strip close-ups.
+- Four lossless 4096 × 4096 PNG exports to E:/1st YEAR DTU/New folder/output/buudy-radiance-showerhead-2026-11-29-source-lines-removed, named 01-survey-recommendation.png, 02-15-stage-filtration.png, 03-hair-results.png and 04-skin-results.png. Used prior font overlay renderer/Chromium and Sharp, visually reviewed all four and checked the final skin strip separately. Verified each decoded, lossless PNG contained changes only inside its intended edit rectangles. Respectively changed 335815, 33259, 276496 and 356334 pixels versus the supplied attachment. No new statistical claims or additional research. The earlier assets and original attachments are preserved.
+- Image exports only. No store source code, routes, previously released assets, checkout, pricing, production tests, build, Git pull, commit, push, branch, PR or deployment. No storefront publication requested or performed.
+- Final Git state before appendix: branch main, HEAD b43707c13e8bdb91897001e51501e947468c0976, origin/main b43707c13e8bdb91897001e51501e947468c0976, worktree clean. Only appended to this repository context.

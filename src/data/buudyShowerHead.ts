@@ -8,8 +8,12 @@ export const showerHeadAsset = (filename: string) => productAsset(filename, slug
 export const kiierrAsset = (id: string) => `/images/products/shower-head/kiierr/${id}.webp`;
 
 const gallery: ProductImage[] = [
-  { src: kiierrAsset("bdca26d4-46a2-41ef-95a4-71d8a34df401"), alt: "Buudy Filtered Showerhead in polished chrome finish, front angle" },
+  { src: showerHeadAsset("buudy-filtered-showerhead-hero.png"), alt: "Buudy Filtered Showerhead in polished chrome finish, front angle" },
   { src: "/media/products/buudy-shower-head/videos/kiierr-flow.mp4", alt: "Buudy Filtered Showerhead water flow and pressure demonstration video" },
+  { src: showerHeadAsset("02-shower-lifestyle.webp"), alt: "Woman enjoying clear filtered shower water with soft healthy hair" },
+  { src: showerHeadAsset("04-15-stage-filtration.jpg"), alt: "Buudy Filtered Showerhead 15-stage filtration cutaway and breakdown" },
+  { src: showerHeadAsset("03-hair-results.png"), alt: "Clinical survey results: 93% softer hair and 87% less hair on brush" },
+  { src: showerHeadAsset("04-skin-results.png"), alt: "Clinical survey results: 89% clearer and more radiant skin" },
   { src: kiierrAsset("3f63e004-39cb-45cf-9afd-9abe90170997"), alt: "Running water stream from Buudy Filtered Showerhead against dark tile" },
   { src: kiierrAsset("22c0d46d-acb7-47b8-b721-6aa6d69e8ccb"), alt: "Hand holding Buudy Filtered Showerhead showing 152 mm micro-nozzle spray face" },
   { src: kiierrAsset("db515249-d30d-424c-b486-39418c7a7021"), alt: "20-stage replaceable filtration cartridge cutaway exploded view" },
@@ -49,7 +53,7 @@ export const showerHeadCartProduct: Product = {
   customerCount: "2,600+",
   promoCode: "",
   promoLabel: "",
-  cartImage: kiierrAsset("bdca26d4-46a2-41ef-95a4-71d8a34df401"),
+  cartImage: showerHeadAsset("buudy-filtered-showerhead-hero.png"),
   gifts: [],
   specs: [],
   included: [
