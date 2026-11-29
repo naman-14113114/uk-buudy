@@ -33,6 +33,24 @@ export function buildFastWhopCheckoutUrl(
     return appendAttributionToAbsoluteUrl(checkout.toString(), clean);
   }
 
+  // Single filtered showerhead purchase
+  const isShowerHeadOnly = products.length === 1 && products[0].productId === "buudy-shower-head";
+  if (isShowerHeadOnly) {
+    const quantity = products[0].quantity;
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) return null;
+    const planId = "plan_woiesAARodl7d";
+    const checkout = new URL(`/checkout/${planId}`, "https://buudy.com");
+    checkout.searchParams.set("quantity", String(quantity));
+    checkout.searchParams.set("items", `${planId}:${quantity}`);
+    checkout.searchParams.set("checkoutSource", "buudy-uk");
+    const promoCodes = codes.map(code => code.trim().toUpperCase()).filter(Boolean);
+    if (promoCodes.includes("GIFT30")) {
+      checkout.searchParams.set("promoCode", "GIFT30");
+    }
+    const clean = Object.fromEntries(Object.entries(attribution).filter((entry): entry is [string, string] => typeof entry[1] === "string").map(([key, value]) => [key, value.slice(0, 500)]));
+    return appendAttributionToAbsoluteUrl(checkout.toString(), clean);
+  }
+
   if (products.some(line => resolveCheckoutProductId(line.productId) !== "buudy-led-mask" || !Number.isInteger(line.quantity) || line.quantity < 1)) return null;
   const quantity = products.reduce((sum, line) => sum + line.quantity, 0);
   if (quantity > 100) return null;

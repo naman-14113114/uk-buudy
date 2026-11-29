@@ -38,6 +38,7 @@ export const VALID_PROMO_CODES: Record<
   BUUDY: { code: "BUUDY10", discountCents: 1000, type: "promo" },
   BUUDYBF20: { code: "BUUDYBF20", discountCents: 2000, type: "promo" },
   BUUDY10BLACKFRIDAY10: { code: "BUUDY10BLACKFRIDAY10", discountCents: 2000, type: "promo" },
+  GIFT30: { code: "GIFT30", discountCents: 3000, type: "promo" },
   VIP50: { code: "VIP50", discountCents: 5000, type: "promo" },
 };
 

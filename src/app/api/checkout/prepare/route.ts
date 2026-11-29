@@ -373,6 +373,28 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const showerHeadLines = productLines?.filter((line) => line.productId === "buudy-shower-head");
+  if (showerHeadLines && showerHeadLines.length > 0 && productLines?.every((line) => line.productId === "buudy-shower-head")) {
+    const quantity = showerHeadLines.reduce((total, line) => total + line.quantity, 0) || 1;
+    const planId = "plan_woiesAARodl7d";
+    const checkout = new URL(`/checkout/${planId}`, "https://buudy.com");
+    checkout.searchParams.set("quantity", String(quantity));
+    checkout.searchParams.set("items", `${planId}:${quantity}`);
+    checkout.searchParams.set("checkoutSource", "buudy-uk");
+    const promoCodes = [
+      ...(body.cart?.manualPromoCodes || []),
+      ...(body.cart?.promoCodes || []),
+      ...(body.cart?.manualPromoCode ? [body.cart.manualPromoCode] : []),
+    ].map((c) => c.trim().toUpperCase()).filter(Boolean);
+    if (promoCodes.includes("GIFT30")) {
+      checkout.searchParams.set("promoCode", "GIFT30");
+    }
+    return NextResponse.json(
+      { checkoutUrl: appendAttributionToAbsoluteUrl(checkout.toString(), cleanAttribution(body.attribution)) },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   if (
     productLines &&
     (!productLines.length ||
