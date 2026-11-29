@@ -62,12 +62,12 @@ export function ShowerHeadSocialProofCarousel() {
           aria-hidden="true"
         />
 
-        {/* Marquee Track with 2 identical sets for seamless continuous looping */}
-        <div className="flex w-max gap-2 sm:gap-2.5 animate-[buudy-marquee_24s_linear_infinite] hover:[animation-play-state:paused]">
+        {/* Marquee Track with 2 identical sets for seamless continuous looping - continuous motion without pause on hover or click */}
+        <div className="flex w-max gap-2 sm:gap-2.5 animate-[buudy-marquee_24s_linear_infinite] pointer-events-none select-none">
           {[...proofImages, ...proofImages].map((img, idx) => (
             <div
               key={`${img.id}-${idx}`}
-              className="relative w-[70px] sm:w-[78px] aspect-[312/552] shrink-0 overflow-hidden rounded-[12px] border border-[var(--border)]/70 bg-[var(--card)] shadow-xs transition-transform duration-200 hover:scale-[1.03]"
+              className="relative w-[70px] sm:w-[78px] aspect-[312/552] shrink-0 overflow-hidden rounded-[12px] border border-[var(--border)]/70 bg-[var(--card)] shadow-xs"
             >
               <Image
                 src={img.src}

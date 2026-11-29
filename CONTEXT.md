@@ -9,6 +9,16 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-11-29 16:35:00 +05:30 - Remove Pause and Interactions from Showerhead Proof Carousel
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
+- Tasks Completed:
+  1. Uninterrupted Marquee Motion:
+     - In `src/components/product/ShowerHeadSocialProofCarousel.tsx`, removed `hover:[animation-play-state:paused]` so the carousel does not freeze or pause when hovered.
+     - Added `pointer-events-none select-none` to the marquee track and removed `hover:scale-[1.03]` so clicking, hovering, or tapping triggers zero interaction or stoppage while keeping the items moving continuously without interruption.
+- Verification:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: 100% SUCCESS — 114/114 static pages generated cleanly with Next.js Turbopack.
+
 ## 2026-11-29 16:20:00 +05:30 - Reorder Showerhead Product Gallery Image
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
 - Tasks Completed:
@@ -2273,3 +2283,13 @@ This timestamp applies to the showerhead task entry immediately above. The first
 - Outputs E:/1st YEAR DTU/New folder/output/buudy-radiance-showerhead-2026-11-29-reference-edits/ with 01-black-friday-sale.webp, 02-shower-lifestyle.webp, 03-survey-recommendation.webp, 04-15-stage-filtration.webp, 05-hair-survey-results.webp and 06-skin-survey-results.webp. Used Sharp local glyph restoration and alpha compositing plus headless Chromium native-font artwork overlays. Validated all six files decode, exact 4096 × 4096 dimensions, readable typography, source credits, no leftover old percentages at crop review, and image orientation and likeness next to original references. Photography is resampled to 4K, and typography is rasterized at the full output resolution. No new code/build/production tests because this task only exports image assets. No need to resolve repo divergence for the delivered non-repository artwork.
 - Final Git state before this memory append: branch main, HEAD 25d95c92cba27e974e1b793e7eb6eef4a9b1d158, origin/main 25d95c92cba27e974e1b793e7eb6eef4a9b1d158, pending worktree status M CONTEXT.md
  M src/data/buudyShowerHead.ts. Only CONTEXT.md intentionally changed by this task.
+
+
+## 2026-11-29T16:30:12+05:30 — Correct only the Black Friday showerhead spray face
+
+- Owner asked for only the second of two supplied images to be edited. The first is the exact straight-on reference for the spray-hole positions, ring detail, clear plate margins and bright central insert. The second is the approved tilted Black Friday Sale / 50% off artwork. Requested one square 4K output and approved the other artwork as-is.
+- Read the workspace and UK Buudy AGENTS and context records and named README, CLAUDE, merchant and landing docs. UK repo E:/1st YEAR DTU/New folder/uk.Buudy Vercel Deployment, origin https://github.com/naman-14113114/uk-buudy.git, production https://www.buudy.co.uk. Initial git status clean on main, fetched origin, checked remotes, logs, divergence and all file states. Initial head and upstream af1e2c256b6ab3485a4c55018b7aa99b6b04fe2d, 0 ahead and 0 behind.
+- Inspected desktop attachment codex-clipboard-2ee2cb29-eb43-455c-af88-80ddf1bb6843.png (1254 square) and approved base codex-clipboard-1f6a18ae-07b6-48cf-b662-d65bd28c2f88.png (4096 square). Used built-in ImageGen for a tightly scoped spray-plate edit with the approved styling and hardware locked as references. Its standalone result approximated nozzle spacing and regenerated areas outside the face. Used its centre-insert lighting as input to the local composite. Fitted the existing inner rim and central insert to register the first attachment's actual nozzle-detail pixels directly into the target spray face using a plane projection. Retained light satin tone and helmet geometry, and kept the sale text, badge, lighting, surround, angle, and physical chrome rim and body from the exact 4K target material. No hardware lettering added.
+- Saved one image at E:/1st YEAR DTU/New folder/output/buudy-radiance-showerhead-2026-11-29-reference-edits/black-friday-corrected-spray-face-4k.png. Checked the fit preview and viewed the final square visually. Opened/decoded lossless RGB PNG, verified 4096 × 4096 and matched decoded RGB to the composed pixels. Compared all 16,777,216 pixels with the approved base. Only 2,113,111 pixels within the existing spray-face ellipse changed. Decoded RGB SHA-256 1a8c3de1c6f835c21ebac15f182f2da7be0e21871e018bf5e4fb10b4be0ebdb3. No changes to the previously delivered asset versions. No external browsing or product research needed because both reference and target were supplied and no claim was introduced or changed.
+- Standalone asset export outside the repo. No store code, asset replacements, routes, offers, checkout, production checks, builds, commit, pull, push, branch, PR or deployment. No remaining image task for this scope.
+- Final Git state before append: branch main, HEAD af1e2c256b6ab3485a4c55018b7aa99b6b04fe2d, origin/main af1e2c256b6ab3485a4c55018b7aa99b6b04fe2d, working changes none. Only this context appended in the repository.
