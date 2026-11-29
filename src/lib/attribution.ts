@@ -8,6 +8,8 @@ export const attributionKeys = [
   "utm_content",
   "msclkid",
   "gclid",
+  "gbraid",
+  "wbraid",
   "fbclid",
   "source",
 ] as const;

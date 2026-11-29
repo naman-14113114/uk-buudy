@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const GA4_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID || "G-FSV104S5S3";
+const GOOGLE_ADS_ID = "AW-11011334237";
 const BING_UET_TAG_ID =
   process.env.NEXT_PUBLIC_BING_UET_TAG_ID || "211072489";
 const MICROSOFT_SHOPPING_UET_TAG_ID = "355060364";
@@ -53,12 +54,25 @@ function initGa4() {
   loadExternalScript(
     "buudy-ga4-loader",
     `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
-      GA4_MEASUREMENT_ID,
+      GOOGLE_ADS_ID,
     )}`,
   );
 
   if (!window.__buudyGa4Ready) {
     window.gtag("js", new Date());
+    window.gtag("set", "url_passthrough", true);
+    window.gtag("set", "linker", {
+      domains: [
+        "bestproductverdict.com",
+        "www.bestproductverdict.com",
+        "buudy.co.uk",
+        "www.buudy.co.uk",
+        "buudy.com",
+        "www.buudy.com",
+      ],
+      accept_incoming: true,
+    });
+    window.gtag("config", GOOGLE_ADS_ID);
     window.__buudyGa4Ready = true;
   }
 }

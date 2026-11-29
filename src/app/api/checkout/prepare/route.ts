@@ -37,6 +37,8 @@ const passthroughAttributionKeys = [
   "utm_content",
   "msclkid",
   "gclid",
+  "gbraid",
+  "wbraid",
   "fbclid",
   "source",
 ];
