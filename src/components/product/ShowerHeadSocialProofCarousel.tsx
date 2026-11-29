@@ -49,19 +49,14 @@ const proofImages: ProofPhoto[] = [
 export function ShowerHeadSocialProofCarousel() {
   return (
     <div className="w-full mt-4">
-      {/* Horizontal Customer Photo Carousel / Marquee */}
-      <div className="relative w-full overflow-hidden py-3 border-y border-[var(--border)]/70">
-        {/* Left Gradient Fade */}
-        <div
-          className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-6 sm:w-10 bg-gradient-to-r from-[var(--cream)] to-transparent"
-          aria-hidden="true"
-        />
-        {/* Right Gradient Fade */}
-        <div
-          className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-6 sm:w-10 bg-gradient-to-l from-[var(--cream)] to-transparent"
-          aria-hidden="true"
-        />
-
+      {/* Horizontal Customer Photo Carousel / Marquee - seamless Buudy background without divider lines */}
+      <div
+        className="relative w-full overflow-hidden py-2"
+        style={{
+          maskImage: "linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent)",
+        }}
+      >
         {/* Marquee Track with 2 identical sets for seamless continuous looping - continuous motion without pause on hover or click */}
         <div className="flex w-max gap-2 sm:gap-2.5 animate-[buudy-marquee_24s_linear_infinite] pointer-events-none select-none">
           {[...proofImages, ...proofImages].map((img, idx) => (

@@ -9,6 +9,18 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-11-29 18:24:00 +05:30 - Remove Carousel Divider Lines and Align Background to Buudy Palette
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
+- Tasks Completed:
+  1. Removed Top and Bottom Divider Lines:
+     - In `src/components/product/ShowerHeadSocialProofCarousel.tsx`, removed `border-y border-[var(--border)]/70`.
+  2. Aligned Carousel Background to Buudy Section Palette:
+     - Replaced opaque `from-[var(--cream)]` gradient overlay divs with CSS `mask-image` alpha gradient.
+     - Carousel container now seamlessly inherits the native Buudy right-column background and ambient glow without boxed divider lines or color mismatches.
+- Verification:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: 100% SUCCESS — 114/114 static pages generated cleanly with Next.js Turbopack.
+
 ## 2026-11-29 16:48:00 +05:30 - Update Showerhead Hero and Gallery Images with High-Res Brand Assets
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
 - Tasks Completed:
