@@ -9,12 +9,12 @@ export const kiierrAsset = (id: string) => `/images/products/shower-head/kiierr/
 
 const gallery: ProductImage[] = [
   { src: kiierrAsset("bdca26d4-46a2-41ef-95a4-71d8a34df401"), alt: "Buudy Filtered Showerhead in polished chrome finish, front angle" },
-  { src: kiierrAsset("6573e93e-bd54-47b8-b70d-352d76f97e5e"), alt: "Buudy Filtered Showerhead fitted to fixed wall shower arm in modern bathroom" },
   { src: "/media/products/buudy-shower-head/videos/kiierr-flow.mp4", alt: "Buudy Filtered Showerhead water flow and pressure demonstration video" },
   { src: kiierrAsset("3f63e004-39cb-45cf-9afd-9abe90170997"), alt: "Running water stream from Buudy Filtered Showerhead against dark tile" },
   { src: kiierrAsset("22c0d46d-acb7-47b8-b721-6aa6d69e8ccb"), alt: "Hand holding Buudy Filtered Showerhead showing 152 mm micro-nozzle spray face" },
   { src: kiierrAsset("db515249-d30d-424c-b486-39418c7a7021"), alt: "20-stage replaceable filtration cartridge cutaway exploded view" },
   { src: kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62"), alt: "Buudy Filtered Showerhead Black Friday bundle with extra cartridges and Teflon tape" },
+  { src: kiierrAsset("6573e93e-bd54-47b8-b70d-352d76f97e5e"), alt: "Buudy Filtered Showerhead fitted to fixed wall shower arm in modern bathroom" },
 ];
 
 export const buudyShowerHead = {
