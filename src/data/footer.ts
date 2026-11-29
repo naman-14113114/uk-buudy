@@ -46,8 +46,4 @@ export const paymentIcons = [
     label: "JCB",
     src: "https://assets.thesitebase.net/themes/668/assets/images/icons/jcb.svg",
   },
-  {
-    label: "PayPal",
-    src: "https://assets.thesitebase.net/themes/668/assets/images/icons/paypal.svg",
-  },
 ];
