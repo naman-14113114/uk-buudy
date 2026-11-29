@@ -19,6 +19,7 @@ import { ProductReviewsSection } from "@/components/product/ProductReviewsSectio
 import { ShowerHeadAddToCart } from "@/components/product/ShowerHeadAddToCart";
 import { ShowerHeadDetailsAccordion } from "@/components/product/ShowerHeadDetailsAccordion";
 import { ShowerHeadFiltration } from "@/components/product/ShowerHeadFiltration";
+import { ShowerHeadSocialProofCarousel } from "@/components/product/ShowerHeadSocialProofCarousel";
 import { StickyAddToCart } from "@/components/product/StickyAddToCart";
 import { Price } from "@/components/ui/Price";
 import {
@@ -324,6 +325,9 @@ export default function BuudyShowerHeadPage() {
             <div className="mt-4">
               <ShowerHeadAddToCart />
             </div>
+
+            {/* Social Proof Marquee Carousel (Kiierr style) */}
+            <ShowerHeadSocialProofCarousel />
 
             {/* Product Details Accordion (What's in the box, Specs & fit, Shipping & returns) */}
             <ShowerHeadDetailsAccordion />
