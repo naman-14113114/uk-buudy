@@ -48,19 +48,9 @@ const proofImages: ProofPhoto[] = [
 
 export function ShowerHeadSocialProofCarousel() {
   return (
-    <div className="w-full mt-3">
-      {/* Trust & Guarantee indicator matching Kiierr */}
-      <div className="flex items-center justify-center gap-3 py-2 text-xs sm:text-[13px] text-[var(--plum)]/80 font-medium">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-          <span>Ships Today</span>
-        </div>
-        <span className="text-[var(--border)] font-normal" aria-hidden="true">|</span>
-        <span>90-Day Money Back Guarantee</span>
-      </div>
-
+    <div className="w-full mt-4">
       {/* Horizontal Customer Photo Carousel / Marquee */}
-      <div className="relative w-full overflow-hidden pt-2 pb-3.5 border-y border-[var(--border)]/70">
+      <div className="relative w-full overflow-hidden py-3 border-y border-[var(--border)]/70">
         {/* Left Gradient Fade */}
         <div
           className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-6 sm:w-10 bg-gradient-to-r from-[var(--cream)] to-transparent"

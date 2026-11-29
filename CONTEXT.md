@@ -9,6 +9,16 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-11-29 16:15:00 +05:30 - Remove Guarantee Indicator from Showerhead Proof Carousel
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
+- Tasks Completed:
+  1. Scope Discipline & Minimal Changes:
+     - In `src/components/product/ShowerHeadSocialProofCarousel.tsx`, removed the "Ships Today | 90-Day Money Back Guarantee" line above the carousel.
+     - Preserved the full customer photo marquee carousel directly below the Add to Cart button and above the accordions.
+- Verification:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: 100% SUCCESS — 114/114 static pages generated cleanly with Next.js Turbopack.
+
 ## 2026-11-29 16:10:00 +05:30 - Showerhead Social Proof Customer Photo Marquee Carousel Below Add to Cart
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment` (`/products/buudy-shower-head`).
 - Tasks Completed:
@@ -2232,3 +2242,13 @@ This timestamp applies to the showerhead task entry immediately above. The first
   - Production build `npm run build`: 114/114 static pages generated cleanly in Next.js Turbopack.
   - Rendered DOM check: Verified sticky gallery (`lg:sticky`), all 4 percentages, review section directly above FAQ, and 0 occurrences of "Buudy" in review bodies.
 
+
+
+## 2026-11-29T16:12:41+05:30 — Six 4K RadianceFlow-style UK Buudy Shower Head images
+
+- User asked for six image-only replacements based on the six supplied square visual references. User reported now sourcing the same hardware as on https://kiierr.com/products/radiance-flow and asked to match its physical design, specs and percentages, use the Buudy font/theme with no purple backgrounds, and return 1:1 4K deliverables. Used the attached images as design/composition references and the Kiierr product photos as geometry/material references. Generated all new photographic visuals. No on-product text, trademark, third-party photograph, testimonial portrait, copied media or packaging in the final files.
+- UK repo E:/1st YEAR DTU/New folder/uk.Buudy Vercel Deployment, domain https://www.buudy.co.uk, GitHub https://github.com/naman-14113114/uk-buudy.git. Read workspace and repo AGENTS.md and full context programmatically, CLAUDE.md, README, named merchant/mask docs, src/app/layout.tsx and src/app/globals.css, generated Latin WOFF2 font variants and the published showerhead data in origin/main. At first Git check local main was 5f6e4e1780c1793bcb0445f446b2c9ccf17f4d51 and initial worktree clean; fetch showed origin/main e31973656b0a4b50f0838d82ae92b4f030cff0df for checkout and coupon integration. A separate worktree activity advanced local main to origin and made page/carousel edits while this standalone asset task ran. No repository code was written or pulled by this task. Collected and reconciled status, remotes, fetch, history, staged/unstaged deltas and paths. Final status is listed below.
+- Read Kiierr public product gallery, hardware detailing, 15-stage groups, and 30-day on-page participant reporting (112 people). The new hardware visuals use the bright satin-silver radially perforated plate, plain circular centre disc, polished steel rim and cylindrical rear housing. The filter close-up shows a plain white cartridge with mesh. Rendered Kiierr's 93% softer/easier-to-detangle hair and 87% less hair in brush/drain, 89% clearer-looking/more radiant skin, and 9 in 10 would recommend. Source and survey basis are visible in the relevant art. Used Kiierr's 15 stages (mesh 1–2, KDF-55 3–5, vitamin C 6–7, alkaline ion 8–12, carbon 13–15), with an illustrative assembly label and Kiierr specification credit. The current checkout's 20-stage older web copy and the attachment's Cold Life chlorine-test numbers and testimonial are outside these assets. Replaced the celebrity endorsement reference with an original survey-recommendation panel rather than transferring anyone's endorsement. Retained requested Black Friday 50% offer artwork, matching the local repository's £149 vs £299 compare-at at inspection. No independent product or survey testing carried out.
+- Outputs only, separate from repository: E:/1st YEAR DTU/New folder/output/buudy-radiance-showerhead-2026-11-29/01-black-friday-sale.webp, 02-shower-lifestyle.webp, 03-survey-recommendation.webp, 04-15-stage-filtration.webp, 05-hair-survey-results.webp and 06-skin-survey-results.webp. One 4096 × 4096 WEBP each. Built-in ImageGen original 1254-square plates, Lanczos raster export to 4096, with full-output-resolution Fraunces/Inter/JetBrains Mono typography. Backgrounds are limestone, Carrara, neutral grey, warm ivory tile and slate-blue tile. Original prompts keyed sale/lifestyle/recommend/filtration/hair/skin specified product geometry, layout, and no text. Two lifestyle generations were blocked during initial output, so replaced both with fully clothed, nonsexual spa editorial photography. Chromium capture initially stalled in a reused session. Switched to isolated, single-capture sessions and reduced intermediate JPEG transport size for the detail-heavy skin composition. The user receives the final raster assets only.
+- Closed with all six files opened and decoded in Pillow, exact WEBP dimensions checked, required fonts and composition overflow checked during Chromium rendering, and the six final images viewed together at 500-pixel-square for visual QA. Used the Kiierr CDN reference images only during research/generation. No production preview, site page, shopping, checkout, no order, no commit, no push, no branch, no PR and no deployment. No routes changed. Local context update is append-only and the previous bytes are preserved. Future deployment or product specifications changes require a separate implementation request.
+- Git after asset generation, before this context append: branch main, HEAD b4c4c67b6ae7d5c2bf4acbbd36d8ac0b7b6f9cc2, origin/main b4c4c67b6ae7d5c2bf4acbbd36d8ac0b7b6f9cc2, ahead/behind 0/0. Worktree status: [].
