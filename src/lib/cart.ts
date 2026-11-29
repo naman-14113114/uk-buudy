@@ -1,5 +1,4 @@
 import { getProductById, getProductBySlug, type Product } from "@/data/products";
-import { SHOWER_HEAD_ID } from "@/data/buudyShowerHead";
 
 export type CartLineType = "product" | "gift";
 
@@ -377,7 +376,7 @@ export function calculateCartTotals(
     return acc + getPromoDiscountCents(code);
   }, 0);
   const promoEligibleSubtotalCents = productLines.reduce(
-    (total, line) => line.productId === SHOWER_HEAD_ID ? total : total + line.unitPriceCents * line.quantity,
+    (total, line) => total + line.unitPriceCents * line.quantity,
     0,
   );
   const promoDiscountCents = Math.min(totalPromoDiscountCents, promoEligibleSubtotalCents);
