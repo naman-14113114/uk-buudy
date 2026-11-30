@@ -335,11 +335,14 @@ export async function POST(request: NextRequest) {
     ].map((c) => c.trim().toUpperCase()).filter(Boolean);
 
     const hasBuudy = allPromoCodes.includes("BUUDY10") || allPromoCodes.includes("BUUDY");
+    const hasCyberMonday = allPromoCodes.includes("CYBERMONDAY10");
     const hasBlackFriday = allPromoCodes.includes("BLACKFRIDAY10");
 
     let promoToSend = "";
-    if (hasBuudy && hasBlackFriday) {
+    if (hasBuudy && (hasCyberMonday || hasBlackFriday)) {
       promoToSend = "BUUDYBF20";
+    } else if (hasCyberMonday) {
+      promoToSend = "CYBERMONDAY10";
     } else if (hasBlackFriday) {
       promoToSend = "BLACKFRIDAY10";
     } else if (hasBuudy) {

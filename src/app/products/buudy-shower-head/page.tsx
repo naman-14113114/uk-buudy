@@ -196,7 +196,7 @@ const faqs = [
   {
     question: "How often do I replace the filter cartridge?",
     answer:
-      "Every 90 days, or about 10,000 gallons — sooner if your household showers multiple times a day. The Black Friday bundle includes 3 total cartridges (9 months of pure filtered water). Swapping a cartridge takes about 30 seconds: simply twist open the housing, pop in the fresh cartridge, and hand-tighten.",
+      "Every 90 days, or about 10,000 gallons — sooner if your household showers multiple times a day. The Cyber Monday bundle includes 3 total cartridges (9 months of pure filtered water). Swapping a cartridge takes about 30 seconds: simply twist open the housing, pop in the fresh cartridge, and hand-tighten.",
   },
   {
     question: "Is it safe for color-treated or keratin-treated hair?",
@@ -214,7 +214,7 @@ const faqs = [
       "Almost certainly. It is engineered with a standard G 1/2\" universal threaded connection that screws directly onto standard fixed shower arms across the UK and Europe. No tools or plumbing modifications required.",
   },
   {
-    question: "What is included in the Black Friday bundle?",
+    question: "What is included in the Cyber Monday bundle?",
     answer:
       "You receive the complete Buudy Filtered Showerhead in mirror-polished chrome, 1 pre-installed 20-stage filter cartridge, 2 additional replacement cartridges (9 months total supply), plumber's Teflon seal tape, and a leak-proof rubber O-ring.",
   },
@@ -301,19 +301,19 @@ export default function BuudyShowerHeadPage() {
               ))}
             </ul>
 
-            {/* Black Friday Bundle Presentation Card */}
+            {/* Cyber Monday Bundle Presentation Card */}
             <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 shadow-sm">
               <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border)]">
                 <Image
                   src={kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62")}
-                  alt="Buudy Filtered Showerhead complete Black Friday bundle with extra cartridges"
+                  alt="Buudy Filtered Showerhead complete Cyber Monday bundle with extra cartridges"
                   fill
                   className="object-cover"
                 />
               </div>
               <div>
                 <p className="buudy-display text-lg leading-tight sm:text-xl text-[var(--plum)]">
-                  Black Friday Bundle Included
+                  Cyber Monday Bundle Included
                 </p>
                 <p className="mt-1 text-xs sm:text-sm leading-5 text-[var(--muted)]">
                   {showerHeadBundleDescription}
