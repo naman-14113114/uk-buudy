@@ -20,6 +20,7 @@ import {
   emptyCart,
   ensureProductInCart,
   getAppliedManualPromoCode,
+  isPromoCodeEligibleForLines,
   normalizeManualPromoCode,
   normalizeCartLines,
   upsertProductCartLines,
@@ -226,8 +227,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         : state.manualPromoCode
         ? [state.manualPromoCode]
         : [];
-    return Array.from(new Set(codes.map(getAppliedManualPromoCode).filter(Boolean)));
-  }, [state.manualPromoCode, state.manualPromoCodes]);
+    return Array.from(new Set(codes.map(getAppliedManualPromoCode).filter(Boolean))).filter((code) =>
+      isPromoCodeEligibleForLines(code, state.lines),
+    );
+  }, [state.lines, state.manualPromoCode, state.manualPromoCodes]);
 
   function addProduct(product: Product, quantity = 1) {
     const current = latestState.current;
@@ -283,22 +286,32 @@ export function CartProvider({ children }: { children: ReactNode }) {
   function applyManualPromoCode(code: string) {
     const canonical = getAppliedManualPromoCode(code);
     if (!canonical) return false;
+    if (!isPromoCodeEligibleForLines(canonical, latestState.current.lines)) return false;
 
-    let applied = false;
+    const existingCodes =
+      latestState.current.manualPromoCodes && latestState.current.manualPromoCodes.length > 0
+        ? latestState.current.manualPromoCodes
+        : latestState.current.manualPromoCode
+        ? [latestState.current.manualPromoCode]
+        : [];
+
+    if (existingCodes.includes(canonical)) {
+      return true;
+    }
+
     setState((current) => {
-      const existingCodes =
+      const currCodes =
         current.manualPromoCodes && current.manualPromoCodes.length > 0
           ? current.manualPromoCodes
           : current.manualPromoCode
           ? [current.manualPromoCode]
           : [];
 
-      if (existingCodes.includes(canonical)) {
+      if (currCodes.includes(canonical) || !isPromoCodeEligibleForLines(canonical, current.lines)) {
         return current;
       }
 
-      applied = true;
-      const nextCodes = [...existingCodes, canonical];
+      const nextCodes = [...currCodes, canonical];
       return {
         ...current,
         manualPromoCode: nextCodes[0] || "",
@@ -306,7 +319,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       };
     });
 
-    return applied;
+    return true;
   }
 
   function removeManualPromoCode(code?: string) {

@@ -30,7 +30,12 @@ export const manualPromoDiscountCents = 1000;
 
 export const VALID_PROMO_CODES: Record<
   string,
-  { code: string; discountCents: number; type: "promo" | "gift_card" }
+  {
+    code: string;
+    discountCents: number;
+    type: "promo" | "gift_card";
+    minProductUnitPriceCents?: number;
+  }
 > = {
   BLACKFRIDAY10: { code: "BLACKFRIDAY10", discountCents: 1000, type: "promo" },
   CYBERMONDAY10: { code: "CYBERMONDAY10", discountCents: 1000, type: "promo" },
@@ -39,6 +44,12 @@ export const VALID_PROMO_CODES: Record<
   BUUDYBF20: { code: "BUUDYBF20", discountCents: 2000, type: "promo" },
   BUUDY10BLACKFRIDAY10: { code: "BUUDY10BLACKFRIDAY10", discountCents: 2000, type: "promo" },
   GIFT30: { code: "GIFT30", discountCents: 3000, type: "promo" },
+  EX64FY32Z556: {
+    code: "EX64FY32Z556",
+    discountCents: 3000,
+    type: "gift_card",
+    minProductUnitPriceCents: 9001,
+  },
   VIP50: { code: "VIP50", discountCents: 5000, type: "promo" },
 };
 
@@ -71,6 +82,21 @@ export function getAppliedManualPromoCode(code: string | null | undefined) {
 export function getPromoDiscountCents(code: string | null | undefined): number {
   const config = getPromoCodeConfig(code);
   return config ? config.discountCents : 0;
+}
+
+export function isPromoCodeEligibleForLines(
+  code: string | null | undefined,
+  lines: CartLine[],
+): boolean {
+  const config = getPromoCodeConfig(code);
+  if (!config) return false;
+  if (!config.minProductUnitPriceCents) return true;
+  return lines.some(
+    (line) =>
+      line.type === "product" &&
+      line.quantity > 0 &&
+      line.unitPriceCents >= config.minProductUnitPriceCents!,
+  );
 }
 
 export function isProtocolProduct(product: Product | { id?: string; slug?: string; template?: string }) {
@@ -372,8 +398,9 @@ export function calculateCartTotals(
   );
   const savingsCents = Math.max(compareAtCents - subtotalCents, 0);
 
-  // Sum unique applied promo code discounts (allows both BUUDY10 and BLACKFRIDAY10)
+  // Sum unique applied promo code discounts (respecting per-product min price rules)
   const totalPromoDiscountCents = uniqueAppliedCodes.reduce((acc, code) => {
+    if (!isPromoCodeEligibleForLines(code, lines)) return acc;
     return acc + getPromoDiscountCents(code);
   }, 0);
   const promoEligibleSubtotalCents = productLines.reduce(

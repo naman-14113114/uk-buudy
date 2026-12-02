@@ -2,11 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, X } from "lucide-react";
-import { getAppliedManualPromoCode } from "@/lib/cart";
+import { getAppliedManualPromoCode, getPromoCodeConfig, isPromoCodeEligibleForLines } from "@/lib/cart";
 import { useCart } from "./CartProvider";
 
 export function PromoCodeBox() {
   const {
+    lines,
     applyManualPromoCode,
     removeManualPromoCode,
     manualPromoCodes,
@@ -30,9 +31,17 @@ export function PromoCodeBox() {
     const trimmed = code.trim();
     if (!trimmed) return;
 
+    const config = getPromoCodeConfig(trimmed);
     const canonical = getAppliedManualPromoCode(trimmed);
-    if (!canonical) {
+    if (!canonical || !config) {
       setMessage("Invalid promo code.");
+      setStatus("error");
+      return;
+    }
+
+    if (!isPromoCodeEligibleForLines(canonical, lines)) {
+      const minGbp = Math.floor((config.minProductUnitPriceCents || 0) / 100);
+      setMessage(`Code ${canonical} is only valid for products priced over £${minGbp}.`);
       setStatus("error");
       return;
     }

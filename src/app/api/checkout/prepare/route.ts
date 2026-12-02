@@ -334,12 +334,15 @@ export async function POST(request: NextRequest) {
       ...(body.cart?.manualPromoCode ? [body.cart.manualPromoCode] : []),
     ].map((c) => c.trim().toUpperCase()).filter(Boolean);
 
+    const hasGiftCard30 = allPromoCodes.includes("EX64FY32Z556");
     const hasBuudy = allPromoCodes.includes("BUUDY10") || allPromoCodes.includes("BUUDY");
     const hasCyberMonday = allPromoCodes.includes("CYBERMONDAY10");
     const hasBlackFriday = allPromoCodes.includes("BLACKFRIDAY10");
 
     let promoToSend = "";
-    if (hasBuudy && (hasCyberMonday || hasBlackFriday)) {
+    if (hasGiftCard30) {
+      promoToSend = "EX64FY32Z556";
+    } else if (hasBuudy && (hasCyberMonday || hasBlackFriday)) {
       promoToSend = "BUUDYBF20";
     } else if (hasCyberMonday) {
       promoToSend = "CYBERMONDAY10";
@@ -389,7 +392,9 @@ export async function POST(request: NextRequest) {
       ...(body.cart?.promoCodes || []),
       ...(body.cart?.manualPromoCode ? [body.cart.manualPromoCode] : []),
     ].map((c) => c.trim().toUpperCase()).filter(Boolean);
-    if (promoCodes.includes("GIFT30")) {
+    if (promoCodes.includes("EX64FY32Z556")) {
+      checkout.searchParams.set("promoCode", "EX64FY32Z556");
+    } else if (promoCodes.includes("GIFT30")) {
       checkout.searchParams.set("promoCode", "GIFT30");
     }
     return NextResponse.json(
