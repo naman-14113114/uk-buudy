@@ -17,7 +17,7 @@ const QUICK_CHECKS = [
   {
     number: "02",
     title: "Slide the top edge switch to ON",
-    body: "Hold the mask right-way up and slide the physical top switch toward the ON position next to the USB-C port. A brief flash means the mask self-test is working.",
+    body: "Hold the mask right-way up and slide the physical top switch toward the ON position next to the 5V/0.5A port. A brief flash confirms the self-test.",
   },
   {
     number: "03",
@@ -31,7 +31,7 @@ const VISUAL_STEPS: StepItem[] = [
     step: "Step 01",
     title: "Charge Fully, Then Unplug",
     description:
-      "Charge via the included USB-C cable until the indicator finishes charging, then unplug the cable completely before switching on.",
+      "Charge via the included USB-C cable until charging finishes, then unplug the cable completely before switching on.",
     image: "/media/products/buudy-led-mask/how-to-use/buudy-step-01-charge-and-unplug.jpg",
     highlight: "Safety lockout active while plugged in",
   },
@@ -88,141 +88,167 @@ const VISUAL_STEPS: StepItem[] = [
   },
 ];
 
-const VIDEOS = [
-  {
-    badge: "Must-Watch First (20s)",
-    title: "How to Switch On & Use the Forehead Sensor",
-    description:
-      "Watch the exact hand placement on the outer bronze forehead sensor after unplugging USB-C and sliding the top edge switch to ON.",
-    src: "/media/products/buudy-led-mask/how-to-use/buudy-led-mask-how-to-turn-on.mp4",
-    poster: "/images/products/buudy-led-mask/buudy-7-colour-led-mask-how-to-use-poster-uk.webp",
-  },
-  {
-    badge: "Full UK Walkthrough",
-    title: "Complete How-To-Use Video Guide",
-    description:
-      "Step-by-step setup covering strap adjustment, cleansing prep, session timing, and colour selection for face and neck.",
-    src: "/media/products/buudy-led-mask/videos/buudy-7-colour-led-mask-how-to-use-guide-uk.mp4",
-    poster: "/images/products/buudy-led-mask/buudy-7-colour-led-mask-how-to-use-poster-uk.webp",
-  },
-  {
-    badge: "Spectrum Overview",
-    title: "7 Light Modes & Near-Infrared Showcase",
-    description:
-      "See every therapeutic wavelength mode in action and how to select your ideal routine for skin renewal, clarity, or calm.",
-    src: "/media/products/buudy-led-mask/videos/buudy-7-colour-led-mask-7-light-modes-showcase-uk.mp4",
-    poster: "/images/products/buudy-led-mask/buudy-7-colour-led-mask-unboxing-video-poster-16s-uk.webp",
-  },
-];
-
 export function HowToUseMaskPage() {
   return (
     <div className="bg-[var(--cream)] text-[var(--plum)]">
-      {/* Hero */}
-      <section className="border-b border-[var(--border)] bg-[radial-gradient(circle_at_top_right,rgba(168,112,48,0.12),transparent_42%),var(--cream)] py-14 sm:py-20">
+      {/* Hero + Immediate Turn-On Video */}
+      <section className="border-b border-[var(--border)] bg-[radial-gradient(circle_at_top_right,rgba(168,112,48,0.12),transparent_42%),var(--cream)] py-12 sm:py-16">
         <div className="buudy-wrap">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="buudy-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--gold)]">
-              Buudy Cleopatra&trade; Edition &middot; Official Video &amp; Visual Setup Guide
-            </p>
-            <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-5xl">
-              How to Turn On &amp; Use Your Buudy LED Mask
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-              Follow the short videos and 8 visual steps below. Almost every first-time power question comes down to
-              unplugging the USB-C cable first and tapping the{" "}
-              <strong className="text-[var(--ink)]">outer bronze forehead sensor</strong> rather than the white inside
-              of the mask.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#video-guides"
-                className="inline-flex items-center justify-center rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:opacity-95"
-              >
-                Watch Video Guides
-              </a>
-              <a
-                href="/Buudy-Cleopatra-LED-Mask-User-Manual.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-[var(--plum)] bg-white/80 px-6 py-3 text-sm font-semibold text-[var(--plum)] transition hover:bg-white"
-              >
-                Download PDF User Manual
-              </a>
-            </div>
-          </div>
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_320px]">
+            <div>
+              <p className="buudy-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--gold)]">
+                Buudy Cleopatra&trade; Edition &middot; Official Video &amp; Visual Setup Guide
+              </p>
+              <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-5xl">
+                How to Turn On &amp; Use Your Buudy LED Mask
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+                Watch the quick 18-second demonstration alongside and follow the visual steps below. Almost every
+                first-time power question comes down to unplugging the USB-C cable first and tapping the{" "}
+                <strong className="text-[var(--ink)]">outer bronze forehead sensor</strong> rather than pressing the
+                white inside of the mask.
+              </p>
 
-          {/* Critical 3-step banner */}
-          <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
-            {QUICK_CHECKS.map((item) => (
-              <div
-                key={item.number}
-                className="rounded-2xl border border-[var(--border)] bg-white/90 p-6 shadow-sm"
-              >
-                <span className="buudy-mono inline-block rounded-full bg-[var(--plum)] px-3 py-1 text-xs font-semibold text-[var(--cream)]">
-                  Rule {item.number}
-                </span>
-                <h2 className="mt-3 font-serif text-lg font-semibold text-[var(--ink)]">
-                  {item.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#video-guides"
+                  className="inline-flex items-center justify-center rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:opacity-95"
+                >
+                  More Video Walkthroughs
+                </a>
+                <a
+                  href="/Buudy-Cleopatra-LED-Mask-User-Manual.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-[var(--plum)] bg-white/80 px-6 py-3 text-sm font-semibold text-[var(--plum)] transition hover:bg-white"
+                >
+                  Download PDF User Manual
+                </a>
               </div>
-            ))}
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                {QUICK_CHECKS.map((item) => (
+                  <div
+                    key={item.number}
+                    className="rounded-2xl border border-[var(--border)] bg-white/90 p-5 shadow-sm"
+                  >
+                    <span className="buudy-mono inline-block rounded-full bg-[var(--plum)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--cream)]">
+                      Rule {item.number}
+                    </span>
+                    <h2 className="mt-2.5 font-serif text-base font-semibold text-[var(--ink)]">
+                      {item.title}
+                    </h2>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Featured Portrait 9:16 Turn-On Clip */}
+            <article className="mx-auto w-full max-w-[320px] overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-md">
+              <div className="aspect-[9/16] w-full overflow-hidden bg-black">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/media/products/buudy-led-mask/how-to-use/poster-turn-on.jpg"
+                  style={{ width: "100%", height: "100%" }}
+                  className="block object-cover"
+                >
+                  <source
+                    src="/media/products/buudy-led-mask/how-to-use/buudy-led-mask-how-to-turn-on.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+              <div className="p-4">
+                <span className="buudy-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">
+                  Must-Watch First (18s)
+                </span>
+                <h2 className="mt-1 font-serif text-base font-semibold text-[var(--ink)]">
+                  Top Switch &amp; Forehead Touch Sensor
+                </h2>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* Video Guides */}
+      {/* Equal-Height Landscape 16:9 + Square 1:1 Video Guides */}
       <section id="video-guides" className="border-b border-[var(--border)] py-14 sm:py-20">
         <div className="buudy-wrap">
           <div className="mx-auto max-w-3xl text-center">
             <p className="buudy-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
-              Step-by-Step Video Demonstrations
+              Full Video Walkthroughs
             </p>
             <h2 className="mt-3 font-serif text-2xl font-semibold text-[var(--ink)] sm:text-4xl">
-              Watch Before Your First Session
+              Unboxing, First Session &amp; 7 Colour Modes
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-              Tap play on any video below for close-up demonstrations of the power switch, capacitive forehead touch
-              zones, and full LED treatment cycle.
+              Tap play on either video below for the complete 6-minute UK routine walkthrough or a quick view of all 7
+              therapeutic wavelengths.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-3">
-            {VIDEOS.map((video) => (
-              <article
-                key={video.src}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm"
-              >
-                <div className="relative aspect-[4/5] w-full bg-[#1a0d1b]">
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={video.poster}
-                    className="h-full w-full object-contain"
-                  >
-                    <source src={video.src} type="video/mp4" />
-                    Your browser does not support video playback.{" "}
-                    <a href={video.src} className="underline">
-                      Open MP4 video
-                    </a>
-                    .
-                  </video>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="buudy-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">
-                    {video.badge}
-                  </span>
-                  <h3 className="mt-2 font-serif text-xl font-semibold text-[var(--ink)]">
-                    {video.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                    {video.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+          <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-[1.778fr_1fr]">
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="aspect-video w-full overflow-hidden bg-black">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/images/products/buudy-led-mask/buudy-7-colour-led-mask-how-to-use-poster-uk.webp"
+                  style={{ width: "100%", height: "100%" }}
+                  className="block object-cover"
+                >
+                  <source
+                    src="/media/products/buudy-led-mask/videos/buudy-7-colour-led-mask-how-to-use-guide-uk.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+              <div className="flex-1 p-6">
+                <span className="buudy-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">
+                  Full UK Walkthrough (5m 58s)
+                </span>
+                <h3 className="mt-2 font-serif text-xl font-semibold text-[var(--ink)]">
+                  Complete How-To-Use Video Guide
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                  Step-by-step setup covering unboxing, strap fit, cleansing prep, session timing, and colour selection
+                  for face and neck.
+                </p>
+              </div>
+            </article>
+
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="aspect-square w-full overflow-hidden bg-black">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/media/products/buudy-led-mask/how-to-use/poster-7-modes.jpg"
+                  style={{ width: "100%", height: "100%" }}
+                  className="block object-cover"
+                >
+                  <source
+                    src="/media/products/buudy-led-mask/videos/buudy-7-colour-led-mask-7-light-modes-showcase-uk.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+              <div className="flex-1 p-6">
+                <span className="buudy-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">
+                  Spectrum Overview (10s)
+                </span>
+                <h3 className="mt-2 font-serif text-xl font-semibold text-[var(--ink)]">
+                  7 Light Modes &amp; 830nm NIR
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                  Preview each wavelength mode and see how the touch zones illuminate the mask.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
