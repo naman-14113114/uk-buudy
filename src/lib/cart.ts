@@ -39,6 +39,7 @@ export const VALID_PROMO_CODES: Record<
 > = {
   BLACKFRIDAY10: { code: "BLACKFRIDAY10", discountCents: 1000, type: "promo" },
   CYBERMONDAY10: { code: "CYBERMONDAY10", discountCents: 1000, type: "promo" },
+  CHRISTMAS10: { code: "CHRISTMAS10", discountCents: 1000, type: "promo" },
   BUUDY10: { code: "BUUDY10", discountCents: 1000, type: "promo" },
   BUUDY: { code: "BUUDY10", discountCents: 1000, type: "promo" },
   BUUDYBF20: { code: "BUUDYBF20", discountCents: 2000, type: "promo" },

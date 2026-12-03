@@ -110,7 +110,7 @@ export function PromoCodeBox() {
         </p>
       ) : null}
 
-      {/* Active Promo Code Pills (supports multiple applied promo codes, e.g. BUUDY10 and CYBERMONDAY10) */}
+      {/* Active Promo Code Pills (supports multiple applied promo codes, e.g. BUUDY10 and CHRISTMAS10) */}
       {appliedList.length > 0 ? (
         <div className="flex flex-wrap gap-2 pt-1">
           {appliedList.map((applied) => (

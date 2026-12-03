@@ -532,7 +532,7 @@ export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
       badge = "Order Check-In";
       headline = "An honest status check on your Buudy Cleopatra™ Edition";
       introHtml = `
-        <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">We wanted to check in on your order (<strong>${escapeHtml(input.orderId)}</strong>) while peak Cyber Monday demand moves through our optical calibration and courier queues.</p>
+        <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">We wanted to check in on your order (<strong>${escapeHtml(input.orderId)}</strong>) while peak Christmas demand moves through our optical calibration and courier queues.</p>
         <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">Your bundle is active in our dispatch pipeline, and we&rsquo;ve attached your PDF User Manual and linked your setup video below ahead of arrival so you have everything ready in one place.</p>
       `;
       introText = `We wanted to send a quick check-in on order ${input.orderId}. Your Buudy Cleopatra Edition LED Mask is active in our dispatch queue and your digital setup pack is attached below.`;

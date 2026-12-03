@@ -57,21 +57,24 @@ export function buildFastWhopCheckoutUrl(
   const quantity = products.reduce((sum, line) => sum + line.quantity, 0);
   if (quantity > 100) return null;
   const promoCodes = codes.map(code => code.trim().toUpperCase()).filter(Boolean);
-  if (promoCodes.some(code => !["AUTO", "GLOWKIT", "BUUDY", "BUUDY10", "BLACKFRIDAY10", "CYBERMONDAY10", "BUUDYBF20", "BUUDY10BLACKFRIDAY10", "EX64FY32Z556", "VIP50"].includes(code))) return null;
+  if (promoCodes.some(code => !["AUTO", "GLOWKIT", "BUUDY", "BUUDY10", "BLACKFRIDAY10", "CYBERMONDAY10", "CHRISTMAS10", "BUUDYBF20", "BUUDY10BLACKFRIDAY10", "EX64FY32Z556", "VIP50"].includes(code))) return null;
   const checkout = new URL("/checkout/plan_IY6bXASo3Gh15", "https://buudy.com");
   checkout.searchParams.set("quantity", String(quantity));
   checkout.searchParams.set("items", `plan_IY6bXASo3Gh15:${quantity}`);
   checkout.searchParams.set("checkoutSource", "buudy-uk");
   const hasGiftCard30 = promoCodes.includes("EX64FY32Z556");
   const hasBuudy = promoCodes.includes("BUUDY10") || promoCodes.includes("BUUDY");
+  const hasChristmas = promoCodes.includes("CHRISTMAS10");
   const hasCyberMonday = promoCodes.includes("CYBERMONDAY10");
   const hasBlackFriday = promoCodes.includes("BLACKFRIDAY10");
 
   let promoToSend = "";
   if (hasGiftCard30) {
     promoToSend = "EX64FY32Z556";
-  } else if (hasBuudy && (hasCyberMonday || hasBlackFriday)) {
+  } else if (hasBuudy && (hasChristmas || hasCyberMonday || hasBlackFriday)) {
     promoToSend = "BUUDYBF20";
+  } else if (hasChristmas) {
+    promoToSend = "CHRISTMAS10";
   } else if (hasCyberMonday) {
     promoToSend = "CYBERMONDAY10";
   } else if (hasBlackFriday) {
