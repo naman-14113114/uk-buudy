@@ -91,7 +91,8 @@ const FULL_NAME_OVERRIDES: Record<string, string> = {
 const BANNED_CONTENT_PATTERN =
   /\b(china|shenzhen|yunexpress|hypersku|aftership|90[- ]?day)\b/i;
 
-let cachedPdfBuffer: Buffer | null = null;
+let cachedCleanPdfBuffer: Buffer | null = null;
+let cachedUnboxingPdfBuffer: Buffer | null = null;
 
 function cleanEnv(value: string | undefined): string {
   return String(value || "").replace(/[\r\n]/g, "").trim();
@@ -389,31 +390,40 @@ async function hasSentEventInImap(
   }
 }
 
-async function loadManualPdfBuffer(): Promise<Buffer> {
-  if (cachedPdfBuffer) return cachedPdfBuffer;
+async function loadManualPdfBuffer(isUnboxingStage: boolean): Promise<Buffer> {
+  if (isUnboxingStage && cachedUnboxingPdfBuffer) return cachedUnboxingPdfBuffer;
+  if (!isUnboxingStage && cachedCleanPdfBuffer) return cachedCleanPdfBuffer;
+
+  const targetFilename = isUnboxingStage
+    ? MANUAL_PDF_FILENAME
+    : CLEAN_MANUAL_PDF_FILENAME;
+  const targetUrl = isUnboxingStage ? MANUAL_PDF_URL : CLEAN_MANUAL_PDF_URL;
+
   try {
     const buf = await readFile(
       /*turbopackIgnore: true*/ path.join(
         /*turbopackIgnore: true*/ process.cwd(),
         "public",
-        MANUAL_PDF_FILENAME,
+        targetFilename,
       ),
     );
     if (buf.byteLength > 10_000) {
-      cachedPdfBuffer = buf;
+      if (isUnboxingStage) cachedUnboxingPdfBuffer = buf;
+      else cachedCleanPdfBuffer = buf;
       return buf;
     }
   } catch {
     // Fall through to remote fetch fallback
   }
-  const response = await fetch(MANUAL_PDF_URL, {
+  const response = await fetch(targetUrl, {
     signal: AbortSignal.timeout(8000),
   });
   if (!response.ok) {
     throw new Error(`Unable to load PDF manual (${response.status})`);
   }
   const buf = Buffer.from(await response.arrayBuffer());
-  cachedPdfBuffer = buf;
+  if (isUnboxingStage) cachedUnboxingPdfBuffer = buf;
+  else cachedCleanPdfBuffer = buf;
   return buf;
 }
 
@@ -467,10 +477,15 @@ export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
       ? input.trackingNumber.trim()
       : "";
   const carrier = resolveCarrierDisplay(tracking, input.carrier);
+  const rawCheckpoint = sanitizePublicText(input.latestCheckpoint);
+  const safeCheckpoint =
+    !isUnboxingStage && /calibrat|cleopatra/i.test(rawCheckpoint)
+      ? ""
+      : rawCheckpoint;
   const checkpoint =
-    sanitizePublicText(input.latestCheckpoint) ||
+    safeCheckpoint ||
     (input.milestone === "confirmed"
-      ? "Order Confirmed & Preparing for Dispatch"
+      ? "Order Confirmed & Preparing Dispatch"
       : input.milestone === "delivered"
         ? "Delivered Safely"
         : "Moving Through Tracked Network");
@@ -836,7 +851,7 @@ export async function sendSpacemailLifecycleEmail(
     const attachmentFilename = isUnboxingStage
       ? MANUAL_PDF_FILENAME
       : CLEAN_MANUAL_PDF_FILENAME;
-    const pdfBuffer = await loadManualPdfBuffer();
+    const pdfBuffer = await loadManualPdfBuffer(isUnboxingStage);
     const messageId = `<buudy-${input.milestone}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}@buudy.co.uk>`;
 
     const composer = new MailComposer({
