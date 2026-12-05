@@ -9,6 +9,28 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-12-05 08:24:00 +05:30 - Advance All 10 Product Review Datasets by +2 Days to 01 Dec 2026
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment`
+- Remote Target: `https://github.com/naman-14113114/uk-buudy.git` (`origin/main`)
+- Tasks Completed:
+  1. **Git Sync**: Pulled latest changes from `origin/main` (fast-forward `4e27ef0..8402cd9`).
+  2. **Review Date Advancement (+2 Days to `2026-12-01`)**:
+     - Executed `node update-review-dates.js 2`, shifting all 10 product review files (12,896 reviews total) forward by `+2 days` (`max=2026-11-29` → `max=2026-12-01`) while preserving `HH:mm:ss +0000 UTC` timestamps:
+       * `buudy-aha-peeling-concentrate-reviews.json` (342 reviews): `2026-06-24` → `2026-12-01`.
+       * `buudy-face-wash-reviews.json` (485 reviews): `2025-10-29` → `2026-12-01`.
+       * `buudy-hyaluronic-serum-reviews.json` (532 reviews): `2025-10-13` → `2026-12-01`.
+       * `buudy-ipl-hair-removal-device-reviews.json` (2,000 reviews): `2024-06-10` → `2026-12-01`.
+       * `buudy-led-mask-reviews.json` (4,277 reviews): `2024-05-22` → `2026-12-01`.
+       * `buudy-peptide-serum-reviews.json` (486 reviews): `2026-08-02` → `2026-12-01`.
+       * `buudy-prebiotics-serum-reviews.json` (496 reviews): `2025-10-22` → `2026-12-01`.
+       * `buudy-red-torch-reviews.json` (1,146 reviews): `2025-09-26` → `2026-12-01`.
+       * `buudy-renewal-collection-box-reviews.json` (489 reviews): `2026-04-25` → `2026-12-01`.
+       * `buudy-shower-head-reviews.json` (2,643 reviews): `2023-06-19` → `2026-12-01`.
+- Verification:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npx next build --webpack`: 100% SUCCESS — 116/116 static pages generated cleanly.
+  - Local production server (`next start -p 3099`): verified HTTP 200 and `01 DEC 2026` / `2026-12-01` across all 10 product routes and `/api/reviews/*`, with zero later December dates.
+
 ## 2026-12-03 12:46:00 +05:30 - Sync All 10 Product Review Datasets to 29 Nov 2026
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment`
 - Remote Target: `https://github.com/naman-14113114/uk-buudy.git` (`origin/main`)
