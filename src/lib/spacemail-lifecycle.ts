@@ -59,14 +59,22 @@ const SPACEMAIL_IMAP_PORT = 993;
 export const MANUAL_PDF_FILENAME = "Buudy-Cleopatra-LED-Mask-User-Manual.pdf";
 export const MANUAL_PDF_URL =
   "https://www.buudy.co.uk/Buudy-Cleopatra-LED-Mask-User-Manual.pdf";
+export const CLEAN_MANUAL_PDF_FILENAME = "Buudy-LED-Mask-User-Manual.pdf";
+export const CLEAN_MANUAL_PDF_URL =
+  "https://www.buudy.co.uk/Buudy-LED-Mask-User-Manual.pdf";
+export const HOW_TO_USE_PAGE_URL = "https://www.buudy.co.uk/pages/how-to-use";
 export const VIDEO_GUIDE_URL =
   "https://www.buudy.co.uk/media/products/buudy-led-mask/videos/buudy-7-colour-led-mask-how-to-use-guide-uk.mp4";
 export const EBOOK_URL = "https://www.buudy.co.uk/ebook";
 export const APP_URL = "https://app.buudy.com/";
 export const BASE_TRACK_URL = "https://www.buudy.co.uk/order-tracking";
+export const WHOP_SUPPORT_URL = "https://whop.com/joined/buudy-526b/support/";
 
 export const EXCLUDED_ORDER_IDS = new Set<string>([
   "pay_QMPjdbz6Z4yGXG", // Cancelled / disputed cancellation
+  "pay_RPkAcsRr1uDbrM", // Cancelled (Tim Crompton)
+  "pay_5DoCCqZyS2N4cY", // Cancelled (Louise Wills)
+  "pay_arZrkx8lqemAKw", // Cancelled (Sharon Lambert)
 ]);
 
 const FIRST_NAME_OVERRIDES: Record<string, string> = {
@@ -409,15 +417,27 @@ async function loadManualPdfBuffer(): Promise<Buffer> {
   return buf;
 }
 
-function buildCleopatraAndManualHtml(): string {
+function buildDigitalPackHtml(isUnboxingStage: boolean): string {
+  const manualUrl = isUnboxingStage ? MANUAL_PDF_URL : CLEAN_MANUAL_PDF_URL;
+  const heading = isUnboxingStage
+    ? "Your Buudy Cleopatra&trade; Edition &amp; Eco-Friendly Digital Guides"
+    : "Your Digital User Manual &amp; How-To-Use Pack";
+  const introParagraphs = isUnboxingStage
+    ? `
+      <p style="margin:0 0 10px 0;font-size:13.5px;color:#4A354B;">Your mask is the official <strong>Buudy 7 Colour LED Mask &mdash; Cleopatra&trade; Edition</strong>, produced and optically calibrated by Cleopatra&trade; Phototherapy Labs. Because of this calibration lineage, you will see <strong>&ldquo;Cleopatra&rdquo;</strong> printed on the mask itself when unboxing &mdash; with Buudy Skincare UK remaining your direct warranty and support team.</p>
+      <p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;">To eliminate unnecessary paper waste, <strong>no paper booklet is included inside the box</strong>. Instead, your full PDF User Manual is attached directly to this email alongside your step-by-step video walkthrough and digital guides:</p>
+    `
+    : `
+      <p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;">Your complete <strong>PDF User Manual (${escapeHtml(CLEAN_MANUAL_PDF_FILENAME)})</strong> is attached directly to this email so you can save it anytime. You can also open our step-by-step How-To-Use video page and digital guides below:</p>
+    `;
+
   return `
     <div style="background:#FFFFFF;border:1px solid #EADDCE;border-radius:14px;padding:18px 20px;margin:18px 0;">
-      <p style="margin:0 0 8px 0;font-size:12px;font-weight:800;color:#A87030;text-transform:uppercase;letter-spacing:0.6px;">Your Buudy Cleopatra&trade; Edition &amp; Eco-Friendly Digital Guides</p>
-      <p style="margin:0 0 10px 0;font-size:13.5px;color:#4A354B;">Your mask is the official <strong>Buudy 7 Colour LED Mask &mdash; Cleopatra&trade; Edition</strong>, produced and optically calibrated by Cleopatra&trade; Phototherapy Labs. Because of this calibration lineage, you will see <strong>&ldquo;Cleopatra&rdquo;</strong> printed on the mask itself when unboxing &mdash; with Buudy Skincare UK remaining your direct warranty and support team.</p>
-      <p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;">To eliminate unnecessary paper waste, <strong>no paper booklet is included inside the box</strong>. Instead, your full PDF User Manual is attached directly to this email alongside your step-by-step setup video and digital guides:</p>
+      <p style="margin:0 0 8px 0;font-size:12px;font-weight:800;color:#A87030;text-transform:uppercase;letter-spacing:0.6px;">${heading}</p>
+      ${introParagraphs}
       <div style="margin:12px 0;">
-        <a href="${VIDEO_GUIDE_URL}" style="display:inline-block;margin:0 8px 8px 0;background:#2E102F;color:#FAF5EE;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:700;">&#9654; Watch How-To-Use Video</a>
-        <a href="${MANUAL_PDF_URL}" style="display:inline-block;margin:0 8px 8px 0;background:#FFFFFF;color:#2E102F;border:1px solid #2E102F;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:700;">Digital Manual (PDF)</a>
+        <a href="${HOW_TO_USE_PAGE_URL}" style="display:inline-block;margin:0 8px 8px 0;background:#2E102F;color:#FAF5EE;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:700;">&#9654; How-To-Use Guide &amp; Videos</a>
+        <a href="${manualUrl}" style="display:inline-block;margin:0 8px 8px 0;background:#FFFFFF;color:#2E102F;border:1px solid #2E102F;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:700;">Digital Manual (PDF)</a>
         <a href="${EBOOK_URL}" style="display:inline-block;margin:0 8px 8px 0;background:#FFFFFF;color:#2E102F;border:1px solid #C9B29B;text-decoration:none;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;">Skincare E-Book</a>
         <a href="${APP_URL}" style="display:inline-block;margin:0 0 8px 0;background:#FFFFFF;color:#2E102F;border:1px solid #C9B29B;text-decoration:none;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;">Glow Coach App</a>
       </div>
@@ -427,6 +447,14 @@ function buildCleopatraAndManualHtml(): string {
 }
 
 export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
+  const isUnboxingStage =
+    input.milestone === "out_for_delivery" || input.milestone === "delivered";
+  const manualPdfName = isUnboxingStage
+    ? MANUAL_PDF_FILENAME
+    : CLEAN_MANUAL_PDF_FILENAME;
+  const manualPdfHref = isUnboxingStage ? MANUAL_PDF_URL : CLEAN_MANUAL_PDF_URL;
+  const headerSubtitle = isUnboxingStage ? "Cleopatra&trade; Edition" : "Skincare UK";
+
   const firstName = normalizeFirstName(input.orderId, input.customerName);
   const fullName = normalizeFullName(
     input.orderId,
@@ -442,7 +470,7 @@ export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
   const checkpoint =
     sanitizePublicText(input.latestCheckpoint) ||
     (input.milestone === "confirmed"
-      ? "Order Verified & Entering Optical Calibration"
+      ? "Order Confirmed & Preparing for Dispatch"
       : input.milestone === "delivered"
         ? "Delivered Safely"
         : "Moving Through Tracked Network");
@@ -459,7 +487,9 @@ export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
       ? input.items
       : [
           {
-            name: "Buudy 7 Colour LED Mask — Cleopatra Edition + Red Torch Bundle",
+            name: isUnboxingStage
+              ? "Buudy 7 Colour LED Mask — Cleopatra Edition + Red Torch Bundle"
+              : "Buudy 7 Colour LED Mask + Red Torch Bundle",
             quantity: 1,
           },
         ];
@@ -474,27 +504,27 @@ export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
 
   switch (input.milestone) {
     case "confirmed": {
-      subject = `Order Confirmed & Digital Setup Pack: Your Buudy Cleopatra LED Mask (${input.orderId})`;
+      subject = `Order Confirmed & Digital Setup Pack: Your Buudy 7 Colour LED Mask (${input.orderId})`;
       badge = "Order Confirmed";
-      headline = "Your order is confirmed & queued for optical calibration";
+      headline = "Your Buudy 7 Colour LED Mask order is confirmed";
       introHtml = `
-        <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">Thank you for choosing Buudy Skincare UK! We&rsquo;ve confirmed your order (<strong>${escapeHtml(input.orderId)}</strong>) and queued your <strong>Buudy Cleopatra&trade; Edition LED Mask</strong> for pre-dispatch optical calibration.</p>
-        <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">While our calibration team completes protective inspection and packs your bundle, we&rsquo;ve attached your PDF User Manual and included your how-to-use video below so you&rsquo;re ready for your very first glow session.</p>
+        <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">Thank you for choosing Buudy Skincare UK! We&rsquo;ve confirmed your order (<strong>${escapeHtml(input.orderId)}</strong>) and queued your <strong>Buudy 7 Colour LED Mask</strong> bundle for quality inspection and tracked UK dispatch.</p>
+        <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">We&rsquo;ve attached your full PDF User Manual directly to this email and linked our step-by-step How-To-Use video page below so you have everything ready ahead of arrival.</p>
       `;
-      introText = `Thank you for ordering from Buudy Skincare UK! Your order (${input.orderId}) is confirmed and entering Cleopatra Phototherapy Labs optical calibration ahead of dispatch.`;
-      nextStepHtml = `<p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;"><strong>What happens next:</strong> As soon as optical QA is completed and your parcel leaves our fulfillment hub, we&rsquo;ll email your live tracking reference automatically. You can also check live progress anytime via the button above.</p>`;
+      introText = `Thank you for ordering from Buudy Skincare UK! Your order (${input.orderId}) is confirmed and being prepared for tracked dispatch. Your digital PDF User Manual is attached and your step-by-step How-To-Use guide is linked below.`;
+      nextStepHtml = `<p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;"><strong>What happens next:</strong> As soon as quality inspection completes and your parcel dispatches, we&rsquo;ll email your live tracking reference automatically. Need quick help anytime? Use <strong>Live Support Chat</strong> above to message us directly.</p>`;
       nextStepText =
-        "What happens next: We will automatically email your tracked courier reference once calibration completes and your parcel dispatches.";
+        "What happens next: We will automatically email your tracked courier reference once your parcel dispatches. You can also message our team live anytime via the support portal link below.";
       break;
     }
     case "dispatched": {
-      subject = `Dispatched: Your Buudy Cleopatra LED Mask is on the way${tracking ? ` (${tracking})` : ""}`;
+      subject = `Dispatched: Your Buudy 7 Colour LED Mask is on the way${tracking ? ` (${tracking})` : ""}`;
       badge = "Dispatched";
       headline = `Your parcel is dispatched with ${escapeHtml(carrier)}`;
       introHtml = `
-        <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">Great news &mdash; your <strong>Buudy Cleopatra&trade; Edition LED Mask</strong> (<strong>${escapeHtml(input.orderId)}</strong>) has completed optical calibration and has been assigned to <strong>${escapeHtml(carrier)}</strong> for delivery to your address.</p>
+        <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">Great news &mdash; your <strong>Buudy 7 Colour LED Mask</strong> (<strong>${escapeHtml(input.orderId)}</strong>) has passed final inspection and been assigned to <strong>${escapeHtml(carrier)}</strong> for tracked delivery to your address.</p>
       `;
-      introText = `Great news — your Buudy Cleopatra Edition LED Mask (${input.orderId}) has completed calibration and been dispatched with ${carrier}.`;
+      introText = `Great news — your Buudy 7 Colour LED Mask (${input.orderId}) has been dispatched with ${carrier}. Your digital PDF manual is attached below.`;
       nextStepHtml = `<p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;"><strong>Tracking note:</strong> If the first scan reads &ldquo;Shipment information received&rdquo;, your label is registered on the express manifest and initial depot scans appear automatically once processed at the hub.</p>`;
       nextStepText =
         "Tracking note: Live scans refresh automatically on your tracking page as your parcel progresses to UK doorstep delivery.";
@@ -506,7 +536,7 @@ export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
       headline = `Your parcel is out for delivery today with ${escapeHtml(carrier)}`;
       introHtml = `
         <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">Exciting news &mdash; your <strong>Buudy Cleopatra&trade; Edition LED Mask</strong> (<strong>${escapeHtml(input.orderId)}</strong>) is now out with your local <strong>${escapeHtml(carrier)}</strong> courier for delivery today!</p>
-        <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">We&rsquo;ve included your Eco-Friendly Digital User Manual (attached PDF) and 60-second setup video below so you can unbox and start safely right away.</p>
+        <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">We&rsquo;ve included your Eco-Friendly Digital User Manual (attached PDF) and full step-by-step How-To-Use video guide below so you can unbox and start safely right away.</p>
       `;
       introText = `Exciting news — your Buudy Cleopatra Edition LED Mask (${input.orderId}) is out for delivery today with ${carrier}! Your digital manual PDF is attached for unboxing.`;
       nextStepHtml = `<p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;"><strong>Doorstep tip:</strong> Check your tracking link for live safeplace/courier updates from ${escapeHtml(carrier)}.</p>`;
@@ -519,26 +549,26 @@ export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
       headline = "Your Buudy Cleopatra™ Edition has arrived — start here";
       introHtml = `
         <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">Your courier confirms that your <strong>Buudy Cleopatra&trade; Edition LED Mask</strong> (<strong>${escapeHtml(input.orderId)}</strong>) has now been delivered!</p>
-        <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">Before your first session, please take 60 seconds to read the quick-start steps and watch the setup video below &mdash; <strong>remember to unplug the USB-C charging cable completely before switching the mask on</strong>.</p>
+        <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">Before your first session, please take 60 seconds to read the quick-start steps and watch the setup videos below &mdash; <strong>remember to unplug the USB-C charging cable completely before switching the mask on</strong>.</p>
       `;
       introText = `Your Buudy Cleopatra Edition LED Mask (${input.orderId}) has been delivered! Remember: charge via USB-C, UNPLUG the cable completely before turning on, flip the top switch, and tap the centre forehead with a flat palm.`;
-      nextStepHtml = `<p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;"><strong>Need a hand?</strong> Just reply directly to this email anytime &mdash; our UK Skincare Support team is always happy to help.</p>`;
+      nextStepHtml = `<p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;"><strong>Need a hand?</strong> Message us instantly via <strong>Live Support Chat</strong> above or reply directly to this email anytime.</p>`;
       nextStepText =
-        "Need a hand? Simply reply directly to this email anytime for personal UK support.";
+        "Need a hand? Message us via the Live Support Chat link or reply directly to this email anytime for personal UK support.";
       break;
     }
     case "delayed_checkin": {
-      subject = `Order Status Check-In & Digital Setup Pack: Buudy Cleopatra LED Mask (${input.orderId})`;
+      subject = `Order Status Check-In & Digital Setup Pack: Buudy 7 Colour LED Mask (${input.orderId})`;
       badge = "Order Check-In";
-      headline = "An honest status check on your Buudy Cleopatra™ Edition";
+      headline = "An honest status check on your Buudy LED Mask order";
       introHtml = `
-        <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">We wanted to check in on your order (<strong>${escapeHtml(input.orderId)}</strong>) while peak Christmas demand moves through our optical calibration and courier queues.</p>
-        <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">Your bundle is active in our dispatch pipeline, and we&rsquo;ve attached your PDF User Manual and linked your setup video below ahead of arrival so you have everything ready in one place.</p>
+        <p style="margin:0 0 14px 0;font-size:15px;color:#4A354B;">We wanted to check in on your order (<strong>${escapeHtml(input.orderId)}</strong>) while peak Christmas demand moves through our dispatch and courier queues.</p>
+        <p style="margin:0 0 14px 0;font-size:15px;color:#2E102F;">Your bundle is active in our dispatch pipeline, and we&rsquo;ve attached your PDF User Manual and linked your How-To-Use video guide below ahead of arrival so you have everything ready in one place.</p>
       `;
-      introText = `We wanted to send a quick check-in on order ${input.orderId}. Your Buudy Cleopatra Edition LED Mask is active in our dispatch queue and your digital setup pack is attached below.`;
-      nextStepHtml = `<p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;"><strong>Always transparent:</strong> Click &ldquo;Track Your Order Live&rdquo; above anytime for real-time courier updates, or simply reply directly to this email and our UK team will personally follow up on your parcel.</p>`;
+      introText = `We wanted to send a quick check-in on order ${input.orderId}. Your Buudy 7 Colour LED Mask is active in our dispatch queue and your digital setup pack is attached below.`;
+      nextStepHtml = `<p style="margin:0 0 12px 0;font-size:13.5px;color:#4A354B;"><strong>Always transparent:</strong> Click &ldquo;Track Your Order Live&rdquo; above anytime, or message our UK team instantly via <strong>Live Support Chat</strong> for a personal update on your parcel.</p>`;
       nextStepText =
-        "Always transparent: Reply to this email anytime for a personal update from our UK support team.";
+        "Always transparent: Message us via Live Support Chat or reply to this email anytime for a personal update from our UK support team.";
       break;
     }
   }
@@ -554,6 +584,14 @@ export function buildLifecycleEmailContent(input: LifecycleEmailInput) {
     .map((item) => `  - ${sanitizePublicText(item.name)} (x${item.quantity})`)
     .join("\n");
 
+  const digitalSectionText = isUnboxingStage
+    ? `YOUR BUUDY CLEOPATRA EDITION MASK & ECO-FRIENDLY DIGITAL GUIDES
+Your mask is the official Buudy 7 Colour LED Mask — Cleopatra Edition, calibrated by Cleopatra Phototherapy Labs. Because of this calibration lineage, you will see "Cleopatra" printed on the mask itself when unboxing (with Buudy Skincare UK handling all warranty & support).
+
+To reduce unnecessary paper waste, there is no paper manual inside the box. Instead, we attached the PDF User Manual (${manualPdfName}) directly to this email and included your digital links below:`
+    : `YOUR DIGITAL USER MANUAL & HOW-TO-USE PACK
+Your complete PDF User Manual (${manualPdfName}) is attached directly to this email, and your interactive setup guide is linked below:`;
+
   const textBody = `Hi ${firstName},
 
 ${introText}
@@ -563,17 +601,16 @@ ORDER & LIVE TRACKING SUMMARY
 ${tracking ? `- Tracking Number: ${tracking} (${carrier})\n` : `- Carrier Assignment: ${carrier}\n`}- Latest Status: ${checkpoint}
 - Destination: ${destination}
 - Live Tracking Page: ${trackUrl}
+- Live Support Chat (Fastest Reply): ${WHOP_SUPPORT_URL}
 Items:
 ${itemsText}
 
 ${nextStepText}
 
-YOUR BUUDY CLEOPATRA EDITION MASK & ECO-FRIENDLY DIGITAL GUIDES
-Your mask is the official Buudy 7 Colour LED Mask — Cleopatra Edition, calibrated by Cleopatra Phototherapy Labs. Because of this calibration lineage, you will see "Cleopatra" printed on the mask itself when unboxing (with Buudy Skincare UK handling all warranty & support).
-
-To reduce unnecessary paper waste, there is no paper manual inside the box. Instead, we attached the PDF User Manual (${MANUAL_PDF_FILENAME}) directly to this email and included your digital links below:
-- Step-by-Step How-To-Use Video: ${VIDEO_GUIDE_URL}
-- Digital User Manual (PDF): ${MANUAL_PDF_URL}
+${digitalSectionText}
+- Step-by-Step How-To-Use Page & Videos: ${HOW_TO_USE_PAGE_URL}
+- Digital User Manual (PDF): ${manualPdfHref}
+- Setup Walkthrough Video: ${VIDEO_GUIDE_URL}
 - 40+ Page Skincare E-Book: ${EBOOK_URL}
 - Buudy Glow Coach App: ${APP_URL}
 
@@ -582,7 +619,7 @@ Quick-Start Reminder Before First Use:
 2. Flip the physical ON/OFF switch along the top inner edge to ON.
 3. Gently tap the centre forehead area with a flat palm to turn on the LEDs.
 
-Just reply directly to this email anytime if you need help — our UK Customer Care team is always happy to assist.
+Need quick help? Message us directly in our Live Support Chat (${WHOP_SUPPORT_URL}) or reply to this email anytime.
 
 Warmest regards,
 Customer Support Team
@@ -603,7 +640,7 @@ support@buudy.co.uk | https://www.buudy.co.uk`;
                 <tr>
                   <td>
                     <span style="font-size:24px;font-weight:800;letter-spacing:1px;color:#2E102F;">Buudy.</span>
-                    <span style="font-size:12px;font-weight:700;letter-spacing:1.5px;color:#A87030;text-transform:uppercase;margin-left:8px;">Cleopatra&trade; Edition</span>
+                    <span style="font-size:12px;font-weight:700;letter-spacing:1.5px;color:#A87030;text-transform:uppercase;margin-left:8px;">${headerSubtitle}</span>
                   </td>
                   <td align="right">
                     <span style="display:inline-block;background:#2E102F;color:#FAF5EE;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;">${escapeHtml(badge)}</span>
@@ -631,14 +668,18 @@ support@buudy.co.uk | https://www.buudy.co.uk`;
                   ${itemsSummaryRows}
                 </table>
                 <div style="margin-top:16px;">
-                  <a href="${escapeHtml(trackUrl)}" style="display:inline-block;background:#2E102F;color:#FAF5EE;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:13px;font-weight:700;">Track Your Order Live</a>
+                  <a href="${escapeHtml(trackUrl)}" style="display:inline-block;margin:0 8px 8px 0;background:#2E102F;color:#FAF5EE;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:13px;font-weight:700;">Track Your Order Live</a>
+                  <a href="${WHOP_SUPPORT_URL}" style="display:inline-block;margin:0 0 8px 0;background:#FFFFFF;color:#2E102F;border:1.5px solid #2E102F;text-decoration:none;padding:10px 20px;border-radius:999px;font-size:13px;font-weight:700;">Live Support Chat</a>
                 </div>
               </div>
 
               ${nextStepHtml}
-              ${buildCleopatraAndManualHtml()}
+              ${buildDigitalPackHtml(isUnboxingStage)}
 
-              <p style="margin:18px 0 14px 0;font-size:14px;color:#5E4A5F;">Reply directly to this email anytime if you have any questions about your delivery or your skincare routine &mdash; we are here to help.</p>
+              <div style="background:#FAF5EE;border:1px solid #EADDCE;border-radius:12px;padding:14px 18px;margin:18px 0;">
+                <p style="margin:0 0 6px 0;font-size:13px;font-weight:800;color:#2E102F;">Need Help? Chat With Us Directly</p>
+                <p style="margin:0;font-size:13px;color:#5E4A5F;">For the fastest response on delivery or setup, message us in the <a href="${WHOP_SUPPORT_URL}" style="color:#A87030;font-weight:700;text-decoration:underline;">Buudy Live Support Portal</a> (notifies our UK care team directly) &mdash; or reply to this email anytime.</p>
+              </div>
               <p style="margin:0;font-size:15px;color:#2E102F;font-weight:600;">Warmest regards,</p>
               <p style="margin:4px 0 0 0;font-size:14px;color:#A87030;font-weight:700;">Customer Support Team<br><span style="font-weight:400;color:#6E5A6F;">Buudy Skincare UK &middot; <a href="https://www.buudy.co.uk" style="color:#A87030;text-decoration:none;">www.buudy.co.uk</a></span></p>
             </td>
@@ -790,6 +831,11 @@ export async function sendSpacemailLifecycleEmail(
   }
 
   try {
+    const isUnboxingStage =
+      input.milestone === "out_for_delivery" || input.milestone === "delivered";
+    const attachmentFilename = isUnboxingStage
+      ? MANUAL_PDF_FILENAME
+      : CLEAN_MANUAL_PDF_FILENAME;
     const pdfBuffer = await loadManualPdfBuffer();
     const messageId = `<buudy-${input.milestone}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}@buudy.co.uk>`;
 
@@ -808,7 +854,7 @@ export async function sendSpacemailLifecycleEmail(
       },
       attachments: [
         {
-          filename: MANUAL_PDF_FILENAME,
+          filename: attachmentFilename,
           content: pdfBuffer,
           contentType: "application/pdf",
         },
