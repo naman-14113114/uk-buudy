@@ -512,3 +512,14 @@ img[data-buudy-image-loading="true"] {
   margin-top: 6px;
   word-break: break-word;
 }
+
+dialog.buudy-video-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.buudy-video-dialog::backdrop {
+  background: rgba(18, 9, 20, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

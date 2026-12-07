@@ -40,6 +40,8 @@ import { Button } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
 import { useCart } from "@/components/cart/CartProvider";
 import { ProductDetailsAccordion } from "./ProductDetailsAccordion";
+import { CliniciansChoiceBadge } from "./CliniciansChoiceBadge";
+import { MaskStoryVideos } from "./MaskStoryVideos";
 import { HalloweenSaleBadge } from "./HalloweenOverlay";
 import { EarlyBlackFridaySaleBadge } from "./EarlyBlackFridayElements";
 
@@ -1154,6 +1156,8 @@ export function GiftBundle({
         )}
       </Button>
 
+      {product.slug === "buudy-led-mask" && <CliniciansChoiceBadge />}
+
       {/* Certifications row directly below Add to Cart in ONE LINE with text color var(--plum) */}
       {showProtocolTiers && (
         <div className="mt-5 grid grid-cols-3 items-center justify-items-center w-full px-2 sm:px-4 py-2">
@@ -1328,6 +1332,9 @@ export function GiftBundle({
           </div>
         </section>
       ) : null}
+
+      {product.slug === "buudy-led-mask" && <MaskStoryVideos />}
+
       {/* <section
           className="mt-8 rounded-2xl border border-[rgba(58,31,61,.15)] bg-[var(--card)] p-5"
           id="torch-offer"

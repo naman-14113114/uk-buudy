@@ -9,6 +9,50 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-12-07 10:20:00 +05:30 - Scope Clinicians' Choice & 4-Video Strip Strictly to /products/buudy-led-mask and Push to GitHub
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment`
+- Remote Target: `https://github.com/naman-14113114/uk-buudy.git` (`origin/main`).
+- Tasks Completed:
+  1. **Single-Page Mask Scope (`src/components/product/GiftBundle.tsx`)**:
+     - Narrowed `<CliniciansChoiceBadge />` and `<MaskStoryVideos />` gating from `product.template === "mask"` to `product.slug === "buudy-led-mask"` so both features render strictly on `/products/buudy-led-mask` and remain absent on `/products/buudy-led-face-mask`, `/products/buudy-7-colour-led-mask`, `/products/buudy-7-colour-led-face-mask`, `/products/best-led-face-mask`, `/products/best-led-mask-in-uk`, `/products/buudy-led-mask-2`, and `/products/buudy-led-mask-compact`.
+  2. **Verification**:
+     - `npx tsc --noEmit`: 0 errors; targeted `eslint`: 0 errors.
+     - `npx next build --webpack`: 100% SUCCESS — 116/116 static pages generated cleanly.
+     - Local browser verified on `http://localhost:3011`: `/products/buudy-led-mask` renders both sections (`1` each); `/products/buudy-led-face-mask` and `/products/buudy-7-colour-led-mask` render `0` of each.
+  3. **Git Pull, Commit & Push**:
+     - Pulled latest `origin/main` cleanly and pushed single-page `/products/buudy-led-mask` changes (`CliniciansChoiceBadge.tsx`, `MaskStoryVideos.tsx`, `GiftBundle.tsx`, `globals.css`, `public/media/products/buudy-led-mask/videos/buudy-mask-story-*`, `CONTEXT.md`) to `origin/main`.
+
+## 2026-12-07 09:38:00 +05:30 - Add 4-Video Story Strip & Modal Popup Below Mask Free Gifts (Local Only)
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment`
+- Remote Target: `https://github.com/naman-14113114/uk-buudy.git` (`origin/main`, checked via `git pull --autostash origin main`, already up to date at `56977a9`; held locally without commit/push per instruction).
+- Tasks Completed:
+  1. **Copied & Prepared Assets (`public/media/products/buudy-led-mask/videos/`)**:
+     - Copied `Video 6_compressed.mp4`, `Video 17_compressed.mp4`, `Video 19_compressed.mp4`, and `About-us-page_compressed.mp4` (`720x1280`, 9:16 portrait) from `E:\1st YEAR DTU\New folder\Buddy\Videos\` to `buudy-mask-story-1.mp4` .. `buudy-mask-story-4.mp4`.
+     - Extracted 480px-wide WebP poster thumbnails (`buudy-mask-story-1.webp` .. `buudy-mask-story-4.webp`) via `ffmpeg` at `t=1.0s` so the cards never autoplay or download video bytes on initial page load.
+  2. **Created `src/components/product/MaskStoryVideos.tsx` & Modal CSS (`src/app/globals.css`)**:
+     - Built a 4-column `9:16` portrait strip (`grid-cols-4 gap-2 sm:gap-3`) with a circular `var(--plum)` play button on the bottom-left of each card and full-card click targets.
+     - Implemented a centered native `<dialog className="buudy-video-dialog">` (`showModal()`, `closedby="any"` + `pointerdown`/`pointerup` outside-frame fallback, `overscroll-behavior: contain` on `:modal` and `::backdrop`) with a top-right circular `×` close button, outside-click/Esc dismissal, and click-anywhere-on-video play/pause toggle (plus bottom-right mute/unmute toggle).
+  3. **Wired into Mask Page (`src/components/product/GiftBundle.tsx`)**:
+     - Rendered `<MaskStoryVideos />` directly below the `#free-gifts` section and above `<ProductDetailsAccordion />` when `product.template === "mask"`.
+- Verification:
+  - `npx tsc --noEmit`: 0 errors; targeted `eslint` on `MaskStoryVideos.tsx` and `GiftBundle.tsx`: 0 errors (`snyk_code_scan` unauthenticated).
+  - Local browser verified on `http://localhost:3011/products/buudy-led-mask` at desktop (`1440x900`) and mobile (`390x844`): 4 portrait thumbnails loaded with 0 card `<video>` autoplay, modal opens centered and streams MP4 (`206`), click-on-video toggles pause/resume, outside click and top-right `×` close the modal, 0 horizontal overflow on mobile (`374.67px` body width on `390px` viewport), and 0 console errors.
+
+## 2026-12-07 08:35:00 +05:30 - Add Clinicians' Choice Card Below Mask Add-to-Cart Button (Local Only)
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment`
+- Remote Target: `https://github.com/naman-14113114/uk-buudy.git` (`origin/main`, pulled `79151bc..56977a9`; held locally without commit/push per instruction).
+- Tasks Completed:
+  1. **Created `src/components/product/CliniciansChoiceBadge.tsx`**:
+     - Built a responsive Buudy-styled card (`bg-[var(--card)]`, `border-[rgba(58,31,61,.15)]`, `rounded-2xl`) featuring a symmetrical `var(--plum)` SVG laurel wreath framing stacked `Playfair Display` (`font-playfair`) `"Clinicians' Choice"` typography.
+     - Added clean Buudy-only copy beside the emblem (`"285 clinicians, including dermatologists, recommend Buudy."`) using `Inter` (`font-sans`) and `Playfair Display` italic (`font-playfair italic`), with no third-party FrontrowMD mention, no avatars, no link, and no dismiss button per owner direction.
+  2. **Integrated into Mask Buy Box (`src/components/product/GiftBundle.tsx`)**:
+     - Rendered `<CliniciansChoiceBadge />` directly below the `#hero-cta` Add to Cart button whenever `product.template === "mask"`.
+- Verification:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npx eslint src/components/product/CliniciansChoiceBadge.tsx src/components/product/GiftBundle.tsx`: 0 errors (5 pre-existing unused-symbol warnings in `GiftBundle.tsx`).
+  - `snyk_code_scan`: skipped because Snyk MCP is unauthenticated on this machine.
+  - Local browser verification (`http://localhost:3011/products/buudy-led-mask` and `/products/buudy-led-face-mask`): verified desktop (`1440x900`) and mobile (`390x844`) layouts, laurel clearance, Buudy fonts/colors, and zero horizontal overflow (`374.67px` body width on `390px` viewport).
+
 ## 2026-12-05 08:24:00 +05:30 - Advance All 10 Product Review Datasets by +2 Days to 01 Dec 2026
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment`
 - Remote Target: `https://github.com/naman-14113114/uk-buudy.git` (`origin/main`)
