@@ -71,12 +71,12 @@ export function buildFastWhopCheckoutUrl(
   let promoToSend = "";
   if (hasGiftCard30) {
     promoToSend = "EX64FY32Z556";
-  } else if (hasBuudy && (hasChristmas || hasCyberMonday || hasBlackFriday)) {
+  } else if (hasBuudy && (hasCyberMonday || hasChristmas || hasBlackFriday)) {
     promoToSend = "BUUDYBF20";
-  } else if (hasChristmas) {
-    promoToSend = "CHRISTMAS10";
   } else if (hasCyberMonday) {
     promoToSend = "CYBERMONDAY10";
+  } else if (hasChristmas) {
+    promoToSend = "CHRISTMAS10";
   } else if (hasBlackFriday) {
     promoToSend = "BLACKFRIDAY10";
   } else if (hasBuudy) {

@@ -75,13 +75,13 @@ export function EarlyBlackFridayTopBanner() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e5c17d] opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
         </span>
-        CHRISTMAS SALE IS LIVE
+        CYBER MONDAY SALE IS LIVE
       </span>
       <span className="text-[rgba(247,241,232,0.4)]">|</span>
       <span className="text-[#f7f1e8]/90 font-medium text-[11px] whitespace-nowrap">
         Save 60% + Extra £10 Off with code{" "}
         <span className="font-mono font-bold text-[#e5c17d] bg-[rgba(184,149,86,0.22)] px-1.5 py-0.5 rounded border border-[rgba(184,149,86,0.4)]">
-          CHRISTMAS10
+          CYBERMONDAY10
         </span>
       </span>
       <span className="text-[rgba(247,241,232,0.4)]">|</span>
@@ -109,13 +109,13 @@ export function EarlyBlackFridayTopBanner() {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
           </span>
           <span className="font-bold tracking-wider uppercase text-[#e5c17d] text-[11px] sm:text-xs">
-            CHRISTMAS SALE IS LIVE
+            CYBER MONDAY SALE IS LIVE
           </span>
           <span className="text-[rgba(247,241,232,0.4)]">|</span>
           <span className="text-[#f7f1e8]/90 font-medium">
             Save 60% + Extra £10 Off with code{" "}
             <span className="font-mono font-bold text-[#e5c17d] bg-[rgba(184,149,86,0.22)] px-1.5 py-0.5 rounded border border-[rgba(184,149,86,0.4)]">
-              CHRISTMAS10
+              CYBERMONDAY10
             </span>
           </span>
         </div>
@@ -167,10 +167,10 @@ export function EarlyBlackFridaySaleBadge({ discountText }: { discountText?: str
         className="h-6 sm:h-7 w-[1px] bg-[var(--plum)]/35 shrink-0"
       />
 
-      {/* Stacked Christmas Sale */}
+      {/* Stacked Cyber Monday Sale */}
       <div className="flex flex-col text-left leading-[1.12] shrink-0">
         <span className="font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--plum)]">
-          CHRISTMAS
+          CYBER MONDAY
         </span>
         <span className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--plum)]/80">
           SALE
@@ -192,7 +192,7 @@ export function EarlyBlackFridayVoucherCallout({
 
   function handleCopy() {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText("CHRISTMAS10");
+      navigator.clipboard.writeText("CYBERMONDAY10");
     }
     setCopied(true);
     if (onApply) onApply();
@@ -208,16 +208,16 @@ export function EarlyBlackFridayVoucherCallout({
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
             <p className="text-xs sm:text-[13px] font-bold text-[var(--plum)] leading-tight">
-              Christmas Sale Voucher: Extra £10 OFF
+              Cyber Monday Voucher: Extra £10 OFF
             </p>
             <span className="text-[10px] uppercase font-bold bg-[#18081b] text-[#e5c17d] px-1.5 py-0.2 rounded-full border border-[rgba(184,149,86,0.35)]">
-              Holiday Offer
+              Final Hours
             </span>
           </div>
           <p className="text-[11px] sm:text-xs text-[var(--plum)]/85 leading-tight mt-1">
             Use code{" "}
             <span className="font-mono font-bold text-[var(--plum)] bg-[rgba(184,149,86,0.24)] px-1.5 py-0.5 rounded border border-[rgba(184,149,86,0.35)]">
-              CHRISTMAS10
+              CYBERMONDAY10
             </span>{" "}
             at checkout · Pay only{" "}
             <span className="font-bold text-[var(--plum)]">£169.00</span> (was £449)
@@ -228,7 +228,7 @@ export function EarlyBlackFridayVoucherCallout({
       <button
         type="button"
         onClick={handleCopy}
-        aria-label="Copy voucher code CHRISTMAS10"
+        aria-label="Copy voucher code CYBERMONDAY10"
         className="shrink-0 flex items-center gap-1 rounded-xl border border-[rgba(184,149,86,0.6)] bg-[var(--plum)] hover:bg-[#200c23] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#e5c17d] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-sm"
       >
         {copied ? (
@@ -253,7 +253,7 @@ export function EarlyBlackFridayGuarantees() {
       <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-[rgba(58,31,61,0.1)]">
         <Sparkles className="w-4 h-4 text-[var(--gold)]" />
         <h4 className="font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--plum)]">
-          Christmas Sale Buyer Protection
+          Cyber Monday Buyer Protection
         </h4>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
@@ -264,7 +264,7 @@ export function EarlyBlackFridayGuarantees() {
               Price Lock Guarantee
             </p>
             <p className="text-[11px] text-[var(--plum)]/80 leading-relaxed mt-0.5">
-              Our lowest Christmas price — if it drops further, we automatically refund the difference.
+              Our lowest Cyber Monday price — if it drops further, we automatically refund the difference.
             </p>
           </div>
         </div>
