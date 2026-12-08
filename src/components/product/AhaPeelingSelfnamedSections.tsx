@@ -168,8 +168,8 @@ function ProductFeaturesSection() {
           <div className="lg:col-span-6">
             <div className="relative aspect-square w-full rounded-[24px] overflow-hidden border border-[rgba(46,16,47,0.08)] bg-white shadow-md">
               <Image
-                src="/images/products/buudy-aha-peeling-concentrate/buudy-aha-bottle-on-sage-4k.webp"
-                alt="Buudy AHA Peeling Concentrate 30ml clinical three-quarter bottle display against plum backdrop UK"
+                src="/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-bottle-and-plum-carton-uk.webp"
+                alt="Buudy AHA Peeling Concentrate 30ml dropper bottle and deep plum flush-lid folding carton UK"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -347,8 +347,8 @@ function ProductFormulaSection() {
           <div className="lg:col-span-6">
             <div className="relative aspect-square w-full rounded-[24px] overflow-hidden border border-[rgba(46,16,47,0.08)] bg-white shadow-md">
               <Image
-                src="/images/products/buudy-aha-peeling-concentrate/buudy-aha-two-hands-open-dropper-4k.webp"
-                alt="Buudy AHA Peeling Concentrate bottle and lightweight resurfacing fluid swatch applied on hand UK"
+                src="/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-two-hands-open-dropper-uk.webp"
+                alt="Two hands holding open glass pipette dropper over Buudy AHA Peeling Concentrate 30ml bottle UK"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -613,8 +613,8 @@ function AhaHowToUseSection({ editorial = false }: { editorial?: boolean }) {
         <div className="buudy-wrap grid items-center md:items-stretch gap-7 md:grid-cols-2 md:gap-10 lg:gap-16">
           <div className="relative aspect-square md:aspect-auto md:h-full md:order-last overflow-hidden rounded-2xl">
             <Image
-              src="/images/products/buudy-aha-peeling-concentrate/buudy-aha-carton-three-quarter-4k.webp"
-              alt="Radiant, smooth skin on model neck and collarbone after overnight Buudy AHA Peeling treatment UK"
+              src="/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-model-collarbone-glow-uk.webp"
+              alt="Model holding Buudy AHA Peeling Concentrate 30ml bottle along radiant neck and collarbone UK"
               fill
               sizes="(min-width: 1260px) 560px, (min-width: 768px) 46vw, calc(100vw - 32px)"
               className="object-cover"

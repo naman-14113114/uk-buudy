@@ -171,7 +171,7 @@ export function ProductPage({
 
       {/* 2. Selfnamed Rich Clinical Sections for Hyaluronic, Peptide, AHA Serums & Renewal Box */}
       {isHyaluronic && <HyaluronicSerumSelfnamedSections routineFirstGrid={hyaluronicEditorial} />}
-      {isPeptide && <PeptideSerumSelfnamedSections routineFirstGrid={isEditorial} />}
+      {isPeptide && <PeptideSerumSelfnamedSections routineFirstGrid={isEditorial} productSlug={product.slug} />}
       {isAha && <AhaPeelingSelfnamedSections routineFirstGrid={isEditorial} />}
       {isRenewalBox && <RenewalBoxSelfnamedSections routineFirstGrid={isEditorial} />}
 

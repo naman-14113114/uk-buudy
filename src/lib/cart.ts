@@ -284,7 +284,7 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
     type: "product",
     title: product.name,
     subtitle,
-    image: product.cartImage,
+    image: product.stickyCartImage || product.cartImage,
     unitPriceCents,
     compareAtCents,
     quantity: normalizedQuantity,
@@ -438,7 +438,10 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
         ...line,
         title: line.productId === "buudy-led-mask" ? "Buudy LED Mask" : line.title,
         subtitle: isProtocol && line.subtitle ? line.subtitle : (prod?.shortDescription ?? line.subtitle),
-        image: line.productId === "buudy-led-mask" ? (getProductById("buudy-led-mask")?.cartImage ?? line.image) : line.image,
+        image:
+          line.productId === "buudy-led-mask"
+            ? (getProductById("buudy-led-mask")?.cartImage ?? line.image)
+            : (prod?.stickyCartImage ?? line.image),
       };
     }
     if (

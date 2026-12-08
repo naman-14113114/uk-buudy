@@ -113,7 +113,7 @@ export function StickyAddToCart({
               fill
               loading="eager"
               sizes="56px"
-              src={product.cartImage}
+              src={product.stickyCartImage || product.cartImage}
             />
           </div>
           <div className="min-w-0">

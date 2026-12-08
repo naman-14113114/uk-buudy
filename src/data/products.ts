@@ -60,6 +60,7 @@ export type Product = {
   promoCode: string;
   promoLabel: string;
   cartImage: string;
+  stickyCartImage?: string;
   gallery: ProductImage[];
   gifts: ProductGift[];
   specs: ProductSpec[];
@@ -1018,51 +1019,56 @@ export const buudyPeptideSerum: Product = {
   customerCount: "14,000+",
   promoCode: "",
   promoLabel: "SAVE 17%",
-  cartImage: "/images/products/buudy-peptide-serum/buudy-peptide-architectural-plinth-4k.webp",
+  cartImage: "/images/products/buudy-peptide-serum/buudy-peptide-serum-emulsion-drip-macro-uk.webp",
+  stickyCartImage: "/images/products/buudy-peptide-serum/buudy-peptide-serum-plum-campaign-pair-uk.webp",
   gallery: [
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-architectural-plinth-4k.webp",
-      alt: "Buudy Peptide Serum 30ml bottle and luxury folding carton displayed on plum campaign plinths UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-emulsion-drip-macro-uk.webp",
+      alt: "Close-up of Buudy Peptide Concentrate 30ml glass bottle with silky peach peptide serum drip UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-neck-collarbone-4k.webp",
-      alt: "Model neck and collarbone beauty portrait demonstrating firm, radiant skin after peptide care UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-mirror-hands-bottle-uk.webp",
+      alt: "Woman holding Buudy Peptide Concentrate 30ml serum bottle in both hands beside mirror UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-natural-origin-formula-composition-4k.webp",
-      alt: "Natural-origin formula composition infographic: 99% from natural origin, 20% organic, 5.15–5.25 formula pH range UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-travertine-stone-still-life-uk.webp",
+      alt: "Buudy Peptide Concentrate 30ml serum bottle and box resting on natural travertine stone surface UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-plum-manicure-4k.webp",
-      alt: "Model hand with signature plum manicure holding Buudy Peptide Serum bottle UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-skin-ritual-infographic-uk.webp",
+      alt: "Buudy Peptide Concentrate made for your skin ritual infographic for fine lines and dry skin UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-infographic-pure-white-3-4k.webp",
-      alt: "Inside the formula infographic: Hexapeptide-11 peptide-powered care, Hyaluronic acid hydration support, and soothing Aloe juice base UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-inside-the-formula-swatch-uk.webp",
+      alt: "Buudy Peptide Concentrate inside the formula infographic: Hexapeptide-11, Hyaluronic acid and Aloe UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-ingredients-infographic-4k.webp",
-      alt: "Ingredients with purpose infographic: Hexapeptide-11 for smoother appearance, Ginkgo extract antioxidant support, and Hyaluronic acid for plumper look UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-daily-care-callout-uk.webp",
+      alt: "Buudy Peptide Concentrate daily care callout infographic for dehydrated skin and fine lines UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-product-infographic-pure-white-4-4k.webp",
-      alt: "Smooth, Plump, Glow infographic: plumper-looking skin, smoother appearance, and improved skin elasticity UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-ingredients-with-purpose-uk.webp",
+      alt: "Buudy Peptide Concentrate ingredients with purpose infographic: Hexapeptide-11 and Ginkgo extract UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-product-infographic-pure-white-5-4k.webp",
-      alt: "Made for your skin ritual infographic: targets dehydration and visible fine lines, suitable for normal and dry skin AM/PM UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-formula-composition-numbers-uk.webp",
+      alt: "Buudy Peptide Concentrate formula composition infographic: 99% natural origin, 20% organic, pH 5.15-5.25 UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-daily-care-infographic-4k.webp",
-      alt: "Daily care callout infographic: peptides and hyaluronic acid for comforting hydration and a smoother-looking complexion UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-plum-manicure-hand-hero-uk.webp",
+      alt: "Hand with deep plum manicure holding Buudy Peptide Concentrate 30ml bottle on plum backdrop UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-on-hand-4k.webp",
-      alt: "Silky botanical peptide emulsion texture swatch of Buudy Peptide Serum on hand UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-droplet-on-hand-uk.webp",
+      alt: "Silky droplet of Buudy Peptide Concentrate applied to back of hand with 30ml bottle UK",
     },
     {
-      src: "/images/products/buudy-peptide-serum/buudy-peptide-two-hand-pump-ritual-4k.webp",
-      alt: "Model hands performing two-hand precision dispensing pump ritual with Buudy Peptide Serum UK",
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-neck-collarbone-beauty-uk.webp",
+      alt: "Model holding Buudy Peptide Concentrate 30ml bottle against radiant neck and collarbone UK",
+    },
+    {
+      src: "/images/products/buudy-peptide-serum/buudy-peptide-serum-two-hand-pump-ritual-uk.webp",
+      alt: "Two hands performing precision dispensing pump ritual with Buudy Peptide Concentrate 30ml bottle UK",
     },
   ],
   gifts: [],
@@ -1184,51 +1190,60 @@ export const buudyHyaluronicSerum: Product = {
   customerCount: "16,000+",
   promoCode: "",
   promoLabel: "SAVE 17%",
-  cartImage: "/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp",
+  cartImage: "/images/products/buudy-serum/buudy-hyaluronic-acid-2-b5-serum-horizontal-glass-still-life-uk.webp",
+  stickyCartImage: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-bottle-and-plum-carton-uk.webp",
   gallery: [
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp",
-      alt: "Buudy Hyaluronic Serum 30ml bottle and luxury folding carton displayed on plum campaign plinths UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-2-b5-serum-horizontal-glass-still-life-uk.webp",
+      alt: "Buudy Hyaluronic Acid 2% + B5 30ml clear glass serum bottle resting beside sculptural glass stem UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-neck-and-collarbone-4k.webp",
-      alt: "Model neck and collarbone beauty portrait demonstrating deeply hydrated, radiant skin after hyaluronic acid care UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-2-b5-serum-hands-cupping-bottle-uk.webp",
+      alt: "Two hands gently holding Buudy Hyaluronic Acid 2% + B5 30ml serum bottle in studio portrait UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-formula-at-a-glance-4k.webp",
-      alt: "Formula at a glance infographic: clean water-based hydration formula, active hydrators, and dermatological standards UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-2-b5-serum-pump-drop-application-uk.webp",
+      alt: "Hands dispensing a crystal-clear drop of Buudy Hyaluronic Acid 2% + B5 Serum from 30ml pump bottle UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-key-ingredients-4k.webp",
-      alt: "Key ingredients infographic: multi-molecular Hyaluronic Acid surface hydration, Sodium PCA moisture attractor, and soothing Aloe leaf juice UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-lighter-way-to-hydrate-swatch-uk.webp",
+      alt: "Buudy Hyaluronic Acid 2% + B5 lighter hydration infographic with water-clear hydrogel texture swatch UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-who-is-it-for-4k.webp",
-      alt: "Who is it for infographic: ideal for normal and mature skin tackling dehydration and tightness, AM and PM ritual guide UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-key-ingredients-swatch-uk.webp",
+      alt: "Buudy Hyaluronic Serum key ingredients infographic: Hyaluronic Acid, Sodium PCA and Aloe leaf juice UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-a-lighter-way-to-hydrate-4k.webp",
-      alt: "A lighter way to hydrate infographic: moisture-locking care for refreshed-feeling skin with a soft, plump-looking finish UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-hydration-held-in-bottle-uk.webp",
+      alt: "Buudy Hyaluronic Acid 2% + B5 hydration held in infographic with 30ml clear bottle on pure white UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-hydration-held-in-4k.webp",
-      alt: "Hydration held in infographic: moisture support helps reduce moisture loss and supports natural plumpness and elasticity UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-who-is-it-for-guide-uk.webp",
+      alt: "Buudy Hyaluronic Acid 2% + B5 who is it for infographic for dehydrated and mature skin AM PM ritual UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-bottle-and-gel-flat-lay-4k.webp",
-      alt: "Buudy Hyaluronic Serum 30ml glass bottle and crystal-clear hydrogel droplet flat-lay still life UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-formula-at-a-glance-uk.webp",
+      alt: "Buudy Hyaluronic Serum formula at a glance: 99% natural origin, 11% organic content, pH 5.0-5.25 UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-manicure-hand-hero-4k.webp",
-      alt: "Model hand with signature plum manicure holding Buudy Hyaluronic Serum bottle UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-plum-manicure-hand-hero-uk.webp",
+      alt: "Hand with deep plum manicure holding Buudy Hyaluronic Acid 2% + B5 30ml bottle on plum backdrop UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-gel-on-hand-4k.webp",
-      alt: "Silky clear water-based hydrogel texture swatch of Buudy Hyaluronic Serum applied on hand UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-gel-droplet-on-hand-uk.webp",
+      alt: "Crystal-clear droplet of Buudy Hyaluronic Acid 2% + B5 gel applied to back of hand UK",
     },
     {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-two-hand-pump-4k.webp",
-      alt: "Model hands performing two-hand precision dispensing pump ritual with Buudy Hyaluronic Serum UK",
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-neck-collarbone-glow-uk.webp",
+      alt: "Model holding Buudy Hyaluronic Acid 2% + B5 30ml serum bottle against radiant neck and collarbone UK",
+    },
+    {
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-diagonal-gel-flat-lay-uk.webp",
+      alt: "Buudy Hyaluronic Acid 2% + B5 30ml bottle flat-lay with clear optical hydrogel smear and droplets UK",
+    },
+    {
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-two-hand-pump-ritual-uk.webp",
+      alt: "Two hands performing precision pump ritual with Buudy Hyaluronic Acid 2% + B5 30ml serum bottle UK",
     },
   ],
   gifts: [],
@@ -2096,51 +2111,52 @@ export const buudyPeptideEyeCream: Product = {
   customerCount: "8,500+",
   promoCode: "",
   promoLabel: "SAVE 17%",
-  cartImage: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-arched-architectural-light-uk.webp",
+  cartImage: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-nozzle-stream-macro-uk.webp",
+  stickyCartImage: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-plum-reflection-display-uk.webp",
   gallery: [
     {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-arched-architectural-light-uk.webp",
-      alt: "Buudy Peptide Eye Cream 15ml precision tube and luxury carton under architectural arched lighting UK",
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-nozzle-stream-macro-uk.webp",
+      alt: "Macro close-up of Buudy Peptide Eye Cream 15ml pump dispensing velvety cream stream UK",
     },
     {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-clinical-formula-facts-uk.webp",
-      alt: "Clinical formula facts: 99% natural origin, 8% organic content, ECOCERT COSMOS Natural certified eye cream UK",
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-mirror-pump-dispense-uk.webp",
+      alt: "Hands dispensing Buudy Peptide Eye Cream 15ml pump bottle in front of mirror UK",
     },
     {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-who-it-is-for-guide-uk.webp",
-      alt: "Who it is for: targeted periorbital care for crow's feet, under-eye puffiness, and skin firmness loss UK",
-    },
-    {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-key-ingredients-borage-uk.webp",
-      alt: "Key active ingredients: Hexapeptide-11, gamma-linolenic borage seed oil, and Ginkgo Biloba extract UK",
-    },
-    {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-hexapeptide-benefits-uk.webp",
-      alt: "Clinical peptide benefits: bio-fermented Hexapeptide-11 stimulating collagen synthesis around eye contours UK",
-    },
-    {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-benefits-velvet-texture-uk.webp",
-      alt: "Velvety, fast-absorbing eye cream texture swatch delivering weightless hydration without migration UK",
-    },
-    {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-formula-swatch-texture-uk.webp",
-      alt: "Silky micro-contour formula texture swatch on glass tile demonstrating non-creasing finish UK",
-    },
-    {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-texture-on-hand-swatch-uk.webp",
-      alt: "Silky peptide cream swatch on hand demonstrating rapid dermal absorption with zero greasy residue UK",
-    },
-    {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-plum-manicure-handheld-uk.webp",
-      alt: "Model hand with signature plum manicure holding Buudy Peptide Eye Cream precision tube in studio UK",
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-ceramic-dish-still-life-uk.webp",
+      alt: "Buudy Peptide Age-Defying Eye Cream 15ml pump bottle resting in white ceramic dish UK",
     },
     {
       src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-model-eye-area-contour-portrait-uk.webp",
-      alt: "Model eye area portrait showcasing smoothed under-eye contours and diminished crow's feet lines UK",
+      alt: "Model holding Buudy Peptide Age-Defying Eye Cream 15ml bottle beside smooth under-eye contour UK",
     },
     {
-      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-pump-dispensing-ritual-uk.webp",
-      alt: "Precision fingertip dispensing ritual for delicate periorbital eye cream application UK",
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-formula-swatch-texture-uk.webp",
+      alt: "Inside the formula infographic: blush-pink eye cream with Sodium PCA, Jojoba oil and Vitamins C and E UK",
+    },
+    {
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-key-ingredients-borage-uk.webp",
+      alt: "Key ingredients infographic: Hexapeptide-11, Dipalmitoyl hydroxyproline and Borage seed oil UK",
+    },
+    {
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-clinical-formula-facts-uk.webp",
+      alt: "Formula at a glance infographic: 99% natural origin, 8% organic content, 15ml daily eye care pump UK",
+    },
+    {
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-hexapeptide-benefits-uk.webp",
+      alt: "Fine lines and firmness infographic with Buudy Peptide Age-Defying Eye Cream 15ml pump bottle UK",
+    },
+    {
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-who-it-is-for-guide-uk.webp",
+      alt: "Who is it for daily eye care guide targeting crow's feet and loss of firmness AM and PM UK",
+    },
+    {
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-plum-manicure-handheld-uk.webp",
+      alt: "Hand with deep plum manicure holding Buudy Peptide Age-Defying Eye Cream 15ml bottle UK",
+    },
+    {
+      src: "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-texture-on-hand-swatch-uk.webp",
+      alt: "Buudy Peptide Age-Defying Eye Cream 15ml pump bottle held above blush-pink cream swatch on hand UK",
     },
   ],
   gifts: [],
@@ -2215,51 +2231,56 @@ export const buudyAhaPeelingConcentrate: Product = {
   customerCount: "9,000+",
   promoCode: "",
   promoLabel: "SAVE 17%",
-  cartImage: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-bottle-and-flush-lid-carton-4k.webp",
+  cartImage: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-serum-drip-macro-uk.webp",
+  stickyCartImage: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-bottle-and-plum-carton-uk.webp",
   gallery: [
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-bottle-and-flush-lid-carton-4k.webp",
-      alt: "Buudy AHA Peeling Concentrate bottle and luxury carton displayed on deep plum campaign plinths UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-serum-drip-macro-uk.webp",
+      alt: "Macro close-up of Buudy AHA Peeling Concentrate 30ml glass bottle with clear lactic acid serum drip UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-key-ingredients-and-bottle-4k.webp",
-      alt: "Buudy AHA Peeling Concentrate key botanical ingredients: 10% Lactic Acid, 1% Hyaluronic Acid, white tea and sage extracts UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-book-flat-lay-uk.webp",
+      alt: "Buudy AHA Peeling Concentrate 30ml glass dropper bottle resting on editorial photography book UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-who-its-for-and-how-to-use-4k.webp",
-      alt: "Who it is for and evening application ritual: ideal for dull skin, uneven texture, and congested pores UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-coupe-glass-ribbon-uk.webp",
+      alt: "Buudy AHA Peeling Concentrate 30ml dropper bottle displayed inside crystal coupe glass with satin ribbon UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-formula-in-numbers-4k.webp",
-      alt: "Formula in numbers: 10% plant lactic acid, 1% HA, pH 4.0 to 4.2 for gentle overnight cell renewal UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-plum-manicure-hand-uk.webp",
+      alt: "Hand with deep plum manicure holding Buudy AHA Peeling Concentrate 30ml bottle against silk plum backdrop UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-inside-the-formula-4k.webp",
-      alt: "Buudy AHA Peeling Concentrate fluid texture swatch with key ingredient callouts for smooth skin UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-fluid-swatch-on-hand-uk.webp",
+      alt: "Buudy AHA Peeling Concentrate 30ml dropper bottle held above clear lactic acid serum swatch on hand UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-skin-benefits-with-pipette-4k.webp",
-      alt: "Precision glass pipette dropper dispensing active lactic acid peel with overnight glow benefits UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-model-collarbone-glow-uk.webp",
+      alt: "Model holding Buudy AHA Peeling Concentrate 30ml bottle along radiant neck and collarbone UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-two-core-actives-4k.webp",
-      alt: "Two core actives: 10% Lactic Acid cellular renewal paired with 1% Hyaluronic Acid moisture lock UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-two-hands-open-dropper-uk.webp",
+      alt: "Two hands holding open glass pipette dropper over Buudy AHA Peeling Concentrate 30ml bottle UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-diagonal-bottle-on-stone-4k.webp",
-      alt: "Buudy AHA Peeling Concentrate resting diagonally on natural mineral stone studio still life UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-inside-the-formula-uk.webp",
+      alt: "Inside the formula infographic: 10% lactic acid, 1% hyaluronic acid, white tea and sage extracts UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-two-hands-open-dropper-4k.webp",
-      alt: "Two hands holding open precision pipette dropper with Buudy AHA Peeling Concentrate UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-skin-benefits-pipette-uk.webp",
+      alt: "Skin benefits infographic with glass pipette droplet: surface exfoliation, moisture support, fresher glow UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-closed-bottle-and-serum-on-hand-4k.webp",
-      alt: "Buudy AHA Peeling Concentrate bottle and lightweight resurfacing fluid swatch applied on hand UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-key-ingredients-bottle-uk.webp",
+      alt: "Key ingredients infographic with 30ml bottle: lactic acid, hyaluronic acid, white tea and sage extract UK",
     },
     {
-      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-model-collarbone-4k.webp",
-      alt: "Radiant, smooth skin on model neck and collarbone after overnight Buudy AHA Peeling treatment UK",
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-formula-in-numbers-uk.webp",
+      alt: "Formula in numbers infographic on plum backdrop: 100% natural origin, 2% organic ingredients, pH 4.0-4.2 UK",
+    },
+    {
+      src: "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-who-is-it-for-guide-uk.webp",
+      alt: "Who is it for and how to use guide for rough texture, dullness and congested pores 1-2 evenings weekly UK",
     },
   ],
   gifts: [],

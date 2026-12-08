@@ -215,30 +215,30 @@ export function SerumClinicalResults({
   const imageSrc = isCream
     ? "/images/products/buudy-peptide-ageless-am-pm-cream/buudy-peptide-ageless-am-pm-cream-skin-application-and-bottle-uk.webp"
     : isEyeCream
-    ? "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-model-eye-area-contour-portrait-uk.webp"
+    ? "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-plum-reflection-display-uk.webp"
     : isRenewalBox
     ? "/images/products/the-ultimate-renewal-collection-box/03-hydration-gel-pump-ritual.webp"
     : isAha
-    ? "/images/products/buudy-aha-peeling-concentrate/buudy-aha-model-collarbone-4k.webp"
+    ? "/images/products/buudy-aha-peeling-concentrate/buudy-aha-peeling-concentrate-plum-carton-three-quarter-uk.webp"
     : isPrebiotic
     ? "/images/products/buudy-prebiotics-serum/06-sculptural-plinth-pair.webp"
     : isPeptide
-    ? "/images/products/buudy-peptide-serum/buudy-peptide-box-three-quarter-4k.webp"
-    : "/images/products/buudy-serum/buudy-hyaluronic-carton-4k.webp";
+    ? "/images/products/buudy-peptide-serum/buudy-peptide-serum-plum-carton-three-quarter-uk.webp"
+    : "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-plum-folding-carton-uk.webp";
 
   const imageAlt = isCream
     ? "Model application ritual with Buudy Peptide Ageless AM/PM Cream bottle for lifted, glowing facial contours UK"
     : isEyeCream
-    ? "Model eye area portrait showcasing visibly smoothed periorbital contours and diminished crow's feet after Buudy Peptide Eye Cream ritual UK"
+    ? "Buudy Peptide Eye Cream 15ml pump bottle and deep plum Depuffing carton on plum surface UK"
     : isRenewalBox
     ? "The Ultimate Renewal Collection Box full-size 3-step luxury gifting presentation UK"
     : isAha
-    ? "Radiant, smooth skin on model neck and collarbone after overnight Buudy AHA Peeling Concentrate treatment UK"
+    ? "Buudy AHA Peeling Concentrate 30ml deep plum luxury folding carton UK"
     : isPrebiotic
     ? "Buudy Bioactive Prebiotics Jelly Serum architectural sculptural plinth pair"
     : isPeptide
-    ? "Buudy Peptide Serum luxury deep plum folding carton and treatment pump bottle on stone plinth UK"
-    : "Radiant, deeply hydrated skin on model neck and collarbone after Buudy Hyaluronic Serum treatment UK";
+    ? "Buudy Peptide Concentrate Multi-Peptide Firming 30ml deep plum folding carton UK"
+    : "Buudy Hyaluronic Acid 2% + B5 Hydration 30ml deep plum luxury folding carton UK";
 
   return (
     <section className="buudy-section bg-[var(--cream)] py-10 md:py-16">

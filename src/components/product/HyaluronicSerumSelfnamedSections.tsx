@@ -136,8 +136,8 @@ function ProductFeaturesSection() {
           <div className="lg:col-span-6">
             <div className="relative aspect-square w-full rounded-[24px] overflow-hidden border border-[rgba(46,16,47,0.08)] bg-white shadow-md">
               <Image
-                src="/images/products/buudy-serum/buudy-hyaluronic-slate-blue-bottle-4k.webp"
-                alt="Buudy Hyaluronic Serum Double Hydration Boost Gel clinical features banner"
+                src="/images/products/buudy-serum/buudy-hyaluronic-acid-serum-pump-label-macro-uk.webp"
+                alt="Close-up of Buudy Hyaluronic Acid 2% + B5 precision airless pump and clinical formula label UK"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -314,8 +314,8 @@ function ProductFormulaSection() {
           <div className="lg:col-span-6">
             <div className="relative aspect-square w-full rounded-[24px] overflow-hidden border border-[rgba(46,16,47,0.08)] bg-white shadow-md">
               <Image
-                src="/images/products/buudy-serum/buudy-hyaluronic-bottle-and-gel-flat-lay-4k.webp"
-                alt="Buudy Hyaluronic Serum Double Hydration Boost Gel formula texture and viscosity"
+                src="/images/products/buudy-serum/buudy-hyaluronic-acid-serum-bottle-and-plum-carton-uk.webp"
+                alt="Buudy Hyaluronic Acid 2% + B5 30ml serum bottle and deep plum carton on cream plinth UK"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -502,8 +502,8 @@ export function PackagingSection() {
           <div className="lg:col-span-6">
             <div className="relative aspect-square w-full rounded-[24px] overflow-hidden border border-[rgba(46,16,47,0.08)] bg-white shadow-md">
               <Image
-                src="/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp"
-                alt="Buudy Hyaluronic Serum sustainable glass packaging and recyclable specifications"
+                src="/images/products/buudy-serum/buudy-hyaluronic-acid-serum-bottle-and-plum-carton-uk.webp"
+                alt="Buudy Hyaluronic Acid 2% + B5 30ml glass bottle and recyclable deep plum carton UK"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -595,8 +595,8 @@ function HyaluronicHowToUseSection({ editorial = false }: { editorial?: boolean 
         <div className="buudy-wrap grid items-center md:items-stretch gap-7 md:grid-cols-2 md:gap-10 lg:gap-16">
           <div className="relative aspect-square md:aspect-auto md:h-full md:order-last overflow-hidden rounded-2xl">
             <Image
-              src="/images/products/buudy-serum/buudy-hyaluronic-neck-and-collarbone-4k.webp"
-              alt="Buudy Hyaluronic Serum held beside the face"
+              src="/images/products/buudy-serum/buudy-hyaluronic-acid-serum-neck-collarbone-glow-uk.webp"
+              alt="Model holding Buudy Hyaluronic Acid 2% + B5 30ml serum bottle against radiant neck and collarbone UK"
               fill
               sizes="(min-width: 1260px) 560px, (min-width: 768px) 46vw, calc(100vw - 32px)"
               className="object-cover"

@@ -158,7 +158,7 @@ function ProductInDetailsCarousel() {
 }
 
 // 2. Product Features & Star Attributes (Original UK English copy for Buudy Peptide Concentrate)
-function ProductFeaturesSection() {
+function ProductFeaturesSection({ isEyeCream = false }: { isEyeCream?: boolean }) {
   return (
     <section className="buudy-section bg-[var(--cream)] py-14 md:py-20">
       <div className="buudy-wrap">
@@ -167,8 +167,16 @@ function ProductFeaturesSection() {
           <div className="lg:col-span-6">
             <div className="relative aspect-square w-full rounded-[24px] overflow-hidden border border-[rgba(46,16,47,0.08)] bg-white shadow-md">
               <Image
-                src="/images/products/buudy-peptide-serum/buudy-peptide-overhead-flatlay-4k.webp"
-                alt="Buudy Peptide Concentrate 30ml clinical features bottle and carton display"
+                src={
+                  isEyeCream
+                    ? "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-velvet-cream-drip-macro-uk.webp"
+                    : "/images/products/buudy-peptide-serum/buudy-peptide-serum-pump-label-macro-uk.webp"
+                }
+                alt={
+                  isEyeCream
+                    ? "Macro close-up of Buudy Peptide Eye Cream 15ml pump bottle with smooth cream drip UK"
+                    : "Close-up of Buudy Peptide Concentrate 30ml precision airless pump and clinical formula label UK"
+                }
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -337,7 +345,7 @@ function CuratedForSection() {
 }
 
 // 4. Product Formula & Physical Calibration (Buudy Peptide Concentrate)
-function ProductFormulaSection() {
+function ProductFormulaSection({ isEyeCream = false }: { isEyeCream?: boolean }) {
   return (
     <section className="buudy-section bg-[var(--cream)] py-14 md:py-20">
       <div className="buudy-wrap">
@@ -346,8 +354,16 @@ function ProductFormulaSection() {
           <div className="lg:col-span-6">
             <div className="relative aspect-square w-full rounded-[24px] overflow-hidden border border-[rgba(46,16,47,0.08)] bg-white shadow-md">
               <Image
-                src="/images/products/buudy-peptide-serum/buudy-peptide-two-hand-pump-ritual-4k.webp"
-                alt="Buudy Peptide Concentrate silky formulation texture on hand"
+                src={
+                  isEyeCream
+                    ? "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-pump-dispensing-ritual-uk.webp"
+                    : "/images/products/buudy-peptide-serum/buudy-peptide-serum-plum-campaign-pair-uk.webp"
+                }
+                alt={
+                  isEyeCream
+                    ? "Two hands dispensing a precise drop of Buudy Peptide Age-Defying Eye Cream onto fingertip UK"
+                    : "Buudy Peptide Concentrate 30ml bottle and Multi-Peptide Firming plum carton on cream plinth UK"
+                }
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -596,7 +612,7 @@ function KeyIngredientsSection() {
 }
 
 // 6. How To Use Section (Buudy Peptide Concentrate Daily Ritual)
-function PeptideHowToUseSection({ editorial = false }: { editorial?: boolean }) {
+function PeptideHowToUseSection({ editorial = false, isEyeCream = false }: { editorial?: boolean; isEyeCream?: boolean }) {
   const steps = [
     {
       num: 1,
@@ -630,8 +646,16 @@ function PeptideHowToUseSection({ editorial = false }: { editorial?: boolean }) 
         <div className="buudy-wrap grid items-center md:items-stretch gap-7 md:grid-cols-2 md:gap-10 lg:gap-16">
           <div className="relative aspect-square md:aspect-auto md:h-full md:order-last overflow-hidden rounded-2xl">
             <Image
-              src="/images/products/buudy-peptide-serum/buudy-peptide-neck-collarbone-4k.webp"
-              alt="Model neck and collarbone beauty portrait demonstrating firm, radiant skin after peptide care"
+              src={
+                isEyeCream
+                  ? "/images/products/buudy-peptide-age-defying-eye-cream/buudy-peptide-eye-cream-model-eye-area-contour-portrait-uk.webp"
+                  : "/images/products/buudy-peptide-serum/buudy-peptide-serum-neck-collarbone-beauty-uk.webp"
+              }
+              alt={
+                isEyeCream
+                  ? "Model holding Buudy Peptide Age-Defying Eye Cream 15ml bottle beside smooth under-eye contour UK"
+                  : "Model holding Buudy Peptide Concentrate 30ml bottle against radiant neck and collarbone UK"
+              }
               fill
               sizes="(min-width: 1260px) 560px, (min-width: 768px) 46vw, calc(100vw - 32px)"
               className="object-cover"
@@ -715,16 +739,27 @@ function PeptideHowToUseSection({ editorial = false }: { editorial?: boolean }) 
 }
 
 // Master Wrapper for all Selfnamed Sections on Peptide Serum Page
-export function PeptideSerumSelfnamedSections({ routineFirstGrid = false }: { routineFirstGrid?: boolean }) {
+export function PeptideSerumSelfnamedSections({
+  routineFirstGrid = false,
+  productSlug = "",
+}: {
+  routineFirstGrid?: boolean;
+  productSlug?: string;
+}) {
+  const isEyeCream =
+    productSlug === "buudy-peptide-age-defying-eye-cream" ||
+    productSlug === "buudy-peptide-eye-cream" ||
+    productSlug.includes("eye");
+
   return (
     <>
       <ProductInDetailsCarousel />
-      {routineFirstGrid && <PeptideHowToUseSection editorial />}
-      <ProductFeaturesSection />
+      {routineFirstGrid && <PeptideHowToUseSection editorial isEyeCream={isEyeCream} />}
+      <ProductFeaturesSection isEyeCream={isEyeCream} />
       <CuratedForSection />
-      <ProductFormulaSection />
+      <ProductFormulaSection isEyeCream={isEyeCream} />
       <KeyIngredientsSection />
-      {!routineFirstGrid && <PeptideHowToUseSection />}
+      {!routineFirstGrid && <PeptideHowToUseSection isEyeCream={isEyeCream} />}
     </>
   );
 }
