@@ -93,7 +93,7 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
                   <div className="flex justify-between gap-4">
                     <span className="flex items-center gap-1.5 uppercase text-[var(--muted)]">
                       <Tag aria-hidden="true" size={14} className="shrink-0" />
-                      24h Cyber Monday Extended Offer
+                      Cyber Monday Extended Offer
                     </span>
                     <span className="font-semibold text-[var(--muted)] shrink-0">
                       -{formatMoney(productSavingsCents)}

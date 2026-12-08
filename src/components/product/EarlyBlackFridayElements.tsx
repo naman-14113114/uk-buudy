@@ -75,7 +75,7 @@ export function EarlyBlackFridayTopBanner() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e5c17d] opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
         </span>
-          CYBER MONDAY EXTENDED — 24 HOURS ONLY
+          CYBER MONDAY EXTENDED IS LIVE
         </span>
         <span className="text-[rgba(247,241,232,0.4)]">|</span>
         <span className="text-[#f7f1e8]/90 font-medium text-[11px] whitespace-nowrap">
@@ -109,7 +109,7 @@ export function EarlyBlackFridayTopBanner() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
             </span>
             <span className="font-bold tracking-wider uppercase text-[#e5c17d] text-[11px] sm:text-xs">
-              CYBER MONDAY EXTENDED · 24 HOURS ONLY
+              CYBER MONDAY EXTENDED IS LIVE
             </span>
           <span className="text-[rgba(247,241,232,0.4)]">|</span>
           <span className="text-[#f7f1e8]/90 font-medium">
@@ -173,7 +173,7 @@ export function EarlyBlackFridaySaleBadge({ discountText }: { discountText?: str
           CYBER MONDAY
         </span>
         <span className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--plum)]/80">
-          24H EXTENDED
+          EXTENDED
         </span>
       </div>
     </div>
@@ -208,10 +208,10 @@ export function EarlyBlackFridayVoucherCallout({
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
             <p className="text-xs sm:text-[13px] font-bold text-[var(--plum)] leading-tight">
-              24h Cyber Monday Extended Voucher: Extra £10 OFF
+              Cyber Monday Extended Voucher: Extra £10 OFF
             </p>
             <span className="text-[10px] uppercase font-bold bg-[#18081b] text-[#e5c17d] px-1.5 py-0.2 rounded-full border border-[rgba(184,149,86,0.35)]">
-              24 Hours Only
+              Final Hours
             </span>
           </div>
           <p className="text-[11px] sm:text-xs text-[var(--plum)]/85 leading-tight mt-1">
