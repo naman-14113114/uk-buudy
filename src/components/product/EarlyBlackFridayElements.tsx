@@ -75,42 +75,42 @@ export function EarlyBlackFridayTopBanner() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e5c17d] opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
         </span>
-        CYBER MONDAY SALE IS LIVE
-      </span>
-      <span className="text-[rgba(247,241,232,0.4)]">|</span>
-      <span className="text-[#f7f1e8]/90 font-medium text-[11px] whitespace-nowrap">
-        Save 60% + Extra £10 Off with code{" "}
-        <span className="font-mono font-bold text-[#e5c17d] bg-[rgba(184,149,86,0.22)] px-1.5 py-0.5 rounded border border-[rgba(184,149,86,0.4)]">
-          CYBERMONDAY10
+          CYBER MONDAY EXTENDED — 24 HOURS ONLY
         </span>
-      </span>
-      <span className="text-[rgba(247,241,232,0.4)]">|</span>
-      <div className="flex items-center gap-1 text-[#e5c17d] font-mono font-semibold text-[11px]">
-        <span className="text-[10px] uppercase tracking-wider text-[#f7f1e8]/70 font-sans">Ends In:</span>
-        <span suppressHydrationWarning>{timer}</span>
+        <span className="text-[rgba(247,241,232,0.4)]">|</span>
+        <span className="text-[#f7f1e8]/90 font-medium text-[11px] whitespace-nowrap">
+          Save 60% + Extra £10 Off with code{" "}
+          <span className="font-mono font-bold text-[#e5c17d] bg-[rgba(184,149,86,0.22)] px-1.5 py-0.5 rounded border border-[rgba(184,149,86,0.4)]">
+            CYBERMONDAY10
+          </span>
+        </span>
+        <span className="text-[rgba(247,241,232,0.4)]">|</span>
+        <div className="flex items-center gap-1 text-[#e5c17d] font-mono font-semibold text-[11px]">
+          <span className="text-[10px] uppercase tracking-wider text-[#f7f1e8]/70 font-sans">Ends In:</span>
+          <span suppressHydrationWarning>{timer}</span>
+        </div>
+        <span className="text-[rgba(247,241,232,0.3)]">·</span>
+        <div className="flex items-center gap-1 text-[#f7f1e8]/90 text-[11px]">
+          <Flame className="w-3.5 h-3.5 text-[#e5c17d]" />
+          <span>88% UK Batch Claimed</span>
+        </div>
+        <span className="text-[#e5c17d]/60 mx-1">✦</span>
       </div>
-      <span className="text-[rgba(247,241,232,0.3)]">·</span>
-      <div className="flex items-center gap-1 text-[#f7f1e8]/90 text-[11px]">
-        <Flame className="w-3.5 h-3.5 text-[#e5c17d]" />
-        <span>88% UK Batch Claimed</span>
-      </div>
-      <span className="text-[#e5c17d]/60 mx-1">✦</span>
-    </div>
-  );
+    );
 
-  return (
-    <div className="w-full bg-gradient-to-r from-[#140617] via-[#280e2d] to-[#140617] border-y border-[rgba(184,149,86,0.35)] text-[#f7f1e8] shadow-md">
-      {/* Desktop: Fixed 2-sided bar */}
-      <div className="hidden sm:flex max-w-6xl mx-auto py-2.5 px-4 items-center justify-between gap-4 text-xs sm:text-[13px]">
-        {/* Left: Event & Code */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e5c17d] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
-          </span>
-          <span className="font-bold tracking-wider uppercase text-[#e5c17d] text-[11px] sm:text-xs">
-            CYBER MONDAY SALE IS LIVE
-          </span>
+    return (
+      <div className="w-full bg-gradient-to-r from-[#140617] via-[#280e2d] to-[#140617] border-y border-[rgba(184,149,86,0.35)] text-[#f7f1e8] shadow-md">
+        {/* Desktop: Fixed 2-sided bar */}
+        <div className="hidden sm:flex max-w-6xl mx-auto py-2.5 px-4 items-center justify-between gap-4 text-xs sm:text-[13px]">
+          {/* Left: Event & Code */}
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e5c17d] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
+            </span>
+            <span className="font-bold tracking-wider uppercase text-[#e5c17d] text-[11px] sm:text-xs">
+              CYBER MONDAY EXTENDED · 24 HOURS ONLY
+            </span>
           <span className="text-[rgba(247,241,232,0.4)]">|</span>
           <span className="text-[#f7f1e8]/90 font-medium">
             Save 60% + Extra £10 Off with code{" "}
@@ -167,13 +167,13 @@ export function EarlyBlackFridaySaleBadge({ discountText }: { discountText?: str
         className="h-6 sm:h-7 w-[1px] bg-[var(--plum)]/35 shrink-0"
       />
 
-      {/* Stacked Cyber Monday Sale */}
+      {/* Stacked Cyber Monday Extended Sale */}
       <div className="flex flex-col text-left leading-[1.12] shrink-0">
         <span className="font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--plum)]">
           CYBER MONDAY
         </span>
         <span className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--plum)]/80">
-          SALE
+          24H EXTENDED
         </span>
       </div>
     </div>
@@ -208,10 +208,10 @@ export function EarlyBlackFridayVoucherCallout({
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
             <p className="text-xs sm:text-[13px] font-bold text-[var(--plum)] leading-tight">
-              Cyber Monday Voucher: Extra £10 OFF
+              24h Cyber Monday Extended Voucher: Extra £10 OFF
             </p>
             <span className="text-[10px] uppercase font-bold bg-[#18081b] text-[#e5c17d] px-1.5 py-0.2 rounded-full border border-[rgba(184,149,86,0.35)]">
-              Final Hours
+              24 Hours Only
             </span>
           </div>
           <p className="text-[11px] sm:text-xs text-[var(--plum)]/85 leading-tight mt-1">
@@ -253,7 +253,7 @@ export function EarlyBlackFridayGuarantees() {
       <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-[rgba(58,31,61,0.1)]">
         <Sparkles className="w-4 h-4 text-[var(--gold)]" />
         <h4 className="font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--plum)]">
-          Cyber Monday Buyer Protection
+          Cyber Monday Extended Buyer Protection
         </h4>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
@@ -264,7 +264,7 @@ export function EarlyBlackFridayGuarantees() {
               Price Lock Guarantee
             </p>
             <p className="text-[11px] text-[var(--plum)]/80 leading-relaxed mt-0.5">
-              Our lowest Cyber Monday price — if it drops further, we automatically refund the difference.
+              Our lowest Cyber Monday Extended price — if it drops further, we automatically refund the difference.
             </p>
           </div>
         </div>
