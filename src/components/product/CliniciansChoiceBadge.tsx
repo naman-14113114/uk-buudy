@@ -42,7 +42,7 @@ function LaurelBranch({ className }: { className?: string }) {
 export function CliniciansChoiceBadge() {
   return (
     <div
-      className="mt-4 flex items-center gap-3 rounded-2xl border border-[rgba(58,31,61,.15)] bg-[var(--card)] px-3.5 py-3 shadow-[0_2px_10px_rgba(58,31,61,0.04)] sm:gap-5 sm:px-5 sm:py-4"
+      className="mt-6 flex items-center gap-3 rounded-2xl border border-[rgba(58,31,61,.15)] bg-[var(--card)] px-3.5 py-3 shadow-[0_2px_10px_rgba(58,31,61,0.04)] sm:gap-5 sm:px-5 sm:py-4"
       data-testid="clinicians-choice-badge"
     >
       {/* Left: Symmetrical Laurel Wreath + Clinicians' Choice */}

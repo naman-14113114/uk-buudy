@@ -1,52 +1,156 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { Play, Volume2, VolumeX, X } from "lucide-react";
 
 type StoryVideo = {
   id: string;
   src: string;
+  previewSrc: string;
   poster: string;
   alt: string;
 };
 
 const MASK_STORY_VIDEOS: StoryVideo[] = [
   {
+    id: "mask-story-4",
+    src: "/media/products/buudy-led-mask/videos/buudy-mask-story-4.mp4",
+    previewSrc: "/media/products/buudy-led-mask/videos/buudy-mask-story-4-preview.mp4",
+    poster: "/media/products/buudy-led-mask/videos/buudy-mask-story-4.webp",
+    alt: "Inside Buudy clinical LED skincare story",
+  },
+  {
     id: "mask-story-1",
     src: "/media/products/buudy-led-mask/videos/buudy-mask-story-1.mp4",
+    previewSrc: "/media/products/buudy-led-mask/videos/buudy-mask-story-1-preview.mp4",
     poster: "/media/products/buudy-led-mask/videos/buudy-mask-story-1.webp",
     alt: "Clinician skincare review of the Buudy LED Face Mask",
   },
   {
     id: "mask-story-2",
     src: "/media/products/buudy-led-mask/videos/buudy-mask-story-2.mp4",
+    previewSrc: "/media/products/buudy-led-mask/videos/buudy-mask-story-2-preview.mp4",
     poster: "/media/products/buudy-led-mask/videos/buudy-mask-story-2.webp",
     alt: "Specialist walkthrough of Buudy LED Mask benefits",
   },
   {
     id: "mask-story-3",
     src: "/media/products/buudy-led-mask/videos/buudy-mask-story-3.mp4",
+    previewSrc: "/media/products/buudy-led-mask/videos/buudy-mask-story-3-preview.mp4",
     poster: "/media/products/buudy-led-mask/videos/buudy-mask-story-3.webp",
     alt: "Real results and daily light therapy routine with Buudy",
   },
-  {
-    id: "mask-story-4",
-    src: "/media/products/buudy-led-mask/videos/buudy-mask-story-4.mp4",
-    poster: "/media/products/buudy-led-mask/videos/buudy-mask-story-4.webp",
-    alt: "Inside Buudy clinical LED skincare story",
-  },
 ];
+
+function StoryVideoPreviewCard({
+  index,
+  video,
+  shouldPlay,
+  hasEnteredView,
+  onOpen,
+}: {
+  index: number;
+  video: StoryVideo;
+  shouldPlay: boolean;
+  hasEnteredView: boolean;
+  onOpen: (video: StoryVideo) => void;
+}) {
+  const previewRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el) return;
+
+    if (shouldPlay) {
+      el.play().catch(() => undefined);
+    } else {
+      el.pause();
+    }
+  }, [shouldPlay, hasEnteredView]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(video)}
+      aria-label={`Play video ${index + 1}: ${video.alt}`}
+      className="group relative aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-xl border-0 bg-[var(--ink)] p-0 text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)] sm:rounded-2xl"
+    >
+      <video
+        aria-hidden="true"
+        autoPlay={shouldPlay}
+        className="pointer-events-none h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        disablePictureInPicture
+        loop
+        muted
+        playsInline
+        poster={video.poster}
+        preload={hasEnteredView ? "auto" : "none"}
+        ref={(el) => {
+          if (el) {
+            el.defaultMuted = true;
+            el.muted = true;
+          }
+          previewRef.current = el;
+        }}
+        src={hasEnteredView ? video.previewSrc : undefined}
+        onLoadedData={(e) => {
+          if (shouldPlay) {
+            e.currentTarget.play().catch(() => undefined);
+          }
+        }}
+        onCanPlay={(e) => {
+          if (shouldPlay) {
+            e.currentTarget.play().catch(() => undefined);
+          }
+        }}
+      >
+        Your browser does not support the video tag.
+      </video>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[rgba(18,9,20,0.48)] to-transparent"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute bottom-2 left-2 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--plum)]/90 text-[var(--cream)] shadow-md ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-105 sm:bottom-2.5 sm:left-2.5 sm:h-8 sm:w-8"
+      >
+        <Play className="h-3 w-3 translate-x-[0.5px] fill-current sm:h-3.5 sm:w-3.5" />
+      </span>
+    </button>
+  );
+}
 
 export function MaskStoryVideos() {
   const [activeVideo, setActiveVideo] = useState<StoryVideo | null>(null);
   const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [hasEnteredView, setHasEnteredView] = useState(false);
 
+  const gridRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const pressedOutsideRef = useRef(false);
+
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+        if (entry.isIntersecting) setHasEnteredView(true);
+      },
+      { rootMargin: "120px 0px", threshold: 0.01 },
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   const closeModal = useCallback(() => {
     const videoEl = videoRef.current;
@@ -127,38 +231,24 @@ export function MaskStoryVideos() {
     );
   };
 
+  const shouldPlayPreviews = isInView && !activeVideo;
+
   return (
     <>
       <div
-        className="mt-6 grid grid-cols-4 gap-2 sm:gap-3"
+        ref={gridRef}
+        className="mt-4 grid grid-cols-4 gap-2 sm:gap-3"
         data-testid="mask-story-videos"
       >
         {MASK_STORY_VIDEOS.map((video, index) => (
-          <button
+          <StoryVideoPreviewCard
             key={video.id}
-            type="button"
-            onClick={() => openVideo(video)}
-            aria-label={`Play video ${index + 1}: ${video.alt}`}
-            className="group relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-[rgba(58,31,61,.16)] bg-[var(--ink)] text-left shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)] sm:rounded-2xl"
-          >
-            <Image
-              src={video.poster}
-              alt={video.alt}
-              fill
-              sizes="(max-width: 640px) 25vw, 150px"
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[rgba(18,9,20,0.48)] to-transparent"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute bottom-2 left-2 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--plum)]/90 text-[var(--cream)] shadow-md ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-105 sm:bottom-2.5 sm:left-2.5 sm:h-8 sm:w-8"
-            >
-              <Play className="h-3 w-3 translate-x-[0.5px] fill-current sm:h-3.5 sm:w-3.5" />
-            </span>
-          </button>
+            index={index}
+            video={video}
+            shouldPlay={shouldPlayPreviews}
+            hasEnteredView={hasEnteredView}
+            onOpen={openVideo}
+          />
         ))}
       </div>
 

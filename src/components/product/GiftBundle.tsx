@@ -1156,8 +1156,6 @@ export function GiftBundle({
         )}
       </Button>
 
-      {product.slug === "buudy-led-mask" && <CliniciansChoiceBadge />}
-
       {/* Certifications row directly below Add to Cart in ONE LINE with text color var(--plum) */}
       {showProtocolTiers && (
         <div className="mt-5 grid grid-cols-3 items-center justify-items-center w-full px-2 sm:px-4 py-2">
@@ -1333,8 +1331,6 @@ export function GiftBundle({
         </section>
       ) : null}
 
-      {product.slug === "buudy-led-mask" && <MaskStoryVideos />}
-
       {/* <section
           className="mt-8 rounded-2xl border border-[rgba(58,31,61,.15)] bg-[var(--card)] p-5"
           id="torch-offer"
@@ -1351,6 +1347,13 @@ export function GiftBundle({
         </section> */}
 
       <ProductDetailsAccordion product={product} showProductSignals={!hyaluronicEditorial} />
+
+      {product.slug === "buudy-led-mask" && (
+        <>
+          <CliniciansChoiceBadge />
+          <MaskStoryVideos />
+        </>
+      )}
     </div>
   );
 }
