@@ -17,7 +17,7 @@ const gallery: ProductImage[] = [
   { src: kiierrAsset("3f63e004-39cb-45cf-9afd-9abe90170997"), alt: "Running water stream from Buudy Filtered Showerhead against dark tile" },
   { src: showerHeadAsset("buudy-filtered-showerhead-hair-skin-survey-results.webp"), alt: "Showerhead survey: 93% reported softer hair, 87% saw less hair in the drain and on the brush, and 89% reported clearer skin." },
   { src: kiierrAsset("db515249-d30d-424c-b486-39418c7a7021"), alt: "20-stage replaceable filtration cartridge cutaway exploded view" },
-  { src: kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62"), alt: "Buudy Filtered Showerhead Cyber Monday Extended bundle with extra cartridges and Teflon tape" },
+  { src: kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62"), alt: "Buudy Filtered Showerhead Holiday Sale bundle with extra cartridges and Teflon tape" },
   { src: kiierrAsset("6573e93e-bd54-47b8-b70d-352d76f97e5e"), alt: "Buudy Filtered Showerhead fitted to fixed wall shower arm in modern bathroom" },
 ];
 
@@ -25,7 +25,7 @@ export const buudyShowerHead = {
   slug,
   href: `/products/${slug}`,
   name: "Buudy Filtered Showerhead",
-  status: "Cyber Monday Extended bundle",
+  status: "Holiday Sale bundle",
   priceCents: 14900,
   compareAtCents: 29900,
   rating: 4.8,

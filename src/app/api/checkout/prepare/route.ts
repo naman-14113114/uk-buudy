@@ -337,13 +337,14 @@ export async function POST(request: NextRequest) {
     const hasGiftCard30 = allPromoCodes.includes("EX64FY32Z556");
     const hasBuudy = allPromoCodes.includes("BUUDY10") || allPromoCodes.includes("BUUDY");
     const hasChristmas = allPromoCodes.includes("CHRISTMAS10");
+    const hasHoliday = allPromoCodes.includes("HOLIDAY10");
     const hasCyberMonday = allPromoCodes.includes("CYBERMONDAY10");
     const hasBlackFriday = allPromoCodes.includes("BLACKFRIDAY10");
 
     let promoToSend = "";
     if (hasGiftCard30) {
       promoToSend = "EX64FY32Z556";
-    } else if (hasBuudy && (hasCyberMonday || hasChristmas || hasBlackFriday)) {
+    } else if (hasBuudy && (hasHoliday || hasCyberMonday || hasChristmas || hasBlackFriday)) {
       promoToSend = "BUUDYBF20";
     } else if (hasCyberMonday) {
       promoToSend = "CYBERMONDAY10";

@@ -28,7 +28,7 @@ const items: AccordionItem[] = [
         {[
           { quantity: "1", label: "Buudy Filtered Showerhead (polished chrome)" },
           { quantity: "1", label: "20-Stage Filter Cartridge (already installed inside)" },
-          { quantity: "2", label: "Replacement Filter Cartridges (Cyber Monday Extended bundle)" },
+          { quantity: "2", label: "Replacement Filter Cartridges (Holiday Sale bundle)" },
           { quantity: "1", label: "Roll of Plumber's Teflon Thread-Seal Tape" },
           { quantity: "1", label: "Quick-Start Installation Card & Rubber O-Ring Seal" },
         ].map((item) => (
