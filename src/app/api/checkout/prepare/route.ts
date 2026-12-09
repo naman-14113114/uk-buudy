@@ -346,6 +346,8 @@ export async function POST(request: NextRequest) {
       promoToSend = "EX64FY32Z556";
     } else if (hasBuudy && (hasHoliday || hasCyberMonday || hasChristmas || hasBlackFriday)) {
       promoToSend = "BUUDYBF20";
+    } else if (hasHoliday) {
+      promoToSend = "HOLIDAY10";
     } else if (hasCyberMonday) {
       promoToSend = "CYBERMONDAY10";
     } else if (hasChristmas) {
