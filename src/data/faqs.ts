@@ -8,8 +8,8 @@ export const faqsData: FaqItem[] = [
     question: "What is a return policy?",
     answerHtml: `
       <ul class="list-disc pl-5 space-y-2 text-sm leading-6">
-        <li>Returns are accepted within 30 days of delivery strictly for damaged, defective, incorrect, or missing products with photo or video evidence and prior written return authorization from <a href="mailto:support@buudy.co.uk" class="underline text-[var(--plum)] font-semibold">support@buudy.co.uk</a>.</li>
-        <li>Change-of-mind or personal-preference returns are not accepted. Items must never be returned to the package or sender address without written authorization.</li>
+        <li><strong>Change-of-mind returns (14 days):</strong> Unused items in original sealed packaging with all accessories and complimentary bundle gifts intact can be returned within 14 days of delivery with prior written authorization from <a href="mailto:support@buudy.co.uk" class="underline text-[var(--plum)] font-semibold">support@buudy.co.uk</a> (customer pays tracked return shipping).</li>
+        <li><strong>Defective, damaged, incorrect, or missing items (30 days):</strong> Covered within 30 days of delivery with clear photo or video evidence and written authorization from support. Items must never be returned to the package sender address without written authorization.</li>
         <li>Once an authorized return is received and inspected, approved refunds are initiated within 5–10 business days to the original payment method. Read our complete <a href="/policies/return-policy" class="underline text-[var(--plum)] font-semibold">Return Policy</a>.</li>
       </ul>
     `
@@ -19,8 +19,8 @@ export const faqsData: FaqItem[] = [
     answerHtml: `
       <div class="space-y-4 text-sm leading-6 text-[var(--muted)]">
         <p>We offer free tracked shipping on qualifying orders. Orders are processed within 1–3 business days and shipped with a fully tracked courier service.</p>
-        <p>After dispatch, standard transit takes 7–20 business days. Tracking information may take 24–72 hours after dispatch to update in the carrier system.</p>
-        <p>Read the complete <a href="/policies/shipping-policy" class="underline text-[var(--plum)] font-semibold">Shipping Policy</a> for pre-order guidance, tracking details, and address-change instructions (within 2 hours of order placement).</p>
+        <p>After dispatch, standard delivery takes 5–9 business days. Tracking information may take 24–72 hours after dispatch to update in the carrier system.</p>
+        <p>Read the complete <a href="/policies/shipping-policy" class="underline text-[var(--plum)] font-semibold">Shipping Policy</a> for tracking details and address-change instructions (within 2 hours of order placement).</p>
       </div>
     `
   },
@@ -34,7 +34,7 @@ export const faqsData: FaqItem[] = [
   {
     question: "When will my orders be delivered?",
     answerHtml: `
-      <p class="text-sm leading-6">Orders are processed within 1–3 business days and sent with a fully tracked courier service. Once dispatched, standard delivery transit takes 7–20 business days depending on the destination. Read the complete <a href="/policies/shipping-policy" class="underline text-[var(--plum)] font-semibold">Shipping Policy</a>.</p>
+      <p class="text-sm leading-6">Orders are processed within 1–3 business days and sent with a fully tracked courier service. Once dispatched, standard delivery takes 5–9 business days depending on the destination. Read the complete <a href="/policies/shipping-policy" class="underline text-[var(--plum)] font-semibold">Shipping Policy</a>.</p>
     `
   },
   {
@@ -46,7 +46,7 @@ export const faqsData: FaqItem[] = [
   {
     question: "What are shipping costs?",
     answerHtml: `
-      <p class="text-sm leading-6">We offer free tracked shipping on qualifying orders. Orders are processed within 1–3 business days and sent with a tracked courier service. Once dispatched, standard transit takes 7–20 business days. Read the full <a href="/policies/shipping-policy" class="underline text-[var(--plum)] font-semibold">Shipping Policy</a> or <a href="/pages/contact-us#contact-form" class="underline text-[var(--plum)] font-semibold">contact us</a> with questions.</p>
+      <p class="text-sm leading-6">We offer free tracked shipping on qualifying orders. Orders are processed within 1–3 business days and sent with a tracked courier service. Once dispatched, standard delivery takes 5–9 business days. Read the full <a href="/policies/shipping-policy" class="underline text-[var(--plum)] font-semibold">Shipping Policy</a> or <a href="/pages/contact-us#contact-form" class="underline text-[var(--plum)] font-semibold">contact us</a> with questions.</p>
     `
   },
   {
