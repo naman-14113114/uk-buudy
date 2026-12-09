@@ -281,81 +281,208 @@ function isActiveBuudyHyperSkuOrder(row: HyperSkuOrderRow): boolean {
   return true;
 }
 
-async function fetchAllActiveBuudyOrders(): Promise<HyperSkuOrderRow[] | null> {
-  if (cachedOrders && Date.now() < cachedOrders.expiresAt) {
-    return cachedOrders.rows;
+async function fetchHyperSkuOrderPage(
+  baseUrl: string,
+  authToken: string,
+  payload: Record<string, unknown>
+): Promise<{ status: "ok"; total: number; rows: HyperSkuOrderRow[] } | { status: "auth_error" } | { status: "error" }> {
+  try {
+    const res = await fetch(`${baseUrl}/api/customer/orders/query/list/page?t=${Date.now()}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: authToken,
+        token: authToken,
+      },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000),
+    });
+    if (res.status === 401 || res.status === 403) {
+      return { status: "auth_error" };
+    }
+    if (!res.ok) {
+      return { status: "error" };
+    }
+    const json = (await res.json()) as {
+      status?: number;
+      data?: { total?: number; rows?: HyperSkuOrderRow[] };
+    };
+    if (json?.status === 40101) {
+      return { status: "auth_error" };
+    }
+    if (!json?.data || !Array.isArray(json.data.rows)) {
+      return { status: "error" };
+    }
+    return {
+      status: "ok",
+      total: Number(json.data.total || json.data.rows.length || 0),
+      rows: json.data.rows,
+    };
+  } catch {
+    return { status: "error" };
   }
+}
+
+function normalizeActiveSortedRows(rows: HyperSkuOrderRow[]): HyperSkuOrderRow[] {
+  return rows
+    .filter(isActiveBuudyHyperSkuOrder)
+    .sort((a, b) => {
+      const tb = parseDateSafe(b.crtTime)?.getTime() || 0;
+      const ta = parseDateSafe(a.crtTime)?.getTime() || 0;
+      return tb - ta;
+    });
+}
+
+async function fetchTargetedHyperSkuOrder(
+  rawQuery: string
+): Promise<{ authAvailable: boolean; matched: HyperSkuOrderRow | null }> {
+  if (cachedOrders && Date.now() < cachedOrders.expiresAt) {
+    return { authAvailable: true, matched: matchOrderRow(cachedOrders.rows, rawQuery) };
+  }
+
+  const clean = rawQuery.trim();
+  const payMatch = clean.match(/^(pay_[a-z0-9]+)/i);
+  if (!payMatch) {
+    return { authAvailable: true, matched: null };
+  }
+
+  let token = await getHyperSkuToken(false);
+  if (!token) {
+    return { authAvailable: false, matched: null };
+  }
+
+  const thirdName = payMatch[1];
+  const tryLookup = async (authToken: string) => {
+    for (const baseUrl of ["https://app.hypersku.com", "https://api.hypersku.com"]) {
+      const pageRes = await fetchHyperSkuOrderPage(baseUrl, authToken, {
+        page: 1,
+        limit: 20,
+        storeId: 0,
+        searchType: 0,
+        thirdName,
+      });
+      if (pageRes.status === "ok") {
+        const active = normalizeActiveSortedRows(pageRes.rows);
+        return { ok: true as const, authError: false, matched: matchOrderRow(active, rawQuery) };
+      }
+      if (pageRes.status === "auth_error") {
+        return { ok: false as const, authError: true, matched: null };
+      }
+    }
+    return { ok: false as const, authError: false, matched: null };
+  };
+
+  let res = await tryLookup(token);
+  if (!res.ok && res.authError) {
+    token = await getHyperSkuToken(true);
+    if (!token) return { authAvailable: false, matched: null };
+    res = await tryLookup(token);
+  }
+
+  return { authAvailable: true, matched: res.ok ? res.matched : null };
+}
+
+async function fetchAllActiveBuudyOrders(matchHint?: string): Promise<{
+  authAvailable: boolean;
+  rows: HyperSkuOrderRow[] | null;
+}> {
+  if (cachedOrders && Date.now() < cachedOrders.expiresAt) {
+    return { authAvailable: true, rows: cachedOrders.rows };
+  }
+
+  let token = await getHyperSkuToken(false);
+  if (!token) {
+    return { authAvailable: false, rows: null };
+  }
+
+  const fetchWithHint = async (
+    authToken: string
+  ): Promise<{ ok: boolean; authError: boolean; rows: HyperSkuOrderRow[]; partial: boolean }> => {
+    for (const baseUrl of ["https://app.hypersku.com", "https://api.hypersku.com"]) {
+      const p1 = await fetchHyperSkuOrderPage(baseUrl, authToken, {
+        page: 1,
+        limit: 100,
+        storeId: 0,
+        searchType: 2,
+      });
+      if (p1.status === "auth_error") {
+        return { ok: false, authError: true, rows: [], partial: false };
+      }
+      if (p1.status !== "ok") {
+        continue;
+      }
+
+      const p1Active = normalizeActiveSortedRows(p1.rows);
+      if (p1.total <= p1.rows.length || p1.rows.length === 0) {
+        return { ok: true, authError: false, rows: p1Active, partial: false };
+      }
+      if (matchHint && matchOrderRow(p1Active, matchHint)) {
+        return { ok: true, authError: false, rows: p1Active, partial: true };
+      }
+
+      const totalPages = Math.min(20, Math.ceil(p1.total / 100));
+      const restPages = Array.from({ length: Math.max(0, totalPages - 1) }, (_, idx) => idx + 2);
+      const restResults = await Promise.all(
+        restPages.map((page) =>
+          fetchHyperSkuOrderPage(baseUrl, authToken, {
+            page,
+            limit: 100,
+            storeId: 0,
+            searchType: 2,
+          })
+        )
+      );
+
+      if (restResults.some((r) => r.status === "auth_error")) {
+        return { ok: false, authError: true, rows: [], partial: false };
+      }
+      if (restResults.some((r) => r.status !== "ok")) {
+        continue;
+      }
+
+      const allRaw = [...p1.rows];
+      for (const r of restResults) {
+        if (r.status === "ok") allRaw.push(...r.rows);
+      }
+      return { ok: true, authError: false, rows: normalizeActiveSortedRows(allRaw), partial: false };
+    }
+    return { ok: false, authError: false, rows: [], partial: false };
+  };
+
   if (inFlightOrdersFetch) {
-    return inFlightOrdersFetch;
+    const sharedRows = await inFlightOrdersFetch;
+    return { authAvailable: true, rows: sharedRows };
+  }
+
+  let fastAttempt: { ok: boolean; authError: boolean; rows: HyperSkuOrderRow[]; partial: boolean } | null = null;
+  if (matchHint) {
+    fastAttempt = await fetchWithHint(token);
+    if (!fastAttempt.ok && fastAttempt.authError) {
+      token = await getHyperSkuToken(true);
+      if (!token) return { authAvailable: false, rows: null };
+      fastAttempt = await fetchWithHint(token);
+    }
+    if (fastAttempt.ok) {
+      if (!fastAttempt.partial) {
+        cachedOrders = { rows: fastAttempt.rows, expiresAt: Date.now() + ORDERS_CACHE_TTL_MS };
+      }
+      return { authAvailable: true, rows: fastAttempt.rows };
+    }
+    return { authAvailable: true, rows: null };
   }
 
   inFlightOrdersFetch = (async () => {
     try {
-      let token = await getHyperSkuToken(false);
-      if (!token) return null;
-
-      const fetchPages = async (authToken: string): Promise<{ ok: boolean; rows: HyperSkuOrderRow[] }> => {
-        for (const baseUrl of ["https://app.hypersku.com", "https://api.hypersku.com"]) {
-          const collected: HyperSkuOrderRow[] = [];
-          let hostOk = true;
-          for (let page = 1; page <= 20; page++) {
-            try {
-              const res = await fetch(`${baseUrl}/api/customer/orders/query/list/page?t=${Date.now()}`, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization: authToken,
-                  token: authToken,
-                },
-                body: JSON.stringify({ page, limit: 100, storeId: 0, searchType: 2 }),
-                cache: "no-store",
-                signal: AbortSignal.timeout(9000),
-              });
-              if (!res.ok) {
-                hostOk = false;
-                break;
-              }
-              const json = (await res.json()) as {
-                status?: number;
-                data?: { total?: number; rows?: HyperSkuOrderRow[] };
-              };
-              if (json?.status === 40101 || !json?.data || !Array.isArray(json.data.rows)) {
-                hostOk = false;
-                break;
-              }
-              collected.push(...json.data.rows);
-              const total = Number(json.data.total || 0);
-              if (collected.length >= total || json.data.rows.length === 0) break;
-            } catch {
-              hostOk = false;
-              break;
-            }
-          }
-          if (hostOk) {
-            return { ok: true, rows: collected };
-          }
-        }
-        return { ok: false, rows: [] };
-      };
-
-      let result = await fetchPages(token);
-      if (!result.ok) {
-        token = await getHyperSkuToken(true);
-        if (!token) return null;
-        result = await fetchPages(token);
+      let result = await fetchWithHint(token!);
+      if (!result.ok && result.authError) {
+        const fresh = await getHyperSkuToken(true);
+        if (!fresh) return null;
+        result = await fetchWithHint(fresh);
       }
       if (!result.ok) return null;
-
-      const active = result.rows
-        .filter(isActiveBuudyHyperSkuOrder)
-        .sort((a, b) => {
-          const tb = parseDateSafe(b.crtTime)?.getTime() || 0;
-          const ta = parseDateSafe(a.crtTime)?.getTime() || 0;
-          return tb - ta;
-        });
-
-      cachedOrders = { rows: active, expiresAt: Date.now() + ORDERS_CACHE_TTL_MS };
-      return active;
+      cachedOrders = { rows: result.rows, expiresAt: Date.now() + ORDERS_CACHE_TTL_MS };
+      return result.rows;
     } catch {
       return null;
     } finally {
@@ -363,7 +490,8 @@ async function fetchAllActiveBuudyOrders(): Promise<HyperSkuOrderRow[] | null> {
     }
   })();
 
-  return inFlightOrdersFetch;
+  const rows = await inFlightOrdersFetch;
+  return { authAvailable: true, rows };
 }
 
 function getRowTracking(row: HyperSkuOrderRow): {
@@ -591,39 +719,80 @@ function mapGoodsToItems(goods?: HyperSkuGoodsItem[] | null): TrackingData["item
   return items;
 }
 
+type RelayTrackingResponse = {
+  status?: string;
+  data?: {
+    found?: boolean;
+    orderRef?: string;
+    trackingNumber?: string;
+    carrierName?: string;
+    carrierTrackingUrl?: string;
+    recipientName?: string;
+    destination?: string;
+    orderDate?: string;
+    estimatedDelivery?: string;
+    status?: string;
+    statusCode?: string;
+    progressPercentage?: number;
+    activeStepIndex?: number;
+    items?: Array<{ title?: string; variant?: string; quantity?: number }>;
+    timeline?: Array<{ title?: string; date?: string; description?: string; location?: string; completed?: boolean; stage?: string }>;
+  };
+};
+
+async function fetchRelayEndpoint(
+  url: string,
+  init: RequestInit
+): Promise<NonNullable<RelayTrackingResponse["data"]>> {
+  const res = await fetch(url, {
+    ...init,
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) {
+    throw new Error(`Relay HTTP ${res.status}`);
+  }
+  const json = (await res.json()) as RelayTrackingResponse;
+  const d = json?.data;
+  if (json?.status !== "found" || !d || !d.found) {
+    throw new Error("Relay not found");
+  }
+  return d;
+}
+
 export async function relayViaBuudyCom(rawQuery: string): Promise<TrackingData | null> {
   try {
-    const res = await fetch("https://buudy.com/api/order-tracking", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-buudy-relay": "1",
-      },
-      body: JSON.stringify({ query: rawQuery }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(9000),
-    });
-    if (!res.ok) return null;
-    const json = (await res.json()) as {
-      status?: string;
-      data?: {
-        found?: boolean;
-        orderRef?: string;
-        trackingNumber?: string;
-        carrierName?: string;
-        destination?: string;
-        orderDate?: string;
-        estimatedDelivery?: string;
-        status?: string;
-        statusCode?: string;
-        progressPercentage?: number;
-        activeStepIndex?: number;
-        items?: Array<{ title?: string; variant?: string; quantity?: number }>;
-        timeline?: Array<{ title?: string; date?: string; description?: string; location?: string; completed?: boolean; stage?: string }>;
-      };
+    const commonHeaders = {
+      Accept: "application/json",
+      "User-Agent": "Buudy-OrderTracking-Relay/1.0",
+      "x-buudy-relay": "1",
     };
-    const d = json?.data;
-    if (json?.status !== "found" || !d || !d.found) return null;
+
+    const d = await Promise.any([
+      fetchRelayEndpoint(
+        `https://uk-buudy-eight.vercel.app/api/order-tracking?order=${encodeURIComponent(rawQuery)}`,
+        {
+          method: "GET",
+          headers: commonHeaders,
+        }
+      ),
+      fetchRelayEndpoint("https://buudy.com/api/order-tracking", {
+        method: "POST",
+        headers: {
+          ...commonHeaders,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ query: rawQuery }),
+      }),
+      fetchRelayEndpoint("https://buudy.whop.site/api/order-tracking", {
+        method: "POST",
+        headers: {
+          ...commonHeaders,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ query: rawQuery }),
+      }),
+    ]);
 
     const validStatuses: Record<string, TrackingData["status"]> = {
       Delivered: "Delivered",
@@ -661,11 +830,22 @@ export async function relayViaBuudyCom(rawQuery: string): Promise<TrackingData |
       quantity: Math.max(1, Number(it.quantity || 1)),
     }));
 
+    const safeCarrierTrackingUrl =
+      typeof d.carrierTrackingUrl === "string" && /^https?:\/\//i.test(d.carrierTrackingUrl.trim())
+        ? d.carrierTrackingUrl.trim()
+        : undefined;
+    const safeRecipientName =
+      typeof d.recipientName === "string" && d.recipientName.trim()
+        ? sanitizePublicTrackingText(d.recipientName.trim()) || undefined
+        : undefined;
+
     return {
       found: true,
       orderRef: String(d.orderRef || rawQuery),
       trackingNumber: String(d.trackingNumber || "Pending Carrier Label"),
       carrierName: sanitizePublicTrackingText(String(d.carrierName || "")) || "UK Tracked Delivery",
+      carrierTrackingUrl: safeCarrierTrackingUrl,
+      recipientName: safeRecipientName,
       destination: sanitizePlace(d.destination) || "United Kingdom",
       orderDate: String(d.orderDate || "Recent Order"),
       estimatedDelivery: String(d.estimatedDelivery || computeDynamicEstimatedDelivery(null, statusCode === "DELIVERED")),
@@ -687,14 +867,22 @@ export async function resolveLiveHyperSkuTracking(
   rawQuery: string,
   options?: { skipRelay?: boolean }
 ): Promise<TrackingData | null> {
-  const rows = await fetchAllActiveBuudyOrders();
-  if (!rows) {
+  const targeted = await fetchTargetedHyperSkuOrder(rawQuery);
+  if (!targeted.authAvailable) {
     return options?.skipRelay ? null : relayViaBuudyCom(rawQuery);
   }
-  if (rows.length === 0) return null;
 
-  const matched = matchOrderRow(rows, rawQuery);
-  if (!matched) return null;
+  let matched: HyperSkuOrderRow | null = targeted.matched;
+  if (!matched) {
+    const allRes = await fetchAllActiveBuudyOrders(rawQuery);
+    if (!allRes.authAvailable || !allRes.rows) {
+      return options?.skipRelay ? null : relayViaBuudyCom(rawQuery);
+    }
+    if (allRes.rows.length === 0) return null;
+
+    matched = matchOrderRow(allRes.rows, rawQuery);
+    if (!matched) return null;
+  }
 
   const { trackingNumber, initialTracking, carrier, logisticsStatus } = getRowTracking(matched);
   const orderDateObj = parseDateSafe(matched.crtTime);
