@@ -166,27 +166,6 @@ const ugcCards = [
   },
 ];
 
-const featuredReviewQuotes = [
-  {
-    title: "Finally, a filter that doesn't kill water pressure",
-    body: "Tried two other shower filters that turned my morning shower into a weak drizzle. This one feels stronger than my old standard head and my hair is noticeably softer within days.",
-    author: "Lauren M.",
-    location: "London, UK",
-  },
-  {
-    title: "Part of my daily wellness routine now",
-    body: "Adding this was the first thing that calmed the flaking and redness around my hairline. I wish I had started filtering my shower water years ago.",
-    author: "Marcus D.",
-    location: "Manchester, UK",
-  },
-  {
-    title: "My hair colorist asked what I changed",
-    body: "Six weeks in and my color hasn't gone brassy at all, my scalp stopped flaking, and I'm pulling way less hair out of the drain. Install took two minutes.",
-    author: "Elena V.",
-    location: "Edinburgh, UK",
-  },
-];
-
 const faqs = [
   {
     question: "Will it lower my water pressure?",
@@ -621,34 +600,6 @@ export default function BuudyShowerHeadPage() {
                       <CheckCircle2 size={12} /> {badge}
                     </span>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* 3 Highlight In-Depth Review Quotes */}
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {featuredReviewQuotes.map(({ title, body, author, location }) => (
-              <div
-                key={author}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm"
-              >
-                <div>
-                  <div className="flex text-[var(--gold)] mb-3">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <Star key={i} size={15} fill="currentColor" stroke="none" />
-                    ))}
-                  </div>
-                  <h4 className="font-playfair text-base sm:text-lg font-bold text-[var(--plum)] leading-snug">
-                    {title}
-                  </h4>
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
-                    {body}
-                  </p>
-                </div>
-                <div className="mt-5 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)] flex justify-between">
-                  <span className="font-bold text-[var(--plum)]">{author}</span>
-                  <span>{location} · Verified Buyer</span>
                 </div>
               </div>
             ))}
