@@ -153,16 +153,37 @@ const ugcCards = [
     badge: "Verified Buyer",
   },
   {
-    image: kiierrAsset("caa4a338-f935-481a-9692-842c9e52f23c"),
+    image: kiierrAsset("28bb7c76-c3fb-4cfa-82ca-b019654a85c1"),
     quote: "My blonde color lasts so much longer between salon visits without turning brassy. Pressure is amazing.",
     author: "Priya S.",
     badge: "Verified Buyer",
   },
   {
-    image: kiierrAsset("751430cd-3b73-4d8d-aa3f-303c87402722"),
+    image: kiierrAsset("bc2d11e0-9f08-4d72-ac02-c9682bd0c860"),
     quote: "Two minutes, no tools. Easiest bathroom upgrade I've ever installed, and my skin feels completely hydrated.",
     author: "Tom W.",
     badge: "Verified Buyer",
+  },
+];
+
+const featuredReviewQuotes = [
+  {
+    title: "Finally, a filter that doesn't kill water pressure",
+    body: "Tried two other shower filters that turned my morning shower into a weak drizzle. This one feels stronger than my old standard head and my hair is noticeably softer within days.",
+    author: "Lauren M.",
+    location: "London, UK",
+  },
+  {
+    title: "Part of my daily wellness routine now",
+    body: "Adding this was the first thing that calmed the flaking and redness around my hairline. I wish I had started filtering my shower water years ago.",
+    author: "Marcus D.",
+    location: "Manchester, UK",
+  },
+  {
+    title: "My hair colorist asked what I changed",
+    body: "Six weeks in and my color hasn't gone brassy at all, my scalp stopped flaking, and I'm pulling way less hair out of the drain. Install took two minutes.",
+    author: "Elena V.",
+    location: "Edinburgh, UK",
   },
 ];
 
@@ -600,6 +621,34 @@ export default function BuudyShowerHeadPage() {
                       <CheckCircle2 size={12} /> {badge}
                     </span>
                   </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 3 Highlight In-Depth Review Quotes */}
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {featuredReviewQuotes.map(({ title, body, author, location }) => (
+              <div
+                key={author}
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm"
+              >
+                <div>
+                  <div className="flex text-[var(--gold)] mb-3">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star key={i} size={15} fill="currentColor" stroke="none" />
+                    ))}
+                  </div>
+                  <h4 className="font-playfair text-base sm:text-lg font-bold text-[var(--plum)] leading-snug">
+                    {title}
+                  </h4>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                    {body}
+                  </p>
+                </div>
+                <div className="mt-5 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)] flex justify-between">
+                  <span className="font-bold text-[var(--plum)]">{author}</span>
+                  <span>{location} · Verified Buyer</span>
                 </div>
               </div>
             ))}

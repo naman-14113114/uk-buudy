@@ -204,7 +204,7 @@
     "date": "2026-11-26 10:44:16 +0000 UTC",
     "displayDate": "2026-11-26",
     "images": [
-      "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/3baf26a1-1d84-4c69-91fa-4336b3cc85b9.jpg?d=3200x3200"
+      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-25.webp"
     ]
   },
   {
@@ -366,7 +366,7 @@
     "date": "2026-11-23 18:52:40 +0000 UTC",
     "displayDate": "2026-11-23",
     "images": [
-      "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/066025d5-e458-40c4-b586-fee545947f84.jpg?d=3200x3200"
+      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-26.webp"
     ]
   },
   {
@@ -609,7 +609,7 @@
     "date": "2026-11-10 23:24:59 +0000 UTC",
     "displayDate": "2026-11-04",
     "images": [
-      "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/462f6544-defa-4630-9878-1133e31ebcd1.jpg?d=3200x3200"
+      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-27.webp"
     ]
   },
   {
@@ -722,7 +722,7 @@
     "date": "2026-11-01 11:57:13 +0000 UTC",
     "displayDate": "2026-10-30",
     "images": [
-      "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/70c25147-e32a-4ca2-9c8b-725ea5a9aef7.jpg?d=3200x3200"
+      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-28.webp"
     ]
   },
   {
@@ -765,7 +765,7 @@
     "displayDate": "2026-10-29",
     "images": [
       "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-17.webp",
-      "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/d075f128-5eaf-4591-af29-f3e0593fa561.jpg?d=3200x3200"
+      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-29.webp"
     ]
   },
   {
@@ -779,8 +779,8 @@
     "date": "2026-10-30 15:55:51 +0000 UTC",
     "displayDate": "2026-10-28",
     "images": [
-      "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/c0f756af-7052-45db-a89b-c23d2b237a67.jpg?d=3200x3200",
-      "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/bc4c195e-b747-4f3c-abc5-48cccb7b61b8.jpg?d=3200x3200"
+      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-30.webp",
+      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-31.webp"
     ]
   },
   {
@@ -794,7 +794,7 @@
     "date": "2026-10-29 23:29:30 +0000 UTC",
     "displayDate": "2026-10-27",
     "images": [
-      "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/7b84999c-fb25-4598-bf69-fe5120012608.jpg?d=3200x3200"
+      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-32.webp"
     ]
   },
   {
@@ -812,20 +812,6 @@
     ]
   },
   {
-    "id": "shower_review_2579",
-    "sourceIndex": 2579,
-    "productHandle": "buudy-shower-head",
-    "customerName": "Nikki P.",
-    "rating": 5,
-    "title": "Where have you been my whole life!?",
-    "body": "I have been on the hunt for the perfect filtered shower head. I’ve been down the internet Rabbit hole, researching and couldn’t come upon a really quality filtered showerhead. As an esthetician, I know how much hard water in LA impacts our hair & skin. I’ve been experiencing flakey dry patches around my hairline and over all just bland, lifeless hair. Even my hairstylist noticed a difference in my hair texture. Enter Buudy… I first saw an IG ad and was intrigued. After receiving my shower head and easily installing, my hair is back to its soft wavy self! Even my spouse’s hair has its curl back, I just though it’s bc we’re getting older 🙈! Who knew it was the crazy sediment and build up in a shower head !!\nSeriously run to get yourself a Buudy showerhead! Truly the best on the market.",
-    "date": "2026-10-29 06:12:08 +0000 UTC",
-    "displayDate": "2026-10-25",
-    "images": [
-      "/images/products/buudy-shower-head/reviews/buudy-showerhead-review-cap-20.webp"
-    ]
-  },
-  {
     "id": "shower_review_2578",
     "sourceIndex": 2578,
     "productHandle": "buudy-shower-head",
@@ -833,11 +819,23 @@
     "rating": 5,
     "title": "Worth the wait",
     "body": "It took a LONG time to get to me but the packaging, instructions and supplies included were perfect for an easy installation! It’s bigger than I thought which is a good thing in my book! (toothbrush for scale\nin the photo) Water flow is the perfect pressure and consistent across the whole shower head. I noticed a difference right away on my skin, first “wash day” for my hair was yesterday and so far so good!",
-    "date": "2026-10-28 12:36:31 +0000 UTC",
+    "date": "2026-10-29 06:12:08 +0000 UTC",
     "displayDate": "2026-10-25",
     "images": [
       "https://media-dynamic.okendo.io/images/8fb3f20f-a5e8-4c42-94c2-82f35cb6a766/72097ebc-9629-4037-b415-59e4a3fbe2c9.jpg?d=3200x3200"
     ]
+  },
+  {
+    "id": "shower_review_2579",
+    "sourceIndex": 2579,
+    "productHandle": "buudy-shower-head",
+    "customerName": "Nikki P.",
+    "rating": 5,
+    "title": "Where have you been my whole life!?",
+    "body": "I have been on the hunt for the perfect filtered shower head. I’ve been down the internet Rabbit hole, researching and couldn’t come upon a really quality filtered showerhead. As an esthetician, I know how much hard water in LA impacts our hair & skin. I’ve been experiencing flakey dry patches around my hairline and over all just bland, lifeless hair. Even my hairstylist noticed a difference in my hair texture. Enter Buudy… I first saw an IG ad and was intrigued. After receiving my shower head and easily installing, my hair is back to its soft wavy self! Even my spouse’s hair has its curl back, I just though it’s bc we’re getting older 🙈! Who knew it was the crazy sediment and build up in a shower head !!\nSeriously run to get yourself a Buudy showerhead! Truly the best on the market.",
+    "date": "2026-10-28 12:36:31 +0000 UTC",
+    "displayDate": "2026-10-25",
+    "images": []
   },
   {
     "id": "shower_review_2638",

@@ -20,19 +20,9 @@ const proofImages: ProofPhoto[] = [
     alt: "Buudy showerhead active spray pattern demonstration",
   },
   {
-    id: "photo-3",
-    src: "/images/products/shower-head/kiierr/93dada15-3346-41ca-b392-4066194920e5.webp",
-    alt: "High pressure water stream from filtered showerhead",
-  },
-  {
     id: "photo-4",
     src: "/images/products/shower-head/kiierr/28bb7c76-c3fb-4cfa-82ca-b019654a85c1.webp",
     alt: "Customer holding filtered showerhead showing micro-nozzle face",
-  },
-  {
-    id: "photo-5",
-    src: "/images/products/shower-head/kiierr/ab41311b-eee5-47fa-bb19-ed6fea2b34af.webp",
-    alt: "Easy DIY screw-on installation onto wall shower arm",
   },
   {
     id: "photo-6",
@@ -59,7 +49,7 @@ export function ShowerHeadSocialProofCarousel() {
       >
         {/* Marquee Track with 2 identical sets for seamless continuous looping - continuous motion without pause on hover or click */}
         <div className="flex w-max gap-2 sm:gap-2.5 animate-[buudy-marquee_24s_linear_infinite] pointer-events-none select-none">
-          {[...proofImages, ...proofImages].map((img, idx) => (
+          {[...proofImages, ...proofImages, ...proofImages, ...proofImages].map((img, idx) => (
             <div
               key={`${img.id}-${idx}`}
               className="relative w-[70px] sm:w-[78px] aspect-[312/552] shrink-0 overflow-hidden rounded-[12px] border border-[var(--border)]/70 bg-[var(--card)] shadow-xs"
