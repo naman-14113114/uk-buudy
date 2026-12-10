@@ -9,7 +9,6 @@ export const kiierrAsset = (id: string) => `/images/products/shower-head/kiierr/
 
 const gallery: ProductImage[] = [
   { src: showerHeadAsset("buudy-filtered-showerhead-hero.png"), alt: "Buudy Filtered Showerhead in polished chrome finish, front angle" },
-  { src: "/media/products/buudy-shower-head/videos/kiierr-flow.mp4", alt: "Buudy Filtered Showerhead water flow and pressure demonstration video" },
   { src: showerHeadAsset("02-shower-lifestyle.webp"), alt: "Woman enjoying clear filtered shower water with soft healthy hair" },
   { src: showerHeadAsset("04-15-stage-filtration.jpg"), alt: "Buudy Filtered Showerhead 15-stage filtration cutaway and breakdown" },
   { src: showerHeadAsset("03-hair-results.png"), alt: "Clinical survey results: 93% softer hair and 87% less hair on brush" },
