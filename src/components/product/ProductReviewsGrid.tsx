@@ -478,6 +478,11 @@ function ReviewMedia({
     );
   }
 
+  const isTwoItemPortraitGrid = visibleMedia.length === 2;
+  const hasTallBeforeAfter = visibleMedia.some(
+    (item) => item.kind === "image" && item.src.includes("d2760f7d-ca1b-4ae1-88d3-5dac436a7c90"),
+  );
+
   return (
     <div className="mb-5 grid grid-cols-2 overflow-hidden rounded-[16px] border border-[rgba(58,31,61,.12)]">
       {visibleMedia.map((item, index) => {
@@ -487,7 +492,12 @@ function ReviewMedia({
         return (
           <div
             className={cn(
-              "relative aspect-[4/3] overflow-hidden bg-[var(--ink)]",
+              "relative overflow-hidden bg-[var(--ink)]",
+              hasTallBeforeAfter && isTwoItemPortraitGrid
+                ? "aspect-[3/5]"
+                : isTwoItemPortraitGrid
+                ? "aspect-[3/4]"
+                : "aspect-[4/3]",
               visibleMedia.length === 3 && index === 0 && "row-span-2 aspect-auto",
             )}
             key={`${key}-${index}`}
