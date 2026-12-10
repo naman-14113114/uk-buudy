@@ -75,6 +75,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "prod-selfnamed-com.s3.eu-central-1.amazonaws.com",
       },
+      {
+        protocol: "https",
+        hostname: "media-dynamic.okendo.io",
+      },
+      {
+        protocol: "https",
+        hostname: "d4yxl4pe8dqlj.cloudfront.net",
+      },
     ],
   },
   async headers() {

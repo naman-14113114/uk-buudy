@@ -12,6 +12,7 @@ import {
   ChevronRight,
   LoaderCircle,
   PencilLine,
+  Play,
   Send,
   Star,
   UploadCloud,
@@ -25,6 +26,7 @@ import type {
   ProductReviewSubmissionResponse,
   ProductReviewsResponse,
   ProductReviewSortOption,
+  ProductReviewVideo,
 } from "@/types/reviews";
 
 type AnimatableProductReview = ProductReview & {
@@ -128,6 +130,32 @@ function preloadReviewImage(src: string) {
 
 function preloadReviewImages(images: string[]) {
   return Promise.all(images.map(preloadReviewImage)).then(() => undefined);
+}
+
+type ReviewMediaItem =
+  | ({ kind: "video" } & ProductReviewVideo)
+  | { kind: "image"; src: string };
+
+function getReviewMediaItems(
+  images: string[],
+  videos?: ProductReviewVideo[],
+): ReviewMediaItem[] {
+  const videoItems: ReviewMediaItem[] = (videos ?? [])
+    .filter((video) => Boolean(video.mp4))
+    .map((video) => ({ kind: "video", ...video }));
+  const imageItems: ReviewMediaItem[] = images
+    .filter(Boolean)
+    .map((src) => ({ kind: "image", src }));
+
+  return [...videoItems, ...imageItems];
+}
+
+function getReviewThumbnailUrls(review: ProductReview): string[] {
+  const posterUrls = (review.videos ?? [])
+    .map((video) => video.poster)
+    .filter((poster): poster is string => Boolean(poster));
+
+  return [...posterUrls, ...review.images.filter(Boolean)];
 }
 
 function RatingStars({ rating, size = 17 }: { rating: number; size?: number }) {
@@ -375,14 +403,66 @@ function ReviewFiltersToolbar({
   );
 }
 
-function ReviewImages({ images, name }: { images: string[]; name: string }) {
-  if (!images.length) {
+function ReviewMedia({
+  images,
+  name,
+  videos,
+}: {
+  images: string[];
+  name: string;
+  videos?: ProductReviewVideo[];
+}) {
+  const mediaItems = getReviewMediaItems(images, videos);
+
+  if (!mediaItems.length) {
     return null;
   }
 
-  const visibleImages = images.slice(0, 3);
+  const visibleMedia = mediaItems.slice(0, 3);
 
-  if (visibleImages.length === 1) {
+  const renderPlayBadge = (compact = false) => (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[rgba(30,12,31,.72)] text-[var(--cream)] shadow-lg ring-1 ring-white/25 backdrop-blur-sm",
+        compact ? "h-9 w-9" : "h-12 w-12",
+      )}
+    >
+      <Play className="translate-x-[1px] fill-current" size={compact ? 16 : 20} />
+    </span>
+  );
+
+  if (visibleMedia.length === 1) {
+    const item = visibleMedia[0];
+
+    if (item.kind === "video") {
+      return (
+        <div className="relative mb-5 overflow-hidden rounded-[16px] border border-[rgba(58,31,61,.12)] bg-[var(--ink)]">
+          {item.poster ? (
+            <Image
+              alt={`Video review thumbnail from ${name}`}
+              className="block h-auto w-full"
+              height={0}
+              loading="lazy"
+              sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 92vw"
+              src={item.poster}
+              width={0}
+            />
+          ) : (
+            <video
+              aria-label={`Video review preview from ${name}`}
+              className="block aspect-[4/5] w-full object-cover"
+              muted
+              playsInline
+              preload="metadata"
+              src={item.mp4}
+            />
+          )}
+          {renderPlayBadge()}
+        </div>
+      );
+    }
+
     return (
       <div className="mb-5 overflow-hidden rounded-[16px] border border-[rgba(58,31,61,.12)]">
         <Image
@@ -391,7 +471,7 @@ function ReviewImages({ images, name }: { images: string[]; name: string }) {
           height={0}
           loading="lazy"
           sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 92vw"
-          src={visibleImages[0]}
+          src={item.src}
           width={0}
         />
       </div>
@@ -400,29 +480,52 @@ function ReviewImages({ images, name }: { images: string[]; name: string }) {
 
   return (
     <div className="mb-5 grid grid-cols-2 overflow-hidden rounded-[16px] border border-[rgba(58,31,61,.12)]">
-      {visibleImages.map((image, index) => (
-        <div
-          className={cn(
-            "relative aspect-[4/3] overflow-hidden",
-            visibleImages.length === 3 && index === 0 && "row-span-2 aspect-auto",
-          )}
-          key={`${image}-${index}`}
-        >
-          <Image
-            alt={`Review photo from ${name}`}
-            className="object-cover"
-            fill
-            loading="lazy"
-            sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 92vw"
-            src={image}
-          />
-          {index === 2 && images.length > 3 ? (
-            <span className="absolute inset-0 grid place-items-center bg-[rgba(30,12,31,.56)] text-sm font-semibold text-[var(--cream)]">
-              +{images.length - 3}
-            </span>
-          ) : null}
-        </div>
-      ))}
+      {visibleMedia.map((item, index) => {
+        const key = item.kind === "video" ? item.mp4 : item.src;
+        const thumbSrc = item.kind === "video" ? item.poster : item.src;
+
+        return (
+          <div
+            className={cn(
+              "relative aspect-[4/3] overflow-hidden bg-[var(--ink)]",
+              visibleMedia.length === 3 && index === 0 && "row-span-2 aspect-auto",
+            )}
+            key={`${key}-${index}`}
+          >
+            {thumbSrc ? (
+              <Image
+                alt={
+                  item.kind === "video"
+                    ? `Video review thumbnail from ${name}`
+                    : `Review photo from ${name}`
+                }
+                className="object-cover"
+                fill
+                loading="lazy"
+                sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 92vw"
+                src={thumbSrc}
+              />
+            ) : item.kind === "video" ? (
+              <video
+                aria-label={`Video review preview from ${name}`}
+                className="h-full w-full object-cover"
+                muted
+                playsInline
+                preload="metadata"
+                src={item.mp4}
+              />
+            ) : null}
+            {item.kind === "video" && !(index === 2 && mediaItems.length > 3)
+              ? renderPlayBadge(true)
+              : null}
+            {index === 2 && mediaItems.length > 3 ? (
+              <span className="absolute inset-0 grid place-items-center bg-[rgba(30,12,31,.56)] text-sm font-semibold text-[var(--cream)]">
+                +{mediaItems.length - 3}
+              </span>
+            ) : null}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -454,7 +557,7 @@ function ReviewCard({
       }
       type="button"
     >
-      <ReviewImages images={review.images} name={review.customerName} />
+      <ReviewMedia images={review.images} name={review.customerName} videos={review.videos} />
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
         <RatingStars rating={review.rating} />
         <span className="buudy-mono whitespace-nowrap text-[0.65rem] text-[var(--plum-soft)]">
@@ -498,20 +601,24 @@ function ReviewModal({
   onClose: () => void;
   review: ProductReview;
 }) {
-  const [imageIndex, setImageIndex] = useState(0);
+  const [mediaIndex, setMediaIndex] = useState(0);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
-  const activeImage = review.images[imageIndex];
-  const hasMultipleImages = review.images.length > 1;
+  const mediaItems = useMemo(
+    () => getReviewMediaItems(review.images, review.videos),
+    [review.images, review.videos],
+  );
+  const activeMedia = mediaItems[mediaIndex];
+  const hasMultipleMedia = mediaItems.length > 1;
 
-  const goNextImage = useCallback(() => {
-    setImageIndex((current) => (current + 1) % review.images.length);
-  }, [review.images.length]);
+  const goNextMedia = useCallback(() => {
+    setMediaIndex((current) => (current + 1) % mediaItems.length);
+  }, [mediaItems.length]);
 
-  const goPreviousImage = useCallback(() => {
-    setImageIndex((current) => (current - 1 + review.images.length) % review.images.length);
-  }, [review.images.length]);
+  const goPreviousMedia = useCallback(() => {
+    setMediaIndex((current) => (current - 1 + mediaItems.length) % mediaItems.length);
+  }, [mediaItems.length]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -524,12 +631,12 @@ function ReviewModal({
         onClose();
       }
 
-      if (hasMultipleImages && event.key === "ArrowRight") {
-        goNextImage();
+      if (hasMultipleMedia && event.key === "ArrowRight") {
+        goNextMedia();
       }
 
-      if (hasMultipleImages && event.key === "ArrowLeft") {
-        goPreviousImage();
+      if (hasMultipleMedia && event.key === "ArrowLeft") {
+        goPreviousMedia();
       }
 
       if (event.key === "Tab" && dialogRef.current) {
@@ -556,7 +663,7 @@ function ReviewModal({
       document.removeEventListener("keydown", handleKeyDown);
       previousActiveElementRef.current?.focus();
     };
-  }, [goNextImage, goPreviousImage, hasMultipleImages, onClose]);
+  }, [goNextMedia, goPreviousMedia, hasMultipleMedia, onClose]);
 
   if (typeof document === "undefined") {
     return null;
@@ -581,7 +688,7 @@ function ReviewModal({
         aria-modal="true"
         className={cn(
           "relative flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-[22px] border border-[rgba(180,145,76,.35)] bg-[var(--card)] shadow-[0_28px_90px_-34px_rgba(15,4,16,.82)]",
-          activeImage && "max-w-[calc(100vw-2rem)] lg:w-fit lg:max-w-[calc(100vw-3rem)] lg:flex-row",
+          activeMedia && "max-w-[calc(100vw-2rem)] lg:w-fit lg:max-w-[calc(100vw-3rem)] lg:flex-row",
         )}
         ref={dialogRef}
         role="dialog"
@@ -596,30 +703,46 @@ function ReviewModal({
           <X aria-hidden="true" size={22} />
         </button>
 
-        {activeImage ? (
+        {activeMedia ? (
           <div className="relative flex w-fit max-w-full flex-none self-center items-center justify-center overflow-hidden bg-[var(--card)] p-3 lg:p-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              alt={`Full-size review photo from ${review.customerName}`}
-              className="block h-auto max-h-[42vh] w-auto max-w-full rounded-[18px] border border-[rgba(58,31,61,.14)] object-contain shadow-[0_18px_42px_-30px_rgba(58,31,61,.6)] lg:max-h-[calc(90vh-2rem)] lg:max-w-[58vw]"
-              decoding="async"
-              loading="eager"
-              src={activeImage}
-            />
-            {hasMultipleImages ? (
+            {activeMedia.kind === "video" ? (
+              <video
+                aria-label={`Video review from ${review.customerName}`}
+                autoPlay
+                className="block h-auto max-h-[42vh] w-auto max-w-full rounded-[18px] border border-[rgba(58,31,61,.14)] bg-black object-contain shadow-[0_18px_42px_-30px_rgba(58,31,61,.6)] lg:max-h-[calc(90vh-2rem)] lg:max-w-[58vw]"
+                controls
+                key={activeMedia.mp4}
+                playsInline
+                poster={activeMedia.poster}
+                preload="metadata"
+              >
+                <source src={activeMedia.mp4} type="video/mp4" />
+                {activeMedia.webm ? <source src={activeMedia.webm} type="video/webm" /> : null}
+              </video>
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                alt={`Full-size review photo from ${review.customerName}`}
+                className="block h-auto max-h-[42vh] w-auto max-w-full rounded-[18px] border border-[rgba(58,31,61,.14)] object-contain shadow-[0_18px_42px_-30px_rgba(58,31,61,.6)] lg:max-h-[calc(90vh-2rem)] lg:max-w-[58vw]"
+                decoding="async"
+                loading="eager"
+                src={activeMedia.src}
+              />
+            )}
+            {hasMultipleMedia ? (
               <>
                 <button
-                  aria-label="Previous review image"
+                  aria-label="Previous review media"
                   className="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-[rgba(247,241,232,.9)] text-[var(--plum)] shadow transition hover:scale-105"
-                  onClick={goPreviousImage}
+                  onClick={goPreviousMedia}
                   type="button"
                 >
                   <ChevronLeft aria-hidden="true" size={22} />
                 </button>
                 <button
-                  aria-label="Next review image"
+                  aria-label="Next review media"
                   className="absolute right-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-[rgba(247,241,232,.9)] text-[var(--plum)] shadow transition hover:scale-105"
-                  onClick={goNextImage}
+                  onClick={goNextMedia}
                   type="button"
                 >
                   <ChevronRight aria-hidden="true" size={22} />
@@ -1039,15 +1162,16 @@ export function ProductReviewsGrid({
   const requestIdRef = useRef(0);
   const closeSelectedReview = useCallback(() => setSelectedReview(null), []);
   const openSelectedReview = useCallback(async (review: ProductReview) => {
-    if (review.images[0]) {
-      await preloadReviewImage(review.images[0]);
+    const thumbs = getReviewThumbnailUrls(review);
+    if (thumbs[0]) {
+      await preloadReviewImage(thumbs[0]);
     }
 
     setSelectedReview(review);
-    void preloadReviewImages(review.images.slice(1));
+    void preloadReviewImages(thumbs.slice(1));
   }, []);
   const prefetchReviewImages = useCallback((review: ProductReview) => {
-    void preloadReviewImages(review.images);
+    void preloadReviewImages(getReviewThumbnailUrls(review));
   }, []);
   const closeWriteReview = useCallback(() => setIsWriteReviewOpen(false), []);
 

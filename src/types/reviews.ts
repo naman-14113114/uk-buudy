@@ -1,3 +1,9 @@
+export type ProductReviewVideo = {
+  mp4: string;
+  webm?: string;
+  poster?: string;
+};
+
 export type ProductReview = {
   id: string;
   sourceIndex: number;
@@ -9,6 +15,7 @@ export type ProductReview = {
   date: string;
   displayDate: string;
   images: string[];
+  videos?: ProductReviewVideo[];
 };
 
 export type ProductReviewSummary = {

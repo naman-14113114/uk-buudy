@@ -89,6 +89,10 @@ function compareNewestFirst(a: ProductReview, b: ProductReview) {
   return a.sourceIndex - b.sourceIndex;
 }
 
+function hasReviewMedia(review: ProductReview) {
+  return review.images.length > 0 || (review.videos?.length ?? 0) > 0;
+}
+
 function sortReviews(reviews: ProductReview[], sort: ProductReviewSortOption) {
   const sortedReviews = [...reviews];
 
@@ -105,7 +109,7 @@ function sortReviews(reviews: ProductReview[], sort: ProductReviewSortOption) {
       });
     case "with-photos":
       return sortedReviews.sort((a, b) => {
-        const imageDifference = Number(b.images.length > 0) - Number(a.images.length > 0);
+        const imageDifference = Number(hasReviewMedia(b)) - Number(hasReviewMedia(a));
 
         if (imageDifference !== 0) {
           return imageDifference;
@@ -173,7 +177,7 @@ export async function GET(
         return false;
       }
 
-      if (withPhotos && review.images.length === 0) {
+      if (withPhotos && !hasReviewMedia(review)) {
         return false;
       }
 
