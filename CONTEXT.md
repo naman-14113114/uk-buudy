@@ -9,6 +9,19 @@ Read the workspace `AGENTS.md` and `CONTEXT.md`, then this file and the reposito
 remove or condense old entries. Do not record secrets, private tokens, or
 credential-bearing remote URLs.
 
+## 2026-12-10 08:16:00 +05:30 - Move Hyaluronic Serum Neck-Collarbone Image to 1st Gallery & Collection Slot (Local Only)
+- Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment`
+- Remote Target: `https://github.com/naman-14113114/uk-buudy.git` (`origin/main`, fast-forward pulled `d61bf05..b03a315`; held locally without commit/push).
+- Tasks Completed:
+  1. **Minimal Scope (`src/data/products.ts`, `buudyHyaluronicSerum` only)**:
+     - Updated `cartImage` to `/images/products/buudy-serum/buudy-hyaluronic-acid-serum-neck-collarbone-glow-uk.webp` so `/collections/all` displays it on the `Buudy Light-Activating Hyaluronic Serum` card.
+     - Moved `/images/products/buudy-serum/buudy-hyaluronic-acid-serum-neck-collarbone-glow-uk.webp` from `gallery[10]` to `gallery[0]`, shifting the remaining gallery images cleanly while keeping all 13 unique images, `stickyCartImage` (`/images/products/buudy-serum/buudy-hyaluronic-acid-serum-bottle-and-plum-carton-uk.webp`), and all other products untouched.
+- Verification:
+  - `npx eslint src/data/products.ts`: 0 errors.
+  - `npx tsc --noEmit`: 0 errors.
+  - `npx next build --webpack`: 100% SUCCESS — `116/116` static pages generated cleanly.
+  - Local production server (`http://localhost:3099`) browser-verified on `/products/buudy-light-activating-hyaluronic-serum` and `/collections/all` (`1440x900` & `390x844`): confirmed `buudy-hyaluronic-acid-serum-neck-collarbone-glow-uk.webp` is rendered as hero main image, `gallery[0]`, and `/collections/all` card, with `StickyAddToCart` still showing `buudy-hyaluronic-acid-serum-bottle-and-plum-carton-uk.webp`, `0` console errors, `0` local HTTP `>= 400` errors, and `0` mobile horizontal overflow.
+
 ## 2026-12-09 09:20:00 +05:30 - Advance All 10 Product Review Datasets by +3 Days to 04 Dec 2026
 - Repository: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment`
 - Remote Target: `https://github.com/naman-14113114/uk-buudy.git` (`origin/main`)

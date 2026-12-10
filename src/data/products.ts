@@ -1190,9 +1190,13 @@ export const buudyHyaluronicSerum: Product = {
   customerCount: "16,000+",
   promoCode: "",
   promoLabel: "SAVE 17%",
-  cartImage: "/images/products/buudy-serum/buudy-hyaluronic-acid-2-b5-serum-horizontal-glass-still-life-uk.webp",
+  cartImage: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-neck-collarbone-glow-uk.webp",
   stickyCartImage: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-bottle-and-plum-carton-uk.webp",
   gallery: [
+    {
+      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-neck-collarbone-glow-uk.webp",
+      alt: "Model holding Buudy Hyaluronic Acid 2% + B5 30ml serum bottle against radiant neck and collarbone UK",
+    },
     {
       src: "/images/products/buudy-serum/buudy-hyaluronic-acid-2-b5-serum-horizontal-glass-still-life-uk.webp",
       alt: "Buudy Hyaluronic Acid 2% + B5 30ml clear glass serum bottle resting beside sculptural glass stem UK",
@@ -1232,10 +1236,6 @@ export const buudyHyaluronicSerum: Product = {
     {
       src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-gel-droplet-on-hand-uk.webp",
       alt: "Crystal-clear droplet of Buudy Hyaluronic Acid 2% + B5 gel applied to back of hand UK",
-    },
-    {
-      src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-neck-collarbone-glow-uk.webp",
-      alt: "Model holding Buudy Hyaluronic Acid 2% + B5 30ml serum bottle against radiant neck and collarbone UK",
     },
     {
       src: "/images/products/buudy-serum/buudy-hyaluronic-acid-serum-diagonal-gel-flat-lay-uk.webp",
