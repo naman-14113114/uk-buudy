@@ -245,21 +245,20 @@ export default function BuudyShowerHeadPage() {
           <div className="w-full [overflow-anchor:none] pb-2 lg:pt-2">
             
             {/* Social Proof & Rating Bar */}
-            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-              <div className="flex items-center gap-1 text-[var(--gold)]" aria-label="Rated 4.8 out of 5 stars">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} size={15} fill="currentColor" stroke="none" />
-                ))}
-              </div>
-              <span className="font-bold text-[var(--plum)]">4.8</span>
-              <span className="text-[var(--muted)]">|</span>
-              <a
-                href="#reviews"
-                className="font-medium text-[var(--plum)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--plum)]"
+            <a
+              href="#reviews"
+              className="flex flex-wrap items-center gap-3 no-underline hover:no-underline cursor-pointer"
+            >
+              <div
+                className="text-xl sm:text-2xl leading-none text-[var(--gold)]"
+                aria-hidden
               >
-                2,643 verified reviews
-              </a>
-            </div>
+                ★★★★★
+              </div>
+              <span className="font-sans text-sm sm:text-base font-medium text-[var(--plum)] bg-[rgba(184,149,86,.18)] px-2.5 py-0.5 rounded-md">
+                4.9 · TRUSTED BY 10,000+ CUSTOMERS
+              </span>
+            </a>
 
             {/* Product Title */}
             <h1
