@@ -32,6 +32,60 @@ const poundOfferLabel = `${String.fromCharCode(163)}10`;
 const staleDollarOfferLabel = `${String.fromCharCode(36)}10`;
 const klaviyoNodeSelector =
   '[aria-modal="true"], [role="dialog"], [data-testid="POPUP"], div[class*="kl-private-reset-css"], .needsclick[class*="kl-private-reset-css"]';
+const klaviyoStrictlyOwnedSelector =
+  'div.needsclick[class*="kl-private-reset-css"], div[class*="kl-private-reset-css"], .klaviyo-form, form[class*="klaviyo"]';
+const KLAVIYO_CHECKOUT_HIDE_STYLE_ID = "buudy-hide-klaviyo-checkout";
+
+function isKlaviyoPopupSuppressedPath(pathname: string | null | undefined): boolean {
+  const normalized = (pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+  return (
+    normalized === "/checkout" ||
+    normalized.startsWith("/checkout/") ||
+    normalized === "/checkouts" ||
+    normalized.startsWith("/checkouts/") ||
+    normalized === "/order-complete" ||
+    normalized.startsWith("/order-complete/") ||
+    normalized === "/cart" ||
+    normalized.startsWith("/cart/")
+  );
+}
+
+function syncKlaviyoCheckoutSuppressionStyle(suppressed: boolean) {
+  if (typeof document === "undefined") return;
+  const existing = document.getElementById(KLAVIYO_CHECKOUT_HIDE_STYLE_ID);
+  if (!suppressed) {
+    existing?.remove();
+    return;
+  }
+  if (existing) return;
+  const style = document.createElement("style");
+  style.id = KLAVIYO_CHECKOUT_HIDE_STYLE_ID;
+  style.textContent = `
+    div.needsclick[class*="kl-private-reset-css"],
+    div[class*="kl-private-reset-css"],
+    .klaviyo-form,
+    form[class*="klaviyo"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function removeAllKlaviyoPopupNodes() {
+  if (typeof document === "undefined") return;
+  document
+    .querySelectorAll<HTMLElement>(klaviyoStrictlyOwnedSelector)
+    .forEach((node) => {
+      const popup =
+        node.closest<HTMLElement>(
+          '[aria-modal="true"], [role="dialog"], [data-testid="POPUP"]',
+        ) ?? node;
+      popup.remove();
+    });
+}
 
 function isEnabledHost() {
   if (typeof window === "undefined") {
@@ -209,6 +263,12 @@ function guardKlaviyoScrollLock() {
     raf = window.requestAnimationFrame(() => {
       removeStaleDollarPopupNodes();
 
+      if (isKlaviyoPopupSuppressedPath(window.location.pathname)) {
+        removeAllKlaviyoPopupNodes();
+        clearScrollLock();
+        return;
+      }
+
       if (hasVisibleBlockingKlaviyoModal()) {
         return;
       }
@@ -314,7 +374,29 @@ export function KlaviyoAnalytics() {
 
     window.klaviyo = window.klaviyo || [];
     const cleanupScrollGuard = guardKlaviyoScrollLock();
+
+    return () => {
+      cleanupScrollGuard();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!KLAVIYO_COMPANY_ID || !isEnabledHost()) {
+      return;
+    }
+
+    if (isKlaviyoPopupSuppressedPath(pathname)) {
+      syncKlaviyoCheckoutSuppressionStyle(true);
+      removeAllKlaviyoPopupNodes();
+      return;
+    }
+
+    syncKlaviyoCheckoutSuppressionStyle(false);
+
     const loadKlaviyo = () => {
+      if (isKlaviyoPopupSuppressedPath(window.location.pathname)) {
+        return;
+      }
       if (document.querySelector("script[data-buudy-klaviyo='true']")) {
         return;
       }
@@ -329,22 +411,14 @@ export function KlaviyoAnalytics() {
     };
 
     const cleanupKlaviyoLoad = runAfterEngagement(loadKlaviyo);
-
-    return () => {
-      cleanupKlaviyoLoad();
-      cleanupScrollGuard();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!KLAVIYO_COMPANY_ID || !isEnabledHost()) {
-      return;
-    }
-
     let hasTriggered = false;
 
     const openUkPopup = (event: MouseEvent) => {
-      if (hasTriggered || event.clientY > 12) {
+      if (
+        hasTriggered ||
+        event.clientY > 12 ||
+        isKlaviyoPopupSuppressedPath(window.location.pathname)
+      ) {
         return;
       }
 
@@ -356,9 +430,10 @@ export function KlaviyoAnalytics() {
     document.addEventListener("mouseleave", openUkPopup, { capture: true });
 
     return () => {
+      cleanupKlaviyoLoad();
       document.removeEventListener("mouseleave", openUkPopup, { capture: true });
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!KLAVIYO_COMPANY_ID || !isEnabledHost()) {
