@@ -302,6 +302,31 @@ export function OrderTrackingPage() {
                     )}
                     {trackingData.status}
                   </span>
+
+                  {trackingData.statusCode === "OUT_FOR_DELIVERY" &&
+                    (/^[A-Z]{2}\d{9}GB$/i.test(trackingData.trackingNumber || "") ||
+                      /royal\s*mail/i.test(trackingData.carrierName || "") ||
+                      Boolean(trackingData.carrierTrackingUrl?.includes("royalmail.com"))) && (
+                      <a
+                        href={
+                          /^[A-Z]{2}\d{9}GB$/i.test(trackingData.trackingNumber || "")
+                            ? `https://www.royalmail.com/track-your-item#/tracking-results/${encodeURIComponent(
+                                trackingData.trackingNumber,
+                              )}`
+                            : trackingData.carrierTrackingUrl
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#DA291C] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-[#b82015]"
+                      >
+                        <span>Track on Royal Mail</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                      </a>
+                    )}
                 </div>
               </div>
 
@@ -315,7 +340,7 @@ export function OrderTrackingPage() {
                   <span className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
                     Tracking Number
                   </span>
-                  <div className="mt-1 flex items-center gap-1.5">
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
                     <span className="font-mono text-xs font-bold text-[var(--plum)] sm:text-sm">
                       {trackingData.trackingNumber}
                     </span>
@@ -331,6 +356,22 @@ export function OrderTrackingPage() {
                         <Copy size={14} />
                       )}
                     </button>
+                    {trackingData.carrierTrackingUrl ? (
+                      <a
+                        href={trackingData.carrierTrackingUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-1 inline-flex items-center gap-1 rounded-full bg-[var(--plum)]/10 px-2 py-0.5 text-[11px] font-semibold text-[var(--plum)] transition hover:bg-[var(--plum)] hover:text-white"
+                        title="Open Carrier Tracking Page"
+                      >
+                        <span>{trackingData.carrierName || "Track"}</span>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                      </a>
+                    ) : null}
                   </div>
                 </div>
 
@@ -355,13 +396,19 @@ export function OrderTrackingPage() {
                 {trackingData.estimatedDelivery && (
                   <div>
                     <span className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
-                      {trackingData.statusCode === "DELIVERED" ? "Delivered Date" : "Estimated Delivery"}
+                      {trackingData.statusCode === "DELIVERED"
+                        ? "Delivered Date"
+                        : trackingData.statusCode === "OUT_FOR_DELIVERY"
+                          ? "Delivery Date"
+                          : "Estimated Delivery"}
                     </span>
                     <span
                       className={`mt-1 block text-sm font-semibold ${
                         trackingData.statusCode === "DELIVERED"
                           ? "text-emerald-700"
-                          : "text-[var(--plum)]"
+                          : trackingData.statusCode === "OUT_FOR_DELIVERY"
+                            ? "text-amber-700 font-bold"
+                            : "text-[var(--plum)]"
                       }`}
                     >
                       {trackingData.estimatedDelivery}

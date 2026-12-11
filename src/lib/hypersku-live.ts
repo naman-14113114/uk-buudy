@@ -193,27 +193,63 @@ function formatDateRange(start: Date, end: Date): string {
   return `${sDay} ${sMon} – ${eDay} ${eMon} ${eYear}`;
 }
 
-export function computeDynamicEstimatedDelivery(crtTime?: string | null, isDelivered = false, deliveredDateRaw?: string | null): string {
+export function computeDynamicEstimatedDelivery(
+  crtTime?: string | null,
+  isDelivered = false,
+  deliveredDateRaw?: string | null,
+  isOutForDelivery = false,
+  latestScan?: { title?: string | null; location?: string | null; timestamp?: number } | null,
+): string {
   const orderDate = parseDateSafe(crtTime);
   const deliveredDate = parseDateSafe(deliveredDateRaw);
-  return computeEstimatedDelivery(orderDate, deliveredDate, isDelivered);
+  return computeEstimatedDelivery(orderDate, deliveredDate, isDelivered, isOutForDelivery, latestScan);
 }
 
-function computeEstimatedDelivery(orderDate: Date | null, deliveredDate: Date | null, isDelivered: boolean): string {
-  if (isDelivered) {
-    return deliveredDate ? formatDateShort(deliveredDate) : formatDateShort(new Date());
-  }
+function computeEstimatedDelivery(
+  orderDate: Date | null,
+  deliveredDate: Date | null,
+  isDelivered: boolean,
+  isOutForDelivery = false,
+  latestScan?: { title?: string | null; location?: string | null; timestamp?: number } | null,
+): string {
   const now = new Date();
-  const base = orderDate || now;
-  const estStart = new Date(base.getTime() + 6 * 86_400_000);
-  const estEnd = new Date(base.getTime() + 10 * 86_400_000);
-
-  if (estEnd.getTime() >= Date.now() - 12 * 3600_000) {
-    return formatDateRange(estStart, estEnd);
+  if (isDelivered) {
+    return formatDateShort(deliveredDate || orderDate || now);
   }
-  const rollingStart = new Date(now.getTime() + 2 * 86_400_000);
-  const rollingEnd = new Date(now.getTime() + 5 * 86_400_000);
-  return formatDateRange(rollingStart, rollingEnd);
+  if (isOutForDelivery && latestScan?.timestamp) {
+    const scanDate = new Date(latestScan.timestamp);
+    return formatDateShort(scanDate) === formatDateShort(now)
+      ? `Today (${formatDateShort(scanDate)})`
+      : formatDateShort(scanDate);
+  }
+
+  const orderBase = orderDate || now;
+  const scanTs = latestScan?.timestamp && latestScan.timestamp > 0 ? new Date(latestScan.timestamp) : null;
+  const scanText = `${latestScan?.title || ""} ${latestScan?.location || ""}`.toLowerCase();
+
+  const clampWindow = (base: Date, minDays: number, maxDays: number, floorMinDays: number, floorMaxDays: number) => {
+    const rawStart = base.getTime() + minDays * 86_400_000;
+    const rawEnd = base.getTime() + maxDays * 86_400_000;
+    const start = new Date(Math.max(rawStart, now.getTime() + floorMinDays * 86_400_000));
+    const end = new Date(Math.max(rawEnd, start.getTime() + (maxDays - minDays) * 86_400_000, now.getTime() + floorMaxDays * 86_400_000));
+    return formatDateRange(start, end);
+  };
+
+  if (scanTs && /\b(mc|mail centre|delivery office|jubilee|northern ireland|milton keynes|princess royal|midlands)\b/i.test(scanText)) {
+    return clampWindow(scanTs, 1, 2, 1, 2);
+  }
+  if (scanTs && /\b(braintree|delivered to local carrier|clearance processing completed - import|noa received|collected at cargo terminal|customs broker|london,)\b/i.test(scanText)) {
+    return clampWindow(scanTs, 2, 4, 1, 3);
+  }
+  if (scanTs && /\bflight has arrived\b/i.test(scanText)) {
+    return clampWindow(scanTs, 3, 5, 2, 4);
+  }
+  if (scanTs && /\bflight has departed\b/i.test(scanText)) {
+    return clampWindow(scanTs, 4, 7, 3, 6);
+  }
+
+  const originBase = scanTs && scanTs.getTime() > orderBase.getTime() ? scanTs : orderBase;
+  return clampWindow(originBase, 6, 10, 3, 7);
 }
 
 async function getHyperSkuToken(forceRefresh = false): Promise<string | null> {
@@ -498,6 +534,7 @@ function getRowTracking(row: HyperSkuOrderRow): {
   trackingNumber: string;
   initialTracking: string;
   carrier: string;
+  carrierTrackingUrl: string | undefined;
   logisticsStatus: number;
 } {
   const list = row.logisticsList || [];
@@ -512,9 +549,16 @@ function getRowTracking(row: HyperSkuOrderRow): {
   const logisticsStatus = Number(chosen?.status || 0);
 
   let carrier = "UK Tracked Delivery";
-  if (/^H\d{2}[A-Z0-9]+$/i.test(trackingNumber) || /evri|hermes/i.test(rawCarrier)) {
+  let carrierTrackingUrl: string | undefined;
+  if (/^H\d{2}[A-Z0-9]+$/i.test(trackingNumber)) {
     carrier = "Evri";
-  } else if (/^[A-Z]{2}\d{9}GB$/i.test(trackingNumber) || /royal\s*mail/i.test(rawCarrier)) {
+    carrierTrackingUrl = `https://www.evri.com/track/parcel/${encodeURIComponent(trackingNumber)}`;
+  } else if (/^[A-Z]{2}\d{9}GB$/i.test(trackingNumber)) {
+    carrier = "Royal Mail Tracked 48";
+    carrierTrackingUrl = `https://www.royalmail.com/track-your-item#/tracking-results/${encodeURIComponent(trackingNumber)}`;
+  } else if (/evri|hermes/i.test(rawCarrier)) {
+    carrier = "Evri";
+  } else if (/royal\s*mail/i.test(rawCarrier)) {
     carrier = "Royal Mail Tracked 48";
   } else if (/dpd/i.test(rawCarrier)) {
     carrier = "DPD UK";
@@ -526,7 +570,7 @@ function getRowTracking(row: HyperSkuOrderRow): {
     carrier = sanitizePublicTrackingText(rawCarrier) || "UK Tracked Delivery";
   }
 
-  return { trackingNumber, initialTracking, carrier, logisticsStatus };
+  return { trackingNumber, initialTracking, carrier, carrierTrackingUrl, logisticsStatus };
 }
 
 function matchOrderRow(rows: HyperSkuOrderRow[], rawQuery: string): HyperSkuOrderRow | null {
@@ -898,7 +942,7 @@ export async function resolveLiveHyperSkuTracking(
     if (!matched) return null;
   }
 
-  const { trackingNumber, initialTracking, carrier, logisticsStatus } = getRowTracking(matched);
+  const { trackingNumber, initialTracking, carrier, carrierTrackingUrl, logisticsStatus } = getRowTracking(matched);
   const orderDateObj = parseDateSafe(matched.crtTime);
   const orderDate = orderDateObj ? formatDateShort(orderDateObj) : "Recent Order";
 
@@ -1004,10 +1048,13 @@ export async function resolveLiveHyperSkuTracking(
         ? parseDateSafe(matched.edtTime) || parseDateSafe(matched.logisticsList?.[0]?.updateTime) || orderDateObj
         : null;
 
-  const estimatedDelivery =
-    isOutForDelivery && latestScan?.timestamp
-      ? `Today (${formatDateShort(new Date(latestScan.timestamp))})`
-      : computeEstimatedDelivery(orderDateObj, deliveredDateObj, isDelivered);
+  const estimatedDelivery = computeEstimatedDelivery(
+    orderDateObj,
+    deliveredDateObj,
+    isDelivered,
+    isOutForDelivery,
+    latestScan,
+  );
 
   // Build newest-first timeline with guaranteed order-confirmed anchor
   const baseEvent: TimelineEvent = {
@@ -1060,6 +1107,7 @@ export async function resolveLiveHyperSkuTracking(
     orderRef,
     trackingNumber: trackingDisplay,
     carrierName: carrier,
+    carrierTrackingUrl,
     destination,
     orderDate,
     estimatedDelivery,

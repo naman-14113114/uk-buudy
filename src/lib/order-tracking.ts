@@ -3840,7 +3840,17 @@ async function lookupTracking(
     carrierName, carrierTrackingUrl: barcode ? carrierTrackingUrl : undefined,
     recipientName: (matchedRef?.customerName ? maskName(matchedRef.customerName.split(" ")[0], matchedRef.customerName.split(" ").slice(1).join(" ")) : undefined) || (order ? maskName(order.customerFirstName, order.customerLastName) : undefined) || "Buudy Customer",
     destination, ...summarizeStage(stage), orderDate: matchedRef?.orderDate || formatUKOrderDate(order?.createdAt),
-    estimatedDelivery: stage === "DELIVERED" && latest?.stage === "DELIVERED" ? latest.date : "",
+    estimatedDelivery:
+      stage === "DELIVERED" && latest?.stage === "DELIVERED"
+        ? latest.date
+        : stage === "OUT_FOR_DELIVERY" && latest?.date
+          ? `Today (${latest.date})`
+          : computeDynamicEstimatedDelivery(
+              order?.createdAt
+                ? new Date(order.createdAt > 1e12 ? order.createdAt : order.createdAt * 1000).toISOString()
+                : undefined,
+              false,
+            ),
     items: (order?.items && order.items.length > 0)
       ? order.items
       : (matchedRef?.items && matchedRef.items.length > 0)
