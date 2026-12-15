@@ -13,7 +13,6 @@ const gallery: ProductImage[] = [
   { src: showerHeadAsset("03-showerhead-gallery-filtration.webp"), alt: "Buudy Filtered Showerhead 25-stage filtration cutaway and breakdown" },
   { src: showerHeadAsset("03-hair-results.png"), alt: "Clinical survey results: 93% softer hair and 87% less hair on brush" },
   { src: showerHeadAsset("04-skin-results.png"), alt: "Clinical survey results: 89% clearer and more radiant skin" },
-  { src: kiierrAsset("3f63e004-39cb-45cf-9afd-9abe90170997"), alt: "Running water stream from Buudy Filtered Showerhead against dark tile" },
   { src: showerHeadAsset("buudy-filtered-showerhead-hair-skin-survey-results.webp"), alt: "Showerhead survey: 93% reported softer hair, 87% saw less hair in the drain and on the brush, and 89% reported clearer skin." },
   { src: kiierrAsset("db515249-d30d-424c-b486-39418c7a7021"), alt: "20-stage replaceable filtration cartridge cutaway exploded view" },
   { src: kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62"), alt: "Buudy Filtered Showerhead Holiday Sale bundle with extra cartridges and Teflon tape" },

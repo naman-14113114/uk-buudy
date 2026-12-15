@@ -289,7 +289,7 @@ export default function BuudyShowerHeadPage() {
         className="buudy-wrap pt-7 pb-5 md:pt-9 md:pb-6"
         aria-labelledby="dermatologist-verdict-title"
       >
-        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12 md:p-16 shadow-xl relative">
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12 md:p-16 relative">
           <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
             <div className="relative h-28 w-28 sm:h-32 sm:w-32 shrink-0 overflow-hidden rounded-full border-2 border-[var(--gold)]/40 shadow-md">
               <Image
