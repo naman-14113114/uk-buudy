@@ -49,7 +49,7 @@ export function ShowerHeadBenefitsMarquee() {
   return (
     <section
       aria-label="Key Filtered Shower Benefits"
-      className="bg-white border-y border-[var(--border)] py-4 sm:py-5 overflow-hidden"
+      className="bg-[var(--cream)] border-y border-[var(--border)] py-4 sm:py-5 overflow-hidden"
     >
       <div className="buudy-marquee gap-0" style={{ gap: 0 }}>
         <MarqueeTrackHalf halfKey="primary" />

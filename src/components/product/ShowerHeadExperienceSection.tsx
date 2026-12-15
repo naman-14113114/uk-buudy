@@ -29,6 +29,26 @@ const EXPERIENCE_CARDS: readonly ExperienceCard[] = [
   },
 ];
 
+interface ExperienceStat {
+  value: string;
+  description: string;
+}
+
+const EXPERIENCE_STATS: readonly ExperienceStat[] = [
+  {
+    value: "93%",
+    description: "felt less dryness in their face and skin in 30 days",
+  },
+  {
+    value: "94%",
+    description: "saw less hair shedding and breaking in 30 days",
+  },
+  {
+    value: "100%",
+    description: "better shower experience every day",
+  },
+];
+
 export function ShowerHeadExperienceSection() {
   return (
     <section
@@ -74,6 +94,29 @@ export function ShowerHeadExperienceSection() {
             </article>
           ))}
         </div>
+
+        {/* 3 Percentage Stat Containers */}
+        <div className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-6">
+          {EXPERIENCE_STATS.map(({ value, description }) => (
+            <div
+              key={value}
+              className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-7 shadow-sm"
+            >
+              <p className="font-playfair text-4xl sm:text-5xl font-bold leading-none tracking-tight text-[var(--plum)] tabular-nums">
+                {value}
+              </p>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-4 text-right text-xs leading-relaxed text-[var(--muted)]">
+          *based on external consumer perception study
+          <br />
+          100 participants over 30 days. Results may vary
+        </p>
       </div>
     </section>
   );

@@ -29,6 +29,45 @@ const WATER_PROBLEM_STATS: WaterProblemStat[] = [
   },
 ];
 
+interface WaterCauseCard {
+  image: string;
+  alt: string;
+  prefix: string;
+  highlight: string;
+  suffix: string;
+}
+
+const WATER_CAUSE_CARDS: readonly WaterCauseCard[] = [
+  {
+    image: "/images/products/buudy-shower-head/water-cause-skin-breakouts.webp",
+    alt: "Close-up of skin breakouts triggered by hard shower water",
+    prefix: "Hard water is known to trigger ",
+    highlight: "skin breakouts",
+    suffix: "",
+  },
+  {
+    image: "/images/products/buudy-shower-head/water-cause-brittle-hair.webp",
+    alt: "Thinning and brittle hair affected by unfiltered hard water",
+    prefix: "Hard water causes hair to become ",
+    highlight: "brittle and thin",
+    suffix: "",
+  },
+  {
+    image: "/images/products/buudy-shower-head/water-cause-itchy-skin.webp",
+    alt: "Dry, red, itchy skin texture after chlorine exposure",
+    prefix: "Chlorine exposure is known to cause ",
+    highlight: "dry, red, itchy skin",
+    suffix: "",
+  },
+  {
+    image: "/images/products/buudy-shower-head/water-cause-weakens-hair.webp",
+    alt: "Dry damaged hair strands weakened by chemical buildup",
+    prefix: "Chemical buildup ",
+    highlight: "weakens hair",
+    suffix: " and strips natural oils",
+  },
+];
+
 export function ShowerHeadWaterProblemSection() {
   return (
     <section
@@ -83,6 +122,33 @@ export function ShowerHeadWaterProblemSection() {
               ))}
             </ul>
           </div>
+        </div>
+
+        {/* 4 Square Image Cause Cards */}
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {WATER_CAUSE_CARDS.map(({ image, alt, prefix, highlight, suffix }) => (
+            <article
+              key={highlight}
+              className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 shadow-sm"
+            >
+              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[var(--cream)]">
+                <Image
+                  src={image}
+                  alt={alt}
+                  fill
+                  sizes="(min-width: 1024px) 260px, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                {prefix}
+                <strong className="font-semibold text-[var(--plum)]">
+                  {highlight}
+                </strong>
+                {suffix}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -2,15 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import {
   Droplets,
-  Ruler,
-  Wrench,
   ShieldCheck,
   Sparkles,
   Star,
   CheckCircle2,
-  Layers,
-  Heart,
-  Zap,
 } from "lucide-react";
 import { EarlyBlackFridaySaleBadge } from "@/components/product/EarlyBlackFridayElements";
 import { FAQSection } from "@/components/product/FAQSection";
@@ -27,15 +22,13 @@ import { StickyAddToCart } from "@/components/product/StickyAddToCart";
 import { Price } from "@/components/ui/Price";
 import {
   buudyShowerHead,
-  showerHeadAsset,
   showerHeadBundleDescription,
   showerHeadCartProduct,
   kiierrAsset,
 } from "@/data/buudyShowerHead";
 import { percentOff } from "@/lib/money";
 
-const { compareAtCents, description, gallery, hero, href, name, priceCents } =
-  buudyShowerHead;
+const { compareAtCents, gallery, href, name, priceCents } = buudyShowerHead;
 
 export const metadata: Metadata = {
   title: `${name} | 20-Stage Filtered Showerhead for Healthier Hair & Skin`,
@@ -45,57 +38,6 @@ export const metadata: Metadata = {
     canonical: href,
   },
 };
-
-const perceptionResults = [
-  {
-    percentage: "90%",
-    numericVal: 90,
-    title: "Felt Better Water Pressure",
-    description: "High-velocity micro-nozzles boost spray pressure while removing pipe scale and sediment.",
-    bg: "bg-[#B3372F]",
-    text: "text-white",
-    subtext: "text-white/85",
-    barBg: "bg-white/30",
-    barFill: "bg-white",
-    border: "border-transparent",
-  },
-  {
-    percentage: "91%",
-    numericVal: 91,
-    title: "Reduced Acne & Irritation",
-    description: "Eliminating chlorine prevents pores from clogging and calms reactive redness and body acne.",
-    bg: "bg-[#F1EEE8]",
-    text: "text-[#22262B]",
-    subtext: "text-[#22262B]/75",
-    barBg: "bg-[#22262B]/15",
-    barFill: "bg-[#B3372F]",
-    border: "border-transparent",
-  },
-  {
-    percentage: "82%",
-    numericVal: 82,
-    title: "Noticed Less Dryness & Breakage",
-    description: "Shields the natural lipid barrier so hair bends naturally instead of snapping at the brush.",
-    bg: "bg-[#22262B]",
-    text: "text-white",
-    subtext: "text-white/80",
-    barBg: "bg-white/20",
-    barFill: "bg-[#E8A49C]",
-    border: "border-transparent",
-  },
-  {
-    percentage: "87%",
-    numericVal: 87,
-    title: "Experienced Less Hair Frizz",
-    description: "Purified water rinses clean without mineral residue, sealing cuticles silky smooth.",
-    bg: "bg-white",
-    text: "text-[#22262B]",
-    subtext: "text-[#22262B]/75",
-    barBg: "bg-[#22262B]/10",
-    barFill: "bg-[#22262B]",
-    border: "border-[#22262B]/15",
-  },
-];
 
 const waterProblems = [
   {
@@ -446,83 +388,7 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 8: Clinical & Consumer Study in Numbers */}
-      <section
-        id="results-in-numbers"
-        className="bg-white border-t border-[var(--border)]/60 py-14 md:py-24"
-        aria-labelledby="shower-results-title"
-      >
-        <div className="buudy-wrap">
-          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
-            <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
-              Clinical & Consumer Study
-            </p>
-            <h2
-              id="shower-results-title"
-              className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl"
-            >
-              Clearer skin. <em className="buudy-italic">Healthier hair.</em>
-            </h2>
-            <p className="buudy-copy mt-4 text-base sm:text-lg">
-              112 people swapped their showerhead for Buudy and changed nothing else about their routine.
-              Here is what they noticed after 30 days:
-            </p>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,416px)_1fr] lg:items-center xl:gap-12">
-            
-            {/* Model Photo from Kiierr with exact aspect ratio */}
-            <div className="relative aspect-[416/528] w-full max-w-[416px] mx-auto overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--cream)] shadow-md lg:mx-0">
-              <Image
-                src={kiierrAsset("0711fe12-775c-48e5-9245-0488bdec3c9d")}
-                alt="Woman enjoying clear filtered shower water with soft healthy hair"
-                fill
-                sizes="(min-width: 1024px) 416px, 100vw"
-                className="object-cover"
-              />
-            </div>
-
-            {/* 4 Study Result Cards matching Kiierr colors and progress bars */}
-            <div className="flex flex-col justify-between gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {perceptionResults.map(({ percentage, numericVal, title, description, bg, text, subtext, barBg, barFill, border }) => (
-                  <div
-                    key={title}
-                    className={`flex flex-col justify-between rounded-[20px] p-5 sm:p-6 transition-transform hover:-translate-y-1 duration-200 border ${border} ${bg} ${text} shadow-sm`}
-                  >
-                    <div>
-                      <span className="font-playfair text-4xl sm:text-5xl font-bold tracking-tight">
-                        {percentage}
-                      </span>
-                      {/* 4px Progress Bar */}
-                      <div className={`mt-3.5 h-[4px] w-full rounded-full ${barBg} overflow-hidden`}>
-                        <div
-                          className={`h-full rounded-full ${barFill}`}
-                          style={{ width: `${numericVal}%` }}
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-4">
-                      <h4 className="font-playfair text-base sm:text-lg font-bold leading-snug">
-                        {title}
-                      </h4>
-                      <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${subtext}`}>
-                        {description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs text-[var(--muted)] italic pt-2">
-                *After 4 Weeks · Results from a consumer perception study with all hair types.
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 9: The Pool Water Problem */}
+      {/* SECTION 8: The Pool Water Problem */}
       <section
         id="why-filter"
         className="buudy-wrap py-14 md:py-24"
