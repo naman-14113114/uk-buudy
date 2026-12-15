@@ -53,7 +53,7 @@ export function ShowerHeadExperienceSection() {
   return (
     <section
       aria-labelledby="youll-experience-title"
-      className="bg-white py-14 md:py-24"
+      className="bg-white py-10 md:py-12"
     >
       <div className="buudy-wrap">
         <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">

@@ -172,7 +172,7 @@ export default function BuudyShowerHeadPage() {
       {/* SECTION 1: Product Hero Section */}
       <section
         id="product-hero"
-        className="buudy-section bg-[var(--cream)] [overflow-anchor:none] pt-3 pb-10 sm:pt-6 sm:pb-16 lg:pb-20"
+        className="buudy-section bg-[var(--cream)] [overflow-anchor:none] pt-3 pb-8 sm:pt-6 sm:pb-10 lg:pb-12"
         style={{ overflowX: "clip", overflowY: "visible" }}
         aria-labelledby="shower-head-title"
       >
@@ -286,7 +286,7 @@ export default function BuudyShowerHeadPage() {
       {/* SECTION 3: Dermatologist Perspective (Dr. Debra Shelby) */}
       <section
         id="clinical-verdict"
-        className="buudy-wrap py-14 md:py-20"
+        className="buudy-wrap pt-7 pb-5 md:pt-9 md:pb-6"
         aria-labelledby="dermatologist-verdict-title"
       >
         <div className="mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12 md:p-16 shadow-xl relative">
@@ -323,7 +323,10 @@ export default function BuudyShowerHeadPage() {
       </section>
 
       {/* SECTION 4: Full Interactive Product Reviews Grid */}
-      <ProductReviewsSection productHandle="buudy-shower-head" />
+      <ProductReviewsSection
+        productHandle="buudy-shower-head"
+        className="pt-5 pb-10 md:pt-6 md:pb-12"
+      />
 
       {/* SECTION 5: You'll Experience (3-Card Section) */}
       <ShowerHeadExperienceSection />
@@ -334,7 +337,7 @@ export default function BuudyShowerHeadPage() {
       {/* SECTION 7: Installs in 2 Minutes */}
       <section
         id="installation"
-        className="bg-white scroll-mt-28 py-14 md:py-24"
+        className="bg-white scroll-mt-28 py-10 md:py-12"
         aria-labelledby="shower-install-title"
       >
         <div className="buudy-wrap">
@@ -391,7 +394,7 @@ export default function BuudyShowerHeadPage() {
       {/* SECTION 8: The Pool Water Problem */}
       <section
         id="why-filter"
-        className="buudy-wrap py-14 md:py-24"
+        className="buudy-wrap py-10 md:py-12"
         aria-labelledby="why-filter-title"
       >
         <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch xl:gap-14">
@@ -448,12 +451,12 @@ export default function BuudyShowerHeadPage() {
       </section>
 
       {/* SECTION 10: 20-Stage Vertical Capsule Interactive Section */}
-      <ShowerHeadFiltration />
+      <ShowerHeadFiltration className="!py-10 md:!py-12" />
 
       {/* SECTION 11: Real Customer UGC & Testimonials */}
       <section
         id="customer-proof"
-        className="bg-white py-14 md:py-24"
+        className="bg-white py-10 md:py-12"
         aria-label="Customer Experiences"
       >
         <div className="buudy-wrap">
@@ -540,7 +543,7 @@ export default function BuudyShowerHeadPage() {
       </section>
 
       {/* SECTION 12: FAQ Section ("Before you decide") */}
-      <FAQSection faqs={faqs} />
+      <FAQSection faqs={faqs} className="py-10 md:py-12" />
 
       {/* SECTION 12: Sticky Floating Add to Cart */}
       <StickyAddToCart product={showerHeadCartProduct} />

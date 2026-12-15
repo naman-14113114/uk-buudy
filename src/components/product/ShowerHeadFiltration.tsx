@@ -91,7 +91,7 @@ const filterStages: FilterStage[] = [
   },
 ];
 
-export function ShowerHeadFiltration() {
+export function ShowerHeadFiltration({ className = "" }: { className?: string } = {}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeStage = filterStages[activeIndex];
 
@@ -99,7 +99,7 @@ export function ShowerHeadFiltration() {
     <section
       id="filtration"
       aria-labelledby="shower-filtration-title"
-      className={styles.section}
+      className={`${styles.section} ${className}`.trim()}
     >
       <div className={`buudy-wrap ${styles.layout}`}>
         <header className={styles.intro}>

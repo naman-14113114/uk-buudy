@@ -72,7 +72,7 @@ export function ShowerHeadWaterProblemSection() {
   return (
     <section
       id="water-problem"
-      className="bg-[var(--cream)] py-14 md:py-24"
+      className="bg-[var(--cream)] py-10 md:py-12"
       aria-labelledby="water-problem-title"
     >
       <div className="buudy-wrap">
