@@ -17,9 +17,12 @@ import { FAQSection } from "@/components/product/FAQSection";
 import { OmniluxProductGallery } from "@/components/product/OmniluxProductGallery";
 import { ProductReviewsSection } from "@/components/product/ProductReviewsSection";
 import { ShowerHeadAddToCart } from "@/components/product/ShowerHeadAddToCart";
+import { ShowerHeadBenefitsMarquee } from "@/components/product/ShowerHeadBenefitsMarquee";
 import { ShowerHeadDetailsAccordion } from "@/components/product/ShowerHeadDetailsAccordion";
+import { ShowerHeadExperienceSection } from "@/components/product/ShowerHeadExperienceSection";
 import { ShowerHeadFiltration } from "@/components/product/ShowerHeadFiltration";
 import { ShowerHeadSocialProofCarousel } from "@/components/product/ShowerHeadSocialProofCarousel";
+import { ShowerHeadWaterProblemSection } from "@/components/product/ShowerHeadWaterProblemSection";
 import { StickyAddToCart } from "@/components/product/StickyAddToCart";
 import { Price } from "@/components/ui/Price";
 import {
@@ -335,10 +338,118 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 2: Clinical & Consumer Study in Numbers (Kiierr Cloned) */}
+      {/* SECTION 2: ColdLife-Inspired Benefits Marquee */}
+      <ShowerHeadBenefitsMarquee />
+
+      {/* SECTION 3: Dermatologist Perspective (Dr. Debra Shelby) */}
+      <section
+        id="clinical-verdict"
+        className="buudy-wrap py-14 md:py-20"
+        aria-labelledby="dermatologist-verdict-title"
+      >
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12 md:p-16 shadow-xl relative">
+          <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
+            <div className="relative h-28 w-28 sm:h-32 sm:w-32 shrink-0 overflow-hidden rounded-full border-2 border-[var(--gold)]/40 shadow-md">
+              <Image
+                src={kiierrAsset("17c60628-f542-4388-a82e-b98e5af55194")}
+                alt="Dr. Debra Shelby Board-Certified Dermatologist"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <span className="font-serif text-5xl leading-none text-[var(--gold)]" aria-hidden="true">
+                “
+              </span>
+              <blockquote
+                id="dermatologist-verdict-title"
+                className="text-lg sm:text-2xl font-playfair italic leading-relaxed text-[var(--plum)]"
+              >
+                Chlorine is an oxidant. Rinsing in it every day quietly strips the lipid barrier that keeps
+                a scalp calm. For patients worried about shedding, filtering the shower is the easiest change
+                I recommend — and the one they actually stick with.
+              </blockquote>
+              <div className="mt-6 border-t border-[var(--border)] pt-4">
+                <p className="font-bold text-base sm:text-lg text-[var(--plum)]">Dr. Debra Shelby</p>
+                <p className="text-xs sm:text-sm text-[var(--muted)]">
+                  Board-certified dermatologist
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: Full Interactive Product Reviews Grid */}
+      <ProductReviewsSection productHandle="buudy-shower-head" />
+
+      {/* SECTION 5: You'll Experience (3-Card Section) */}
+      <ShowerHeadExperienceSection />
+
+      {/* SECTION 6: Your Water Isn't Safe (Problem Only) */}
+      <ShowerHeadWaterProblemSection />
+
+      {/* SECTION 7: Installs in 2 Minutes */}
+      <section
+        id="installation"
+        className="bg-white scroll-mt-28 py-14 md:py-24"
+        aria-labelledby="shower-install-title"
+      >
+        <div className="buudy-wrap">
+          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
+            <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
+              Tool-Free Setup
+            </p>
+            <h2
+              id="shower-install-title"
+              className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl"
+            >
+              Installs in 2 minutes.{" "}
+              <em className="buudy-italic">No plumber, no tools.</em>
+            </h2>
+            <p className="buudy-copy mt-4 text-base sm:text-lg">
+              Fits any standard ½" shower arm. Keep your old showerhead in a drawer — you won&apos;t need it.
+            </p>
+          </div>
+
+          <ol className="grid gap-8 sm:grid-cols-3 sm:gap-6">
+            {installationSteps.map(({ image, alt, step, title, description }) => (
+              <li
+                key={step}
+                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm"
+              >
+                <div className="relative aspect-4/3 w-full overflow-hidden bg-white">
+                  <Image
+                    src={image}
+                    alt={alt}
+                    fill
+                    sizes="(min-width: 1280px) 376px, (min-width: 640px) 33vw, calc(100vw - 32px)"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--plum)] font-sans text-xs font-bold text-[var(--cream)]">
+                      {step}
+                    </span>
+                    <h3 className="buudy-display text-lg font-bold text-[var(--plum)]">
+                      {title}
+                    </h3>
+                  </div>
+                  <p className="buudy-copy mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                    {description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* SECTION 8: Clinical & Consumer Study in Numbers */}
       <section
         id="results-in-numbers"
-        className="bg-white py-14 md:py-24"
+        className="bg-white border-t border-[var(--border)]/60 py-14 md:py-24"
         aria-labelledby="shower-results-title"
       >
         <div className="buudy-wrap">
@@ -411,7 +522,7 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 4: The Pool Water Problem (Kiierr Cloned) */}
+      {/* SECTION 9: The Pool Water Problem */}
       <section
         id="why-filter"
         className="buudy-wrap py-14 md:py-24"
@@ -470,103 +581,10 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 5: 20-Stage Vertical Capsule Interactive Section (Kiierr Cloned) */}
+      {/* SECTION 10: 20-Stage Vertical Capsule Interactive Section */}
       <ShowerHeadFiltration />
 
-      {/* SECTION 6: Installs in 2 Minutes (Kiierr Cloned) */}
-      <section
-        id="installation"
-        className="bg-white scroll-mt-28 py-14 md:py-24"
-        aria-labelledby="shower-install-title"
-      >
-        <div className="buudy-wrap">
-          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
-            <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
-              Tool-Free Setup
-            </p>
-            <h2
-              id="shower-install-title"
-              className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl"
-            >
-              Installs in 2 minutes.{" "}
-              <em className="buudy-italic">No plumber, no tools.</em>
-            </h2>
-            <p className="buudy-copy mt-4 text-base sm:text-lg">
-              Fits any standard ½" shower arm. Keep your old showerhead in a drawer — you won&apos;t need it.
-            </p>
-          </div>
-
-          <ol className="grid gap-8 sm:grid-cols-3 sm:gap-6">
-            {installationSteps.map(({ image, alt, step, title, description }) => (
-              <li
-                key={step}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm"
-              >
-                <div className="relative aspect-4/3 w-full overflow-hidden bg-white">
-                  <Image
-                    src={image}
-                    alt={alt}
-                    fill
-                    sizes="(min-width: 1280px) 376px, (min-width: 640px) 33vw, calc(100vw - 32px)"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--plum)] font-sans text-xs font-bold text-[var(--cream)]">
-                      {step}
-                    </span>
-                    <h3 className="buudy-display text-lg font-bold text-[var(--plum)]">
-                      {title}
-                    </h3>
-                  </div>
-                  <p className="buudy-copy mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
-                    {description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* SECTION 7: Dermatologist Perspective (Kiierr Cloned) */}
-      <section
-        id="clinical-verdict"
-        className="buudy-wrap py-14 md:py-24"
-        aria-labelledby="dermatologist-verdict-title"
-      >
-        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12 md:p-16 shadow-xl relative">
-          <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-            <div className="relative h-28 w-28 sm:h-32 sm:w-32 shrink-0 overflow-hidden rounded-full border-2 border-[var(--gold)]/40 shadow-md">
-              <Image
-                src={kiierrAsset("17c60628-f542-4388-a82e-b98e5af55194")}
-                alt="Dr. Debra Shelby Board-Certified Dermatologist"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div>
-              <span className="font-serif text-5xl leading-none text-[var(--gold)]" aria-hidden="true">
-                “
-              </span>
-              <blockquote className="text-lg sm:text-2xl font-playfair italic leading-relaxed text-[var(--plum)]">
-                Chlorine is an oxidant. Rinsing in it every day quietly strips the lipid barrier that keeps
-                a scalp calm. For patients worried about shedding, filtering the shower is the easiest change
-                I recommend — and the one they actually stick with.
-              </blockquote>
-              <div className="mt-6 border-t border-[var(--border)] pt-4">
-                <p className="font-bold text-base sm:text-lg text-[var(--plum)]">Dr. Debra Shelby</p>
-                <p className="text-xs sm:text-sm text-[var(--muted)]">
-                  Board-certified dermatologist
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8: Real Customer UGC & Testimonials (Kiierr Cloned) */}
+      {/* SECTION 11: Real Customer UGC & Testimonials */}
       <section
         id="customer-proof"
         className="bg-white py-14 md:py-24"
@@ -655,10 +673,7 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 10: Full Interactive Product Reviews Grid (Keeps all 2,643 verified reviews) */}
-      <ProductReviewsSection productHandle="buudy-shower-head" />
-
-      {/* SECTION 11: FAQ Section ("Before you decide") */}
+      {/* SECTION 12: FAQ Section ("Before you decide") */}
       <FAQSection faqs={faqs} />
 
       {/* SECTION 12: Sticky Floating Add to Cart */}

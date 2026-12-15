@@ -1,0 +1,90 @@
+import Image from "next/image";
+
+interface WaterProblemStat {
+  value: string;
+  prefix: string;
+  highlight: string;
+  suffix: string;
+}
+
+const WATER_PROBLEM_STATS: WaterProblemStat[] = [
+  {
+    value: "95%",
+    prefix: "of ",
+    highlight: "U.S. tested water sources",
+    suffix: " surpassed safe thresholds for at least one carcinogen",
+  },
+  {
+    value: "80%",
+    prefix: "of ",
+    highlight: "U.S. homes",
+    suffix:
+      " have detectable levels of chlorine and heavy metals in their tap water",
+  },
+  {
+    value: "45%",
+    prefix: "of ",
+    highlight: "U.S. tap water",
+    suffix: " systems contain PFAS (Forever Chemicals) that never break down",
+  },
+];
+
+export function ShowerHeadWaterProblemSection() {
+  return (
+    <section
+      id="water-problem"
+      className="bg-[var(--cream)] py-14 md:py-24"
+      aria-labelledby="water-problem-title"
+    >
+      <div className="buudy-wrap">
+        <div className="text-center">
+          <p className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
+            The Problem
+          </p>
+          <h2
+            id="water-problem-title"
+            className="buudy-display mt-3 text-[2.15rem] leading-[1.08] md:text-5xl text-[var(--plum)]"
+          >
+            Your water <em className="buudy-italic">isn&apos;t safe</em>
+          </h2>
+        </div>
+
+        <div className="mt-10 grid gap-8 rounded-[2rem] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 lg:grid-cols-2 lg:items-center xl:gap-12 xl:p-10 shadow-sm">
+          <div className="relative aspect-[4/3] lg:aspect-square w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--cream)]">
+            <Image
+              src="/images/products/buudy-shower-head/rusted-pipe-problem.webp"
+              alt="Corroded old plumbing pipe filled with rust, scale, and sediment buildup"
+              fill
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="object-cover"
+            />
+          </div>
+
+          <div>
+            <p className="text-base sm:text-lg font-medium leading-relaxed text-[var(--plum)]">
+              Millions of homes rely on old plumbing lined with rust, scale, and
+              bacteria buildup, risking health damages with every wash
+            </p>
+
+            <ul className="mt-6 space-y-5 border-t border-[var(--border)] pt-6">
+              {WATER_PROBLEM_STATS.map((stat) => (
+                <li key={stat.value} className="flex items-start gap-4">
+                  <span className="font-playfair text-3xl sm:text-4xl font-bold text-[var(--plum)] tabular-nums shrink-0 w-20 sm:w-24">
+                    {stat.value}
+                  </span>
+                  <p className="text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+                    {stat.prefix}
+                    <span className="font-semibold text-[var(--plum)]">
+                      {stat.highlight}
+                    </span>
+                    {stat.suffix}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
