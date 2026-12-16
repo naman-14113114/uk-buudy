@@ -1,6 +1,7 @@
 import { productAsset, type ProductImage } from "@/lib/media";
 import { market } from "@/lib/market";
 import type { Product } from "./products";
+import galleryDisplay from "./shower-head-gallery-display.json";
 
 export const SHOWER_HEAD_ID = "buudy-shower-head";
 const slug = SHOWER_HEAD_ID;
@@ -12,12 +13,19 @@ const gallery: ProductImage[] = [
   { src: showerHeadAsset("01-showerhead-gallery-hero.webp"), alt: "Buudy Filtered Showerhead in polished chrome finish, studio angle" },
   { src: showerHeadAsset("02-showerhead-gallery-lifestyle.webp"), alt: "Woman enjoying clear filtered shower water from Buudy chrome showerhead" },
   { src: showerHeadAsset("03-showerhead-gallery-filtration.webp"), alt: "Buudy Filtered Showerhead 25-stage filtration cutaway and breakdown" },
-  { src: showerHeadAsset("03-hair-results.png"), alt: "Clinical survey results: 93% softer hair and 87% less hair on brush" },
-  { src: showerHeadAsset("04-skin-results.png"), alt: "Clinical survey results: 89% clearer and more radiant skin" },
+  { src: showerHeadAsset("03-hair-results-lossless.webp"), alt: "Clinical survey results: 93% softer hair and 87% less hair on brush" },
+  { src: showerHeadAsset("04-skin-results-lossless.webp"), alt: "Clinical survey results: 89% clearer and more radiant skin" },
   { src: showerHeadAsset("buudy-filtered-showerhead-hair-skin-survey-results.webp"), alt: "Showerhead survey: 93% reported softer hair, 87% saw less hair in the drain and on the brush, and 89% reported clearer skin." },
   { src: kiierrAsset("db515249-d30d-424c-b486-39418c7a7021"), alt: "Before-and-after close-ups of a scalp and cheek" },
   { src: kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62"), alt: "Buudy Filtered Showerhead Holiday Sale bundle with extra cartridges and Teflon tape" },
 ];
+
+const displayBySource: Partial<Record<string, ProductImage["display"]>> = galleryDisplay;
+
+export const showerHeadGallery = gallery.map((image) => ({
+  ...image,
+  display: displayBySource[image.src],
+}));
 
 export const buudyShowerHead = {
   slug,

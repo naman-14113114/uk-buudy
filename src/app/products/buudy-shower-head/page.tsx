@@ -22,13 +22,14 @@ import { StickyAddToCart } from "@/components/product/StickyAddToCart";
 import { Price } from "@/components/ui/Price";
 import {
   buudyShowerHead,
+  showerHeadGallery,
   showerHeadCartProduct,
   kiierrAsset,
 } from "@/data/buudyShowerHead";
 import { percentOff } from "@/lib/money";
 import { getProductReviewSummary } from "@/data/reviews";
 
-const { compareAtCents, gallery, href, name, priceCents } = buudyShowerHead;
+const { compareAtCents, href, name, priceCents } = buudyShowerHead;
 const reviewSummary = getProductReviewSummary("buudy-shower-head");
 const avgRatingDisplay = (reviewSummary?.averageRating ?? buudyShowerHead.rating).toFixed(1);
 const totalReviewsDisplay = (reviewSummary?.total ?? buudyShowerHead.reviewCount).toLocaleString("en-GB");
@@ -189,7 +190,7 @@ export default function BuudyShowerHeadPage() {
           
           {/* Sticky Gallery Column */}
           <div className="lg:sticky lg:top-6 lg:self-start w-full">
-            <OmniluxProductGallery images={gallery} hasGifts={false} isMask={false} />
+            <OmniluxProductGallery images={showerHeadGallery} hasGifts={false} isMask={false} preloadGallery />
           </div>
 
           {/* Scrolling Product Details Column */}
@@ -258,6 +259,7 @@ export default function BuudyShowerHeadPage() {
                   src={kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62")}
                   alt="Buudy Filtered Showerhead complete Holiday Sale bundle with extra cartridges"
                   fill
+                  sizes="(min-width: 640px) 96px, 80px"
                   className="object-cover"
                 />
               </div>

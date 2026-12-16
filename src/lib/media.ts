@@ -33,6 +33,7 @@ export type BeforeAfterPill = {
 
 export type ProductImage = {
   src: string;
+  display?: { src: string; srcSet: string };
   fallbackSrc?: string;
   alt: string;
   animated?: boolean;

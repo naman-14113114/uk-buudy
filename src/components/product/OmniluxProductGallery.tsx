@@ -114,6 +114,7 @@ type MediaItem =
       type: "gallery";
       src: string;
       alt: string;
+      display?: ProductImage["display"];
       badge?: ProductImage["badge"];
     }
   | {
@@ -139,11 +140,14 @@ export function OmniluxProductGallery({
   images,
   hasGifts = true,
   isMask = true,
+  preloadGallery = false,
 }: {
   images: ProductImage[];
   hasGifts?: boolean;
   isMask?: boolean;
+  preloadGallery?: boolean;
 }) {
+  const prepareBeforeShowing = isMask || preloadGallery;
   // Build unified continuous array: Gallery + 7 Before & After + 2 Videos in sequence (if mask)
   const allMediaItems: MediaItem[] = useMemo(() => {
     const galleryItems: MediaItem[] = images
@@ -152,6 +156,7 @@ export function OmniluxProductGallery({
         type: img.src.endsWith(".mp4") || img.src.endsWith(".webm") ? "video" : "gallery",
         src: img.src,
         alt: img.alt,
+        display: img.display,
         badge: img.badge,
       }));
 
@@ -214,11 +219,12 @@ export function OmniluxProductGallery({
   const videoPlayerRef = useRef<HTMLVideoElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
 
-  const preloadMaskImage = useCallback((
-    src: string,
+  const preloadImage = useCallback((
+    item: MediaItem,
     original = false,
     priority: "high" | "low" = "low",
   ) => {
+    const { src } = item;
     // Match next/image's actual responsive candidate instead of caching a different size.
     const key = original ? src : `${src}:${window.innerWidth}:${window.devicePixelRatio}`;
     const cached = imagePreloadsRef.current.get(key);
@@ -243,6 +249,10 @@ export function OmniluxProductGallery({
 
       if (original) {
         image.src = src;
+      } else if (item.type === "gallery" && item.display) {
+        image.sizes = galleryImageSizes;
+        image.srcset = item.display.srcSet;
+        image.src = item.display.src;
       } else {
         const { props } = getImageProps({
           src, alt: "", width: 1200, height: 1200, sizes: galleryImageSizes,
@@ -258,10 +268,9 @@ export function OmniluxProductGallery({
     return promise;
   }, []);
 
-  // Start every mask image in the background, including full-resolution lightbox copies.
-  // Finish the first hero image first, then use three low-priority workers.
+  // Let the hero finish first, then warm the responsive slide images in the background.
   useEffect(() => {
-    if (!isMask) return;
+    if (!prepareBeforeShowing) return;
     let cancelled = false;
     let generation = 0;
     let resizeTimer: ReturnType<typeof setTimeout>;
@@ -269,17 +278,17 @@ export function OmniluxProductGallery({
       const currentGeneration = ++generation;
       const first = allMediaItems[0];
       if (first && isGalleryImage(first)) {
-        await preloadMaskImage(first.src).catch(() => undefined);
+        await preloadImage(first).catch(() => undefined);
       }
       const images = allMediaItems.filter(isGalleryImage);
       const queue = [
-        ...images.map(item => ({ src: item.src, original: false })),
-        ...images.map(item => ({ src: item.src, original: true })),
+        ...images.map(item => ({ item, original: false })),
+        ...(isMask ? images.map(item => ({ item, original: true })) : []),
       ];
       await Promise.all(Array.from({ length: 3 }, async () => {
         while (!cancelled && currentGeneration === generation && queue.length) {
           const next = queue.shift();
-          if (next) await preloadMaskImage(next.src, next.original).catch(() => undefined);
+          if (next) await preloadImage(next.item, next.original).catch(() => undefined);
         }
       }));
     };
@@ -295,10 +304,10 @@ export function OmniluxProductGallery({
       window.removeEventListener("resize", onResize);
       navigationRequestRef.current += 1;
     };
-  }, [allMediaItems, isMask, preloadMaskImage]);
+  }, [allMediaItems, isMask, prepareBeforeShowing, preloadImage]);
 
   const selectMedia = useCallback((index: number) => {
-    if (!isMask) {
+    if (!prepareBeforeShowing) {
       setCurrentIndex(index);
       return;
     }
@@ -316,8 +325,8 @@ export function OmniluxProductGallery({
       return;
     }
     setPendingIndex(index);
-    const ready = [preloadMaskImage(item.src, false, "high")];
-    if (isLightboxOpen) ready.push(preloadMaskImage(item.src, true, "high"));
+    const ready = [preloadImage(item, false, "high")];
+    if (isLightboxOpen) ready.push(preloadImage(item, true, "high"));
     void Promise.all(ready).then(commit).catch(() => {
       // Leave the previous complete image/overlay together; a later click can retry.
       if (request === navigationRequestRef.current) {
@@ -325,7 +334,7 @@ export function OmniluxProductGallery({
         setPendingIndex(null);
       }
     });
-  }, [allMediaItems, isLightboxOpen, isMask, preloadMaskImage]);
+  }, [allMediaItems, isLightboxOpen, prepareBeforeShowing, preloadImage]);
 
   // Derive active tab from currentIndex in the continuous line
   const activeTab = useMemo(() => {
@@ -344,33 +353,33 @@ export function OmniluxProductGallery({
 
   // Continuous linear navigation across all items
   const goNext = useCallback(() => {
-    if (isMask) selectMedia((requestedIndexRef.current + 1) % allMediaItems.length);
+    if (prepareBeforeShowing) selectMedia((requestedIndexRef.current + 1) % allMediaItems.length);
     else setCurrentIndex((prev) => (prev + 1) % allMediaItems.length);
-  }, [allMediaItems.length, isMask, selectMedia]);
+  }, [allMediaItems.length, prepareBeforeShowing, selectMedia]);
 
   const goPrev = useCallback(() => {
-    if (isMask) selectMedia((requestedIndexRef.current - 1 + allMediaItems.length) % allMediaItems.length);
+    if (prepareBeforeShowing) selectMedia((requestedIndexRef.current - 1 + allMediaItems.length) % allMediaItems.length);
     else setCurrentIndex((prev) => (prev - 1 + allMediaItems.length) % allMediaItems.length);
-  }, [allMediaItems.length, isMask, selectMedia]);
+  }, [allMediaItems.length, prepareBeforeShowing, selectMedia]);
 
   // Lightbox opening (for both images and video)
   const openLightbox = useCallback(() => {
     const item = allMediaItems[currentIndex];
-    if (!isMask || !isGalleryImage(item)) {
+    if (!prepareBeforeShowing || !isGalleryImage(item)) {
       setIsLightboxOpen(true);
       return;
     }
     const request = ++navigationRequestRef.current;
     requestedIndexRef.current = currentIndex;
     setPendingIndex(currentIndex);
-    void preloadMaskImage(item.src, true, "high").then(() => {
+    void preloadImage(item, true, "high").then(() => {
       if (request !== navigationRequestRef.current) return;
       setPendingIndex(null);
       setIsLightboxOpen(true);
     }).catch(() => {
       if (request === navigationRequestRef.current) setPendingIndex(null);
     });
-  }, [allMediaItems, currentIndex, isMask, preloadMaskImage]);
+  }, [allMediaItems, currentIndex, prepareBeforeShowing, preloadImage]);
 
   const closeLightbox = useCallback(() => {
     navigationRequestRef.current += 1;
@@ -1286,7 +1295,7 @@ export function OmniluxProductGallery({
                     sizes="90px"
                     decoding="async"
                     fetchPriority="low"
-                    loading={isMask ? "eager" : "lazy"}
+                    loading={prepareBeforeShowing ? "eager" : "lazy"}
                   />
                 )}
               </button>
@@ -1311,7 +1320,7 @@ export function OmniluxProductGallery({
           <div className="omni-stage-row">
             {/* MAIN DISPLAY STAGE WITH ZOOM CURSOR */}
             <div
-              aria-busy={isMask && pendingIndex !== null}
+              aria-busy={prepareBeforeShowing && pendingIndex !== null}
               className={`omni-main-stage ${
                 currentItem.type === "video" ? "" : "omni-main-stage--zoom"
               }`}
@@ -1354,6 +1363,21 @@ export function OmniluxProductGallery({
                       src={currentItem.src}
                       isActive={true}
                       className="omni-main-img"
+                    />
+                  ) : currentItem.display ? (
+                    // Prebuilt sizes let the browser display slides without an image optimization request.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={currentItem.display.src}
+                      srcSet={currentItem.display.srcSet}
+                      sizes={galleryImageSizes}
+                      alt={currentItem.alt}
+                      className="omni-main-img"
+                      width={1200}
+                      height={1200}
+                      decoding="async"
+                      fetchPriority="high"
+                      loading="eager"
                     />
                   ) : (
                     <Image
