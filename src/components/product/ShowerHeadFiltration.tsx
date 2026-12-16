@@ -11,81 +11,69 @@ interface FilterStage {
   watermarkNumber: string;
   title: string;
   description: string;
-  removes: string[];
+  tags: string[];
   discCount: number;
   textureImage: string;
 }
 
 const filterStages: FilterStage[] = [
   {
-    id: "stage-1-2",
-    stageNumbers: "1–2",
-    shortName: "Mesh pre-filter",
+    id: "stage-1-7",
+    stageNumbers: "1–7",
+    shortName: "Mesh pre-filter, KDF-55 & PP cotton",
     watermarkNumber: "1",
-    title: "The grit never gets in.",
+    title: "The first pass.",
     description:
-      "Water hits a stainless mesh and a PP cotton screen first. Rust flakes, sand and pipe scale stop here, before they can reach the media — or settle onto fine hair and leave it feeling gritty and dull.",
-    removes: ["Rust", "Sand", "Pipe scale"],
-    discCount: 2,
+      "Incoming water passes through the mesh pre-filter, KDF-55 copper-zinc media and a polypropylene (PP) cotton screen.",
+    tags: ["Mesh pre-filter", "KDF-55", "PP cotton"],
+    discCount: 7,
     textureImage: productAsset("filtration/mesh.svg", "buudy-shower-head"),
   },
   {
-    id: "stage-3-5",
-    stageNumbers: "3–5",
-    shortName: "KDF-55",
+    id: "stage-8-13",
+    stageNumbers: "8–13",
+    shortName: "Calcium sulfite & activated carbon",
     watermarkNumber: "2",
-    title: "Metals and chlorine, out by chemistry.",
+    title: "Calcium sulfite and carbon.",
     description:
-      "KDF-55 copper-zinc granules swap electrons with lead, mercury and free chlorine, turning them into harmless compounds. Calcium sulfite keeps working at full efficiency in steaming hot water, where carbon alone gives up.",
-    removes: ["Lead", "Mercury", "Free chlorine"],
-    discCount: 3,
-    textureImage: productAsset("filtration/kdf.svg", "buudy-shower-head"),
+      "Water continues through the next six stages, which contain calcium sulfite and activated carbon.",
+    tags: ["Calcium sulfite", "Activated carbon"],
+    discCount: 6,
+    textureImage: productAsset("filtration/carbon.svg", "buudy-shower-head"),
   },
   {
-    id: "stage-6-7",
-    stageNumbers: "6–7",
-    shortName: "Vitamin C core",
+    id: "stage-14-19",
+    stageNumbers: "14–19",
+    shortName: "Vitamin C & alkaline ion core",
     watermarkNumber: "3",
-    title: "The Vitamin C core.",
+    title: "The vitamin C and alkaline ion core.",
     description:
-      "An ascorbic acid cartridge neutralizes chlorine and chloramine on contact — including the chloramines standard carbon filters let straight through. It is the stage you feel first: less scalp tightness, less redness, and restored skin-neutral pH.",
-    removes: ["Chlorine", "Chloramine"],
-    discCount: 2,
+      "The next group combines vitamin C and the alkaline ion core before water moves into the final filtration stages.",
+    tags: ["Vitamin C", "Alkaline ion core"],
+    discCount: 6,
     textureImage: productAsset("filtration/vitamin-c.svg", "buudy-shower-head"),
   },
   {
-    id: "stage-8-12",
-    stageNumbers: "8–12",
-    shortName: "Alkaline ion core",
+    id: "stage-20-25",
+    stageNumbers: "20–25",
+    shortName: "Mineral balls, tourmaline & micro-mesh",
     watermarkNumber: "4",
-    title: "The Alkaline Ion core.",
+    title: "The final pass.",
     description:
-      "Tourmaline, maifan stone and alkaline ceramic nudge pH toward skin-neutral and release negative ions. Water feels softer on the scalp and rinses cleaner from the strand, so conditioner can do its job.",
-    removes: ["Harsh pH", "Mineral residue"],
-    discCount: 5,
+      "Water passes through the group containing mineral balls, tourmaline and micro-mesh before reaching the spray face.",
+    tags: ["Mineral balls", "Tourmaline", "Micro-mesh"],
+    discCount: 6,
     textureImage: productAsset("filtration/alkaline-ion.svg", "buudy-shower-head"),
-  },
-  {
-    id: "stage-13-15",
-    stageNumbers: "13–15",
-    shortName: "Carbon polish",
-    watermarkNumber: "5",
-    title: "A final polish.",
-    description:
-      "Activated carbon and a microporous cotton layer take out odor, residual taste and any remaining fines before water reaches the spray face. Mineral balls condition water so conditioner rinses clean without residue.",
-    removes: ["Odor", "Remaining fines"],
-    discCount: 3,
-    textureImage: productAsset("filtration/carbon.svg", "buudy-shower-head"),
   },
   {
     id: "what-reaches-you",
     stageNumbers: "↓",
     shortName: "What reaches you",
-    watermarkNumber: "6",
+    watermarkNumber: "5",
     title: "Water your scalp can recover in.",
     description:
       "Chlorine-free, pH-balanced, metal-free — every rinse, for 90 days per cartridge. Pure, high-pressure water that protects your skin barrier, keeps blondes from turning brassy, and lets your hair shine naturally.",
-    removes: ["99% of tap impurities", "Chlorine & heavy metals", "Hard water dryness"],
+    tags: ["99% of tap impurities", "Chlorine & heavy metals", "Hard water dryness"],
     discCount: 0,
     textureImage: "",
   },
@@ -104,7 +92,7 @@ export function ShowerHeadFiltration({ className = "" }: { className?: string } 
       <div className={`buudy-wrap ${styles.layout}`}>
         <header className={styles.intro}>
           <h2 id="shower-filtration-title" className="buudy-display">
-            Follow a drop of water through all <em className="buudy-italic">fifteen stages.</em>
+            Follow a drop of water through all <em className="buudy-italic">twenty-five stages.</em>
           </h2>
           <p>Tap a layer or its label to see what it does.</p>
         </header>
@@ -154,8 +142,8 @@ export function ShowerHeadFiltration({ className = "" }: { className?: string } 
             <p>{activeStage.description}</p>
           </div>
           <div className={styles.tags}>
-            <span>Removes</span>
-            {activeStage.removes.map((item) => (
+            <span>{activeStage.discCount ? "Filter media" : "Removes"}</span>
+            {activeStage.tags.map((item) => (
               <span key={item} className={styles.tag}>
                 {item}
               </span>

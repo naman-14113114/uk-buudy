@@ -22,7 +22,6 @@ import { StickyAddToCart } from "@/components/product/StickyAddToCart";
 import { Price } from "@/components/ui/Price";
 import {
   buudyShowerHead,
-  showerHeadBundleDescription,
   showerHeadCartProduct,
   kiierrAsset,
 } from "@/data/buudyShowerHead";
@@ -38,9 +37,9 @@ const fiveStarPercentDisplay = reviewSummary?.total
   : 93;
 
 export const metadata: Metadata = {
-  title: `${name} | 20-Stage Filtered Showerhead for Healthier Hair & Skin`,
+  title: `${name} | 25-Stage Filtered Showerhead for Healthier Hair & Skin`,
   description:
-    "Transform your daily shower with the Buudy Filtered Showerhead. 20-stage filtration with Vitamin C and Alkaline Ion core removes chlorine, heavy metals, and hard water minerals for softer hair and glowing skin.",
+    "Transform your daily shower with the Buudy Filtered Showerhead. 25-stage filtration with Vitamin C and Alkaline Ion core removes chlorine, heavy metals, and hard water minerals for softer hair and glowing skin.",
   alternates: {
     canonical: href,
   },
@@ -87,7 +86,7 @@ const installationSteps = [
     alt: "Water streaming from the newly installed showerhead",
     step: "3",
     title: "Run it for 60 seconds",
-    description: "Turn on the shower for 60 seconds to prime and activate the 20-stage filter media. Then shower like you always do.",
+    description: "Turn on the shower for 60 seconds to prime and activate the 25-stage filter media. Then shower like you always do.",
   },
 ];
 
@@ -143,7 +142,7 @@ const faqs = [
   {
     question: "Will it lower my water pressure?",
     answer:
-      "No — most customers report it actually feels stronger. The face features precision laser-cut micro-nozzles engineered to maintain strong, invigorating water velocity while ensuring water flows evenly through all 20 stages of filtration media without restriction.",
+      "No — most customers report it actually feels stronger. The face features precision laser-cut micro-nozzles engineered to maintain strong, invigorating water velocity while ensuring water flows evenly through all 25 stages of filtration media without restriction.",
   },
   {
     question: "How often do I replace the filter cartridge?",
@@ -158,7 +157,7 @@ const faqs = [
   {
     question: "Does it soften hard water?",
     answer:
-      "Yes. While not a bulky whole-house salt softener, the 20-stage cartridge actively conditions hard water. Tourmaline, maifan stone, and magnetic softening ceramic balls condition calcium and magnesium minerals so water feels silky, lathers easily, and rinses completely clean from your skin and hair.",
+      "Yes. While not a bulky whole-house salt softener, the 25-stage cartridge actively conditions hard water. Tourmaline, maifan stone, and magnetic softening ceramic balls condition calcium and magnesium minerals so water feels silky, lathers easily, and rinses completely clean from your skin and hair.",
   },
   {
     question: "Will it fit my shower?",
@@ -168,7 +167,7 @@ const faqs = [
   {
     question: "What is included in the Holiday Sale bundle?",
     answer:
-      "You receive the complete Buudy Filtered Showerhead in mirror-polished chrome, 1 pre-installed 20-stage filter cartridge, 2 additional replacement cartridges (9 months total supply), plumber's Teflon seal tape, and a leak-proof rubber O-ring.",
+      "You receive the complete Buudy Filtered Showerhead in mirror-polished chrome, 1 pre-installed 25-stage filter cartridge, 2 additional replacement cartridges (9 months total supply), plumber's Teflon seal tape, and a leak-proof rubber O-ring.",
   },
 ];
 
@@ -267,7 +266,7 @@ export default function BuudyShowerHeadPage() {
                   Holiday Sale Bundle
                 </p>
                 <p className="mt-1 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
-                  {showerHeadBundleDescription}
+                  Filtered showerhead with its 25-stage filter, plus 2 extra replacement filters (3 cartridges in total — 9 months of pure water).
                 </p>
               </div>
             </div>
@@ -410,7 +409,7 @@ export default function BuudyShowerHeadPage() {
               <em className="buudy-italic">No plumber, no tools.</em>
             </h2>
             <p className="buudy-copy mt-4 text-sm sm:text-base">
-              Fits any standard ½" shower arm. Keep your old showerhead in a drawer — you won&apos;t need it.
+              Fits any standard ½&quot; shower arm. Keep your old showerhead in a drawer — you won&apos;t need it.
             </p>
           </div>
 
@@ -507,7 +506,7 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 8: 20-Stage Vertical Capsule Interactive Section */}
+      {/* SECTION 8: 25-Stage Vertical Capsule Interactive Section */}
       <ShowerHeadFiltration className="!py-10 md:!py-12" />
 
       {/* SECTION 9: FAQ Section ("Before you decide") */}

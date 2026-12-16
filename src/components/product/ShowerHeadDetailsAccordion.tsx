@@ -27,7 +27,7 @@ const items: AccordionItem[] = [
       <ul className="grid gap-2 text-sm text-[var(--plum)]">
         {[
           { quantity: "1", label: "Buudy Filtered Showerhead (polished chrome)" },
-          { quantity: "1", label: "20-Stage Filter Cartridge (already installed inside)" },
+          { quantity: "1", label: "25-Stage Filter Cartridge (already installed inside)" },
           { quantity: "2", label: "Replacement Filter Cartridges (Holiday Sale bundle)" },
           { quantity: "1", label: "Roll of Plumber's Teflon Thread-Seal Tape" },
           { quantity: "1", label: "Quick-Start Installation Card & Rubber O-Ring Seal" },
@@ -85,7 +85,7 @@ const items: AccordionItem[] = [
         <div className="flex items-start gap-2.5">
           <RotateCcw size={16} className="text-[var(--gold)] shrink-0 mt-0.5" />
           <p>
-            <strong className="text-[var(--plum)] font-semibold">30-Day Satisfaction Guarantee:</strong> Try the Buudy Filtered Showerhead in your shower for 30 days. If your hair and skin don't feel noticeably softer and healthier, return it for a hassle-free refund.
+            <strong className="text-[var(--plum)] font-semibold">30-Day Satisfaction Guarantee:</strong> Try the Buudy Filtered Showerhead in your shower for 30 days. If your hair and skin don&apos;t feel noticeably softer and healthier, return it for a hassle-free refund.
           </p>
         </div>
       </div>

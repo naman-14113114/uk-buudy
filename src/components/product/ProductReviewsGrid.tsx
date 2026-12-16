@@ -1450,6 +1450,10 @@ export function ProductReviewsGrid({
                 <>
                   Buudy LED Torch <em className="buudy-italic">reviews</em>.
                 </>
+              ) : productHandle === "buudy-shower-head" ? (
+                <>
+                  Buudy 25-stage showerhead <em className="buudy-italic">customer reviews</em>.
+                </>
               ) : productHandle.includes("aha") || productHandle.includes("peel") ? (
                 <>
                   Buudy AHA Peeling <em className="buudy-italic">customer reviews</em>.

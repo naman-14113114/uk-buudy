@@ -34,7 +34,7 @@
   --capsule-inset: clamp(.65rem, 2vw, 1.05rem);
   --outlet-height: 2.75rem;
   --end-cap: 1.5rem;
-  --disc-height: clamp(.84rem, 1.8vw, 1.5rem);
+  --disc-height: clamp(.55rem, 1.08vw, .93rem);
   grid-area: diagram;
   position: relative;
   isolation: isolate;
@@ -85,7 +85,7 @@
 
 .stack {
   display: grid;
-  gap: 4px;
+  gap: 2px;
   padding-inline: var(--capsule-inset);
 }
 
@@ -95,7 +95,7 @@
   border-radius: .28rem;
   background-color: #57505a;
   background-position: center;
-  background-size: 100% 100%;
+  background-size: cover;
   opacity: .83;
   transition: opacity 180ms ease, border-color 180ms ease;
 }
@@ -104,7 +104,7 @@
   border-radius: 40% 40% .28rem .28rem / 85% 85% .28rem .28rem;
 }
 
-.stage[data-stage="stage-13-15"] .disc:last-child {
+.stage[data-stage="stage-20-25"] .disc:last-child {
   border-radius: .28rem .28rem 40% 40% / .28rem .28rem 85% 85%;
 }
 
