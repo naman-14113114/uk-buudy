@@ -76,7 +76,9 @@ const AUTH_COOLDOWN_MS = 180_000;
 const MIROOOO_PRODUCT_ID = "709534";
 
 let cachedToken: { token: string; expiresAt: number } | null = null;
+let cachedTokenSource: "customer" | "admin" | null = null;
 let failedTokenUntil = 0;
+let adminForbiddenUntil = 0;
 let cachedOrders: { rows: HyperSkuOrderRow[]; expiresAt: number } | null = null;
 let inFlightOrdersFetch: Promise<HyperSkuOrderRow[] | null> | null = null;
 
@@ -267,16 +269,26 @@ async function getHyperSkuToken(forceRefresh = false): Promise<string | null> {
     return null;
   }
 
-  for (const [authUrl, extract] of [
+  if (forceRefresh) {
+    cachedToken = null;
+    cachedTokenSource = null;
+  }
+
+  for (const [source, authUrl, extract] of [
     [
-      "https://api.hypersku.com/api/auth/admin/token",
-      (j: { token?: string }) => cleanEnvSecret(j?.token).replace(/^Bearer\s+/i, "").trim(),
-    ],
-    [
+      "customer",
       "https://app.hypersku.com/api/auth/jwt/token/customer",
       (j: { data?: { token?: string } }) => cleanEnvSecret(j?.data?.token).replace(/^Bearer\s+/i, "").trim(),
     ],
+    [
+      "admin",
+      "https://api.hypersku.com/api/auth/admin/token",
+      (j: { token?: string }) => cleanEnvSecret(j?.token).replace(/^Bearer\s+/i, "").trim(),
+    ],
   ] as const) {
+    if (source === "admin" && Date.now() < adminForbiddenUntil) {
+      continue;
+    }
     try {
       const res = await fetch(authUrl, {
         method: "POST",
@@ -291,6 +303,7 @@ async function getHyperSkuToken(forceRefresh = false): Promise<string | null> {
       if (!rawToken) continue;
 
       cachedToken = { token: rawToken, expiresAt: Date.now() + TOKEN_CACHE_TTL_MS };
+      cachedTokenSource = source;
       return rawToken;
     } catch {
       // Try next HyperSKU auth endpoint cleanly
@@ -344,7 +357,10 @@ async function fetchHyperSkuOrderPage(
       status?: number;
       data?: { total?: number; rows?: HyperSkuOrderRow[] };
     };
-    if (json?.status === 40101) {
+    if (json?.status === 40101 || json?.status === 40301) {
+      if (json.status === 40301 && cachedTokenSource === "admin") {
+        adminForbiddenUntil = Date.now() + 3600_000;
+      }
       return { status: "auth_error" };
     }
     if (!json?.data || !Array.isArray(json.data.rows)) {
@@ -414,6 +430,10 @@ async function fetchTargetedHyperSkuOrder(
     token = await getHyperSkuToken(true);
     if (!token) return { authAvailable: false, matched: null };
     res = await tryLookup(token);
+  }
+
+  if (!res.ok && res.authError) {
+    return { authAvailable: false, matched: null };
   }
 
   return { authAvailable: true, matched: res.ok ? res.matched : null };
@@ -504,6 +524,9 @@ async function fetchAllActiveBuudyOrders(matchHint?: string): Promise<{
         cachedOrders = { rows: fastAttempt.rows, expiresAt: Date.now() + ORDERS_CACHE_TTL_MS };
       }
       return { authAvailable: true, rows: fastAttempt.rows };
+    }
+    if (!fastAttempt.ok && fastAttempt.authError) {
+      return { authAvailable: false, rows: null };
     }
     return { authAvailable: true, rows: null };
   }
