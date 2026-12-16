@@ -3560,6 +3560,11 @@ async function buildVerifiedTrackingData(order: VerifiedOrderRecord): Promise<Tr
     if (order.trackingNumber) {
       carrierTrackingUrl = `https://www.evri.com/track/parcel/${encodeURIComponent(order.trackingNumber)}`;
     }
+  } else if (/relay/i.test(order.carrier || '') || /^REL[A-Z0-9]+$/i.test(order.trackingNumber || '')) {
+    carrierName = 'UK Relay';
+    if (order.trackingNumber) {
+      carrierTrackingUrl = `https://track.relaytech.co/orders/${encodeURIComponent(order.trackingNumber)}`;
+    }
   } else if (order.carrier === 'YunExpress' || order.trackingNumber?.startsWith('YT')) {
     carrierName = 'Royal Mail Tracked';
     if (order.trackingNumber) {
@@ -3617,7 +3622,11 @@ async function buildVerifiedTrackingData(order: VerifiedOrderRecord): Promise<Tr
 
     const latestEvent = liveEvents[0]; // liveEvents is sorted newest first by buildCarrierEvents
     const isDelivered = latestEvent.stage === 'DELIVERED' || (/delivered/i.test(latestEvent.title) && !/local carrier|courier partner|facility/i.test(latestEvent.title));
-    const isOutForDelivery = latestEvent.stage === 'OUT_FOR_DELIVERY' || /out for delivery|with delivery courier|postal carrier/i.test(latestEvent.title);
+    const isOutForDelivery =
+      !isDelivered &&
+      (latestEvent.stage === 'OUT_FOR_DELIVERY' ||
+        (/\b(out for delivery|with delivery courier|postal carrier|arriving today|due for delivery today|ready for delivery|scheduled for delivery)\b/i.test(latestEvent.title) &&
+          !/\b(rescheduled|delayed|failed|will be out for delivery)\b/i.test(latestEvent.title)));
 
     if (isDelivered) {
       status = 'Delivered';
@@ -3639,7 +3648,7 @@ async function buildVerifiedTrackingData(order: VerifiedOrderRecord): Promise<Tr
       const flightDeparted = /flight.*departed|departed.*hub|in transit to uk/i.test(latestEvent.title);
       progressPercentage = flightDeparted ? 75 : 55;
       activeStepIndex = 1;
-      estimatedDelivery = computeDynamicEstimatedDelivery(order.crtTime, false);
+      estimatedDelivery = computeDynamicEstimatedDelivery(order.crtTime, false, null, false, latestEvent);
       statusMessage = latestEvent.title;
     }
   } else if (hasTracking) {

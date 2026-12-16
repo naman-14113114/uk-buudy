@@ -235,7 +235,7 @@ function computeEstimatedDelivery(
     return formatDateRange(start, end);
   };
 
-  if (scanTs && /\b(mc|mail centre|delivery office|jubilee|northern ireland|milton keynes|princess royal|midlands)\b/i.test(scanText)) {
+  if (scanTs && /\b(parcel received by relay|order received from the sender|outward rdc|parcel hub|mc|mail centre|delivery office|jubilee|northern ireland|milton keynes|princess royal|midlands)\b/i.test(scanText)) {
     return clampWindow(scanTs, 1, 2, 1, 2);
   }
   if (scanTs && /\b(braintree|delivered to local carrier|clearance processing completed - import|noa received|collected at cargo terminal|customs broker|london,)\b/i.test(scanText)) {
@@ -550,12 +550,23 @@ function getRowTracking(row: HyperSkuOrderRow): {
 
   let carrier = "UK Tracked Delivery";
   let carrierTrackingUrl: string | undefined;
+  const relayNumber = /^REL[A-Z0-9]+$/i.test(trackingNumber)
+    ? trackingNumber
+    : /^REL[A-Z0-9]+$/i.test(initialTracking)
+      ? initialTracking
+      : "";
+
   if (/^H\d{2}[A-Z0-9]+$/i.test(trackingNumber)) {
     carrier = "Evri";
     carrierTrackingUrl = `https://www.evri.com/track/parcel/${encodeURIComponent(trackingNumber)}`;
   } else if (/^[A-Z]{2}\d{9}GB$/i.test(trackingNumber)) {
     carrier = "Royal Mail Tracked 48";
     carrierTrackingUrl = `https://www.royalmail.com/track-your-item#/tracking-results/${encodeURIComponent(trackingNumber)}`;
+  } else if (relayNumber || /\brelay\b/i.test(rawCarrier)) {
+    carrier = "UK Relay";
+    if (relayNumber || trackingNumber) {
+      carrierTrackingUrl = `https://track.relaytech.co/orders/${encodeURIComponent(relayNumber || trackingNumber)}`;
+    }
   } else if (/evri|hermes/i.test(rawCarrier)) {
     carrier = "Evri";
   } else if (/royal\s*mail/i.test(rawCarrier)) {
@@ -646,6 +657,92 @@ function matchOrderRow(rows: HyperSkuOrderRow[], rawQuery: string): HyperSkuOrde
   return null;
 }
 
+interface RelayEvent {
+  status?: string | null;
+  status_display_slug?: string | null;
+  timestamp?: string | null;
+  courier_note?: string | null;
+}
+
+interface RelayShipmentInfo {
+  tracking_number?: string | null;
+  delivery_status?: string | null;
+  expected_delivery_date?: string | null;
+  scheduled_running_late?: boolean | null;
+  estimated_arrival_window_start_at?: string | null;
+  estimated_arrival_window_end_at?: string | null;
+  parcel_delivered_at?: string | null;
+  events?: RelayEvent[] | null;
+}
+
+function formatLondonYmd(date: Date): string {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/London",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(date);
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
+function formatLondonTime(iso?: string | null): string {
+  const dt = parseDateSafe(iso);
+  if (!dt) return "";
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/London",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(dt);
+  } catch {
+    return dt.toISOString().slice(11, 16);
+  }
+}
+
+function formatLondonDateTimeShort(iso?: string | null): { dateLabel: string; timestamp: number } {
+  const dt = parseDateSafe(iso);
+  if (!dt) return { dateLabel: "Recent Update", timestamp: 0 };
+  const ymd = formatLondonYmd(dt);
+  const londonDate = parseDateSafe(`${ymd}T12:00:00Z`) || dt;
+  const hhmm = formatLondonTime(iso);
+  return {
+    dateLabel: `${formatDateShort(londonDate)}${hhmm ? ` ${hhmm}` : ""}`,
+    timestamp: dt.getTime(),
+  };
+}
+
+function formatRelayDeliveryWindow(relay?: RelayShipmentInfo | null): string {
+  if (!relay?.estimated_arrival_window_start_at || !relay?.estimated_arrival_window_end_at) return "";
+  const start = formatLondonTime(relay.estimated_arrival_window_start_at);
+  const end = formatLondonTime(relay.estimated_arrival_window_end_at);
+  if (!start || !end) return "";
+  return `${start}–${end}`;
+}
+
+async function queryRelayShipment(trackingNumber: string, postcode: string): Promise<RelayShipmentInfo | null> {
+  const tn = String(trackingNumber || "").trim().toUpperCase();
+  const pc = normalizePostcode(postcode);
+  if (!/^REL[A-Z0-9]+$/i.test(tn) || pc.length < 5) return null;
+  try {
+    const res = await fetch(
+      `https://relay-production.relaytechapis.co/v0/customer-portal/shipments/${encodeURIComponent(tn)}?postcode=${encodeURIComponent(pc)}`,
+      {
+        headers: { Origin: "https://track.relaytech.co" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as RelayShipmentInfo;
+  } catch {
+    return null;
+  }
+}
+
 async function queryTrackAll(trackingNumber: string): Promise<TrackAllEntry | null> {
   if (!trackingNumber) return null;
   try {
@@ -670,12 +767,16 @@ async function queryTrackAll(trackingNumber: string): Promise<TrackAllEntry | nu
   }
 }
 
+const OUT_FOR_DELIVERY_REGEX =
+  /\b(out for delivery|with delivery courier|arriving today|due for delivery today|due to be delivered today|ready for delivery|scheduled for delivery)\b/i;
+const NOT_OUT_FOR_DELIVERY_REGEX =
+  /\b(will be out for delivery|rescheduled|delayed|failed|unsuccessful|unable|returned|not delivered)\b/i;
+
 function classifyScanStage(title: string): TrackingStage {
   if (isExplicitUkDeliveryText(title)) return "DELIVERED";
   if (
-    (/\b(out for delivery|with delivery courier|arriving today|due for delivery today)\b/i.test(title) ||
-      /^eta of delivery\b/i.test(title)) &&
-    !/\bwill be out for delivery\b/i.test(title)
+    (OUT_FOR_DELIVERY_REGEX.test(title) || /^eta of delivery\b/i.test(title)) &&
+    !NOT_OUT_FOR_DELIVERY_REGEX.test(title)
   ) {
     return "OUT_FOR_DELIVERY";
   }
@@ -960,8 +1061,19 @@ export async function resolveLiveHyperSkuTracking(
       ? stripPaymentSuffix(rawPaymentRef)
       : String(matched.id || matched.orderSn || "");
 
-  // Query live carrier scans
-  let trackEntry = trackingNumber ? await queryTrackAll(trackingNumber) : null;
+  // Query live carrier scans (plus live UK Relay portal when applicable)
+  const relayLookupTn = /^REL[A-Z0-9]+$/i.test(trackingNumber)
+    ? trackingNumber
+    : /^REL[A-Z0-9]+$/i.test(initialTracking)
+      ? initialTracking
+      : "";
+
+  const [initialTrackEntry, relayInfo] = await Promise.all([
+    trackingNumber ? queryTrackAll(trackingNumber) : Promise.resolve(null),
+    relayLookupTn && postcode ? queryRelayShipment(relayLookupTn, postcode) : Promise.resolve(null),
+  ]);
+
+  let trackEntry = initialTrackEntry;
   let scans = parseCarrierScans(trackEntry, trackingNumber, initialTracking);
   if (scans.length === 0 && initialTracking && initialTracking !== trackingNumber) {
     const fallbackEntry = await queryTrackAll(initialTracking);
@@ -969,6 +1081,55 @@ export async function resolveLiveHyperSkuTracking(
     if (fallbackScans.length > 0) {
       trackEntry = fallbackEntry;
       scans = fallbackScans;
+    }
+  }
+
+  const relaySlot = formatRelayDeliveryWindow(relayInfo);
+  if (relayInfo && Array.isArray(relayInfo.events) && relayInfo.events.length > 0) {
+    const nonOrderCreated = relayInfo.events.filter((ev) => ev.status !== "order_created");
+    const chosenRelayEvents = nonOrderCreated.length > 0 ? nonOrderCreated : scans.length === 0 ? relayInfo.events : [];
+    const relayParsed: ParsedScanEvent[] = [];
+
+    for (const ev of chosenRelayEvents) {
+      const slug = String(ev.status_display_slug || ev.status || "").trim();
+      if (!slug) continue;
+      const { dateLabel, timestamp } = formatLondonDateTimeShort(ev.timestamp);
+      const isScheduledEv = ev.status === "scheduled" || /\bscheduled for delivery\b/i.test(slug);
+      const isDeliveredEv = ev.status === "delivered" || isExplicitUkDeliveryText(slug);
+      const stage: TrackingStage = isDeliveredEv
+        ? "DELIVERED"
+        : isScheduledEv
+          ? "OUT_FOR_DELIVERY"
+          : ev.status === "order_created"
+            ? "PROCESSING"
+            : "IN_TRANSIT";
+      const description = isScheduledEv && relaySlot
+        ? `${slug} (${relaySlot}) — United Kingdom`
+        : `${slug} — United Kingdom`;
+      relayParsed.push({
+        title: slug,
+        description,
+        location: "United Kingdom",
+        date: dateLabel,
+        timestamp,
+        stage,
+      });
+    }
+
+    if (relayParsed.length > 0) {
+      const filteredBase = scans.filter((s) => {
+        const lowerTitle = s.title.toLowerCase();
+        return !relayParsed.some((rp) => {
+          const closeInTime = Math.abs(s.timestamp - rp.timestamp) <= 10 * 60_000;
+          if (!closeInTime) return false;
+          if (s.stage === rp.stage) return true;
+          if (lowerTitle.includes("received from the sender") && rp.title.toLowerCase().includes("received by relay")) {
+            return true;
+          }
+          return false;
+        });
+      });
+      scans = [...filteredBase, ...relayParsed].sort((a, b) => a.timestamp - b.timestamp);
     }
   }
 
@@ -980,17 +1141,33 @@ export async function resolveLiveHyperSkuTracking(
     : false;
   const hyperReportsDelivered = String(trackEntry?.status ?? "") === "1" && scans.length > 0 && !hasExplicitFailureOrReturn;
   const logisticsDelivered = logisticsStatus === 3 && (scans.length === 0 || (!hasExplicitFailureOrReturn && Boolean(deliveredScan || Number(matched.status) === 5)));
+  const relayDelivered = Boolean(relayInfo?.parcel_delivered_at || relayInfo?.delivery_status === "delivered");
 
-  const isDelivered = Boolean(deliveredScan) || hyperReportsDelivered || logisticsDelivered;
+  const isDelivered = Boolean(deliveredScan) || hyperReportsDelivered || logisticsDelivered || relayDelivered;
+
+  const londonTodayYmd = formatLondonYmd(new Date());
+  const relayExpYmd = String(relayInfo?.expected_delivery_date || "").trim().slice(0, 10);
+  const relayExpValid = /^\d{4}-\d{2}-\d{2}$/.test(relayExpYmd);
+  const relayScheduledToday =
+    !isDelivered &&
+    relayInfo?.delivery_status === "scheduled" &&
+    !relayInfo?.scheduled_running_late &&
+    (!relayExpValid || relayExpYmd <= londonTodayYmd);
+  const relayScheduledFuture =
+    !isDelivered &&
+    relayInfo?.delivery_status === "scheduled" &&
+    relayExpValid &&
+    relayExpYmd > londonTodayYmd;
 
   const isOutForDelivery =
     !isDelivered &&
-    Boolean(
-      latestScan &&
-        (/\b(out for delivery|with delivery courier|arriving today|due for delivery today)\b/i.test(latestScan.title) ||
-          /^eta of delivery\b/i.test(latestScan.title)) &&
-        !/\bwill be out for delivery\b/i.test(latestScan.title)
-    );
+    !relayScheduledFuture &&
+    (relayScheduledToday ||
+      Boolean(
+        latestScan &&
+          (OUT_FOR_DELIVERY_REGEX.test(latestScan.title) || /^eta of delivery\b/i.test(latestScan.title)) &&
+          !NOT_OUT_FOR_DELIVERY_REGEX.test(latestScan.title)
+      ));
 
   let status: TrackingData["status"] = "Processing";
   let statusCode: TrackingStage = "PROCESSING";
@@ -1014,14 +1191,16 @@ export async function resolveLiveHyperSkuTracking(
     statusCode = "OUT_FOR_DELIVERY";
     progressPercentage = 88;
     activeStepIndex = 2;
-    statusMessage = latestScan.description;
+    statusMessage = relaySlot && carrier === "UK Relay"
+      ? `Scheduled for delivery today (${relaySlot}) via UK Relay.`
+      : latestScan.description;
   } else if (hasCarrierTracking) {
     status = "In Transit";
     statusCode = "IN_TRANSIT";
     activeStepIndex = 1;
     if (latestScan) {
       const tLower = latestScan.title.toLowerCase();
-      if (/delivered|hub|depot|sorting|mc|delivery office|courier|arrived in destination|customs/.test(tLower)) {
+      if (/delivered|hub|depot|sorting|mc|delivery office|courier|arrived in destination|customs|received by relay|received from the sender|outward rdc/.test(tLower)) {
         progressPercentage = 72;
       } else if (/flight|departed|transit|airport/.test(tLower)) {
         progressPercentage = 62;
@@ -1044,17 +1223,27 @@ export async function resolveLiveHyperSkuTracking(
   const deliveredDateObj =
     deliveredScan && deliveredScan.timestamp > 0
       ? new Date(deliveredScan.timestamp)
-      : isDelivered
-        ? parseDateSafe(matched.edtTime) || parseDateSafe(matched.logisticsList?.[0]?.updateTime) || orderDateObj
-        : null;
+      : relayDelivered && relayInfo?.parcel_delivered_at
+        ? parseDateSafe(relayInfo.parcel_delivered_at) || orderDateObj
+        : isDelivered
+          ? parseDateSafe(matched.edtTime) || parseDateSafe(matched.logisticsList?.[0]?.updateTime) || orderDateObj
+          : null;
 
-  const estimatedDelivery = computeEstimatedDelivery(
+  let estimatedDelivery = computeEstimatedDelivery(
     orderDateObj,
     deliveredDateObj,
     isDelivered,
     isOutForDelivery,
     latestScan,
   );
+  if (!isDelivered && relayExpValid) {
+    const expDate = parseDateSafe(`${relayExpYmd}T12:00:00Z`) || new Date();
+    const formattedExp = formatDateShort(expDate);
+    estimatedDelivery =
+      isOutForDelivery && relayExpYmd <= londonTodayYmd
+        ? `Today (${formattedExp})${relaySlot ? ` • ${relaySlot}` : ""}`
+        : `${formattedExp}${relaySlot ? ` • ${relaySlot}` : ""}`;
+  }
 
   // Build newest-first timeline with guaranteed order-confirmed anchor
   const baseEvent: TimelineEvent = {
