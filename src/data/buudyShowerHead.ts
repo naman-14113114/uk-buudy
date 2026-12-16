@@ -1,4 +1,5 @@
 import { productAsset, type ProductImage } from "@/lib/media";
+import { market } from "@/lib/market";
 import type { Product } from "./products";
 
 export const SHOWER_HEAD_ID = "buudy-shower-head";
@@ -44,7 +45,7 @@ export const showerHeadCartProduct: Product = {
   shortDescription: showerHeadBundleDescription,
   seoTitle: buudyShowerHead.name,
   seoDescription: buudyShowerHead.description,
-  currency: "GBP",
+  currency: market.currency,
   rating: 4.9,
   reviewCount: 2612,
   customerCount: "10,000+",

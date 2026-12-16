@@ -1,4 +1,15 @@
 import Image from "next/image";
+import { showerHeadCartProduct } from "@/data/buudyShowerHead";
+import { market, type StoreCurrency } from "@/lib/market";
+
+const REGION_BY_CURRENCY: Record<StoreCurrency, string> = {
+  GBP: "UK",
+  USD: "US",
+};
+
+const activeCurrency: StoreCurrency =
+  showerHeadCartProduct.currency ?? market.currency;
+const regionLabel = REGION_BY_CURRENCY[activeCurrency] ?? "UK";
 
 interface WaterProblemStat {
   value: string;
@@ -11,20 +22,20 @@ const WATER_PROBLEM_STATS: WaterProblemStat[] = [
   {
     value: "95%",
     prefix: "of ",
-    highlight: "U.S. tested water sources",
+    highlight: `${regionLabel} tested water sources`,
     suffix: " surpassed safe thresholds for at least one carcinogen",
   },
   {
     value: "80%",
     prefix: "of ",
-    highlight: "U.S. homes",
+    highlight: `${regionLabel} homes`,
     suffix:
       " have detectable levels of chlorine and heavy metals in their tap water",
   },
   {
     value: "45%",
     prefix: "of ",
-    highlight: "U.S. tap water",
+    highlight: `${regionLabel} tap water`,
     suffix: " systems contain PFAS (Forever Chemicals) that never break down",
   },
 ];
