@@ -87,7 +87,7 @@ export function ShowerHeadExperienceSection() {
                 <h3 className="font-playfair text-lg sm:text-xl font-bold text-[var(--plum)]">
                   {title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+                <p className="mt-2 text-sm sm:text-base text-[var(--muted)] leading-relaxed">
                   {copy}
                 </p>
               </div>

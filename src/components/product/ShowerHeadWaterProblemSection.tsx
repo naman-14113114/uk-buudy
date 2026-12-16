@@ -100,7 +100,7 @@ export function ShowerHeadWaterProblemSection() {
           </div>
 
           <div>
-            <p className="text-base sm:text-lg font-medium leading-relaxed text-[var(--plum)]">
+            <p className="text-sm sm:text-base font-medium leading-relaxed text-[var(--plum)]">
               Millions of homes rely on old plumbing lined with rust, scale, and
               bacteria buildup, risking health damages with every wash
             </p>
@@ -137,7 +137,7 @@ export function ShowerHeadWaterProblemSection() {
                   className="object-cover"
                 />
               </div>
-              <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
                 {prefix}
                 <strong className="font-semibold text-[var(--plum)]">
                   {highlight}

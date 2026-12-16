@@ -1,4 +1,5 @@
 import { getProductById, getProductBySlug, type Product } from "@/data/products";
+import { showerHeadCartProduct } from "@/data/buudyShowerHead";
 
 export type CartLineType = "product" | "gift";
 
@@ -442,7 +443,9 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
         image:
           line.productId === "buudy-led-mask"
             ? (getProductById("buudy-led-mask")?.cartImage ?? line.image)
-            : (prod?.stickyCartImage ?? line.image),
+            : line.productId === "buudy-shower-head"
+              ? showerHeadCartProduct.cartImage
+              : (prod?.stickyCartImage ?? line.image),
       };
     }
     if (

@@ -27,8 +27,15 @@ import {
   kiierrAsset,
 } from "@/data/buudyShowerHead";
 import { percentOff } from "@/lib/money";
+import { getProductReviewSummary } from "@/data/reviews";
 
 const { compareAtCents, gallery, href, name, priceCents } = buudyShowerHead;
+const reviewSummary = getProductReviewSummary("buudy-shower-head");
+const avgRatingDisplay = (reviewSummary?.averageRating ?? buudyShowerHead.rating).toFixed(1);
+const totalReviewsDisplay = (reviewSummary?.total ?? buudyShowerHead.reviewCount).toLocaleString("en-GB");
+const fiveStarPercentDisplay = reviewSummary?.total
+  ? Math.round(((reviewSummary.ratingDistribution?.["5"] ?? 0) / reviewSummary.total) * 100)
+  : 93;
 
 export const metadata: Metadata = {
   title: `${name} | 20-Stage Filtered Showerhead for Healthier Hair & Skin`,
@@ -259,7 +266,7 @@ export default function BuudyShowerHeadPage() {
                 <p className="buudy-display text-lg leading-tight sm:text-xl text-[var(--plum)]">
                   Holiday Sale Bundle
                 </p>
-                <p className="mt-1 text-xs sm:text-sm leading-5 text-[var(--muted)]">
+                <p className="mt-1 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
                   {showerHeadBundleDescription}
                 </p>
               </div>
@@ -283,58 +290,19 @@ export default function BuudyShowerHeadPage() {
       {/* SECTION 2: ColdLife-Inspired Benefits Marquee */}
       <ShowerHeadBenefitsMarquee />
 
-      {/* SECTION 3: Dermatologist Perspective (Dr. Debra Shelby) */}
-      <section
-        id="clinical-verdict"
-        className="buudy-wrap pt-7 pb-5 md:pt-9 md:pb-6"
-        aria-labelledby="dermatologist-verdict-title"
-      >
-        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12 md:p-16 relative">
-          <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-            <div className="relative h-28 w-28 sm:h-32 sm:w-32 shrink-0 overflow-hidden rounded-full border-2 border-[var(--gold)]/40 shadow-md">
-              <Image
-                src={kiierrAsset("17c60628-f542-4388-a82e-b98e5af55194")}
-                alt="Dr. Debra Shelby Board-Certified Dermatologist"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div>
-              <span className="font-serif text-5xl leading-none text-[var(--gold)]" aria-hidden="true">
-                “
-              </span>
-              <blockquote
-                id="dermatologist-verdict-title"
-                className="text-lg sm:text-2xl font-playfair italic leading-relaxed text-[var(--plum)]"
-              >
-                Chlorine is an oxidant. Rinsing in it every day quietly strips the lipid barrier that keeps
-                a scalp calm. For patients worried about shedding, filtering the shower is the easiest change
-                I recommend — and the one they actually stick with.
-              </blockquote>
-              <div className="mt-6 border-t border-[var(--border)] pt-4">
-                <p className="font-bold text-base sm:text-lg text-[var(--plum)]">Dr. Debra Shelby</p>
-                <p className="text-xs sm:text-sm text-[var(--muted)]">
-                  Board-certified dermatologist
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: Full Interactive Product Reviews Grid */}
+      {/* SECTION 3: Full Interactive Product Reviews Grid */}
       <ProductReviewsSection
         productHandle="buudy-shower-head"
-        className="pt-5 pb-10 md:pt-6 md:pb-12"
+        className="pt-7 pb-10 md:pt-9 md:pb-12"
       />
 
-      {/* SECTION 5: You'll Experience (3-Card Section) */}
+      {/* SECTION 4: You'll Experience (3-Card Section) */}
       <ShowerHeadExperienceSection />
 
-      {/* SECTION 6: Your Water Isn't Safe (Problem Only) */}
+      {/* SECTION 5: Your Water Isn't Safe (Problem Only) */}
       <ShowerHeadWaterProblemSection />
 
-      {/* SECTION 7: Installs in 2 Minutes */}
+      {/* SECTION 6: Installs in 2 Minutes */}
       <section
         id="installation"
         className="bg-white scroll-mt-28 py-10 md:py-12"
@@ -352,7 +320,7 @@ export default function BuudyShowerHeadPage() {
               Installs in 2 minutes.{" "}
               <em className="buudy-italic">No plumber, no tools.</em>
             </h2>
-            <p className="buudy-copy mt-4 text-base sm:text-lg">
+            <p className="buudy-copy mt-4 text-sm sm:text-base">
               Fits any standard ½" shower arm. Keep your old showerhead in a drawer — you won&apos;t need it.
             </p>
           </div>
@@ -381,7 +349,7 @@ export default function BuudyShowerHeadPage() {
                       {title}
                     </h3>
                   </div>
-                  <p className="buudy-copy mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                  <p className="buudy-copy mt-2 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
                     {description}
                   </p>
                 </div>
@@ -391,7 +359,7 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 8: The Pool Water Problem */}
+      {/* SECTION 7: The Pool Water Problem */}
       <section
         id="why-filter"
         className="buudy-wrap py-10 md:py-12"
@@ -422,7 +390,7 @@ export default function BuudyShowerHeadPage() {
               Most people spend 10 minutes a day{" "}
               <em className="buudy-italic">rinsing their scalp in pool water.</em>
             </h2>
-            <p className="buudy-copy mt-4 text-base sm:text-lg leading-relaxed">
+            <p className="buudy-copy mt-4 text-sm sm:text-base leading-relaxed">
               Municipal water carries roughly the same chlorine as a swimming pool, plus rust, copper,
               and dissolved minerals. Hot water opens the hair cuticle and skin pores, and all of it goes straight in.
             </p>
@@ -438,7 +406,7 @@ export default function BuudyShowerHeadPage() {
                     <h3 className="font-playfair text-lg font-bold text-[var(--plum)] sm:text-xl leading-snug">
                       {title}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                    <p className="mt-1 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
                       {description}
                     </p>
                   </div>
@@ -450,10 +418,49 @@ export default function BuudyShowerHeadPage() {
         </div>
       </section>
 
-      {/* SECTION 10: 20-Stage Vertical Capsule Interactive Section */}
+      {/* SECTION 8: 20-Stage Vertical Capsule Interactive Section */}
       <ShowerHeadFiltration className="!py-10 md:!py-12" />
 
-      {/* SECTION 11: Real Customer UGC & Testimonials */}
+      {/* SECTION 9: Dermatologist Perspective (Dr. Debra Shelby) */}
+      <section
+        id="clinical-verdict"
+        className="buudy-wrap py-10 md:py-12"
+        aria-labelledby="dermatologist-verdict-title"
+      >
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12 md:p-16 relative">
+          <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
+            <div className="relative h-28 w-28 sm:h-32 sm:w-32 shrink-0 overflow-hidden rounded-full border-2 border-[var(--gold)]/40 shadow-md">
+              <Image
+                src={kiierrAsset("17c60628-f542-4388-a82e-b98e5af55194")}
+                alt="Dr. Debra Shelby Board-Certified Dermatologist"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <span className="font-serif text-5xl leading-none text-[var(--gold)]" aria-hidden="true">
+                “
+              </span>
+              <blockquote
+                id="dermatologist-verdict-title"
+                className="text-lg sm:text-2xl font-playfair italic leading-relaxed text-[var(--plum)]"
+              >
+                Chlorine is an oxidant. Rinsing in it every day quietly strips the lipid barrier that keeps
+                a scalp calm. For patients worried about shedding, filtering the shower is the easiest change
+                I recommend — and the one they actually stick with.
+              </blockquote>
+              <div className="mt-6 border-t border-[var(--border)] pt-4">
+                <p className="font-bold text-base sm:text-lg text-[var(--plum)]">Dr. Debra Shelby</p>
+                <p className="text-sm sm:text-base text-[var(--muted)]">
+                  Board-certified dermatologist
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 10: Real Customer UGC & Testimonials */}
       <section
         id="customer-proof"
         className="bg-white py-10 md:py-12"
@@ -473,10 +480,10 @@ export default function BuudyShowerHeadPage() {
                   <Star key={i} size={18} fill="currentColor" stroke="none" />
                 ))}
               </div>
-              <span className="font-bold text-[var(--plum)]">4.8 / 5.0</span>
+              <span className="font-bold text-[var(--plum)]">{avgRatingDisplay} / 5.0</span>
               <span className="text-[var(--muted)]">·</span>
-              <span className="text-sm font-semibold text-[var(--muted)]">
-                94% rate it 5 stars · 2,643 reviews
+              <span className="text-sm sm:text-base font-semibold text-[var(--muted)]">
+                {fiveStarPercentDisplay}% rate it 5 stars · {totalReviewsDisplay} reviews
               </span>
             </div>
           </div>
@@ -498,7 +505,7 @@ export default function BuudyShowerHeadPage() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
-                  <p className="text-xs sm:text-sm font-playfair italic leading-relaxed text-[var(--plum)]">
+                  <p className="text-sm sm:text-base font-playfair italic leading-relaxed text-[var(--plum)]">
                     “{quote}”
                   </p>
                   <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
@@ -528,7 +535,7 @@ export default function BuudyShowerHeadPage() {
                   <h4 className="font-playfair text-base sm:text-lg font-bold text-[var(--plum)] leading-snug">
                     {title}
                   </h4>
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
                     {body}
                   </p>
                 </div>

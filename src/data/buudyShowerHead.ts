@@ -16,7 +16,6 @@ const gallery: ProductImage[] = [
   { src: showerHeadAsset("buudy-filtered-showerhead-hair-skin-survey-results.webp"), alt: "Showerhead survey: 93% reported softer hair, 87% saw less hair in the drain and on the brush, and 89% reported clearer skin." },
   { src: kiierrAsset("db515249-d30d-424c-b486-39418c7a7021"), alt: "20-stage replaceable filtration cartridge cutaway exploded view" },
   { src: kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62"), alt: "Buudy Filtered Showerhead Holiday Sale bundle with extra cartridges and Teflon tape" },
-  { src: kiierrAsset("6573e93e-bd54-47b8-b70d-352d76f97e5e"), alt: "Buudy Filtered Showerhead fitted to fixed wall shower arm in modern bathroom" },
 ];
 
 export const buudyShowerHead = {
@@ -26,8 +25,8 @@ export const buudyShowerHead = {
   status: "Holiday Sale bundle",
   priceCents: 14900,
   compareAtCents: 29900,
-  rating: 4.8,
-  reviewCount: 2643,
+  rating: 4.9,
+  reviewCount: 2612,
   description: "A fixed, polished-chrome 20-stage filtered showerhead with a 152 mm spray face and replaceable filter cartridge.",
   gallery,
   hero: gallery[0],
@@ -46,12 +45,12 @@ export const showerHeadCartProduct: Product = {
   seoTitle: buudyShowerHead.name,
   seoDescription: buudyShowerHead.description,
   currency: "GBP",
-  rating: 4.8,
-  reviewCount: 2643,
-  customerCount: "2,600+",
+  rating: 4.9,
+  reviewCount: 2612,
+  customerCount: "10,000+",
   promoCode: "",
   promoLabel: "",
-  cartImage: showerHeadAsset("buudy-filtered-showerhead-hero.png"),
+  cartImage: gallery[0].src,
   gifts: [],
   specs: [],
   included: [
