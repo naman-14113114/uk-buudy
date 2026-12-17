@@ -26,6 +26,8 @@ export type CheckoutCustomer = {
   marketingOptIn: boolean;
 };
 
+let cachedGeoCountry: string | null | undefined = undefined;
+
 type CheckoutFormProps = {
   initialCustomer: CheckoutCustomer;
   timer?: string;
@@ -49,8 +51,12 @@ export function CheckoutForm({
   const [isRedirecting, setIsRedirecting] = useState(false);
   const redirectingRef = useRef(false);
   const [error, setError] = useState("");
-  const [isMorocco, setIsMorocco] = useState(false);
-  const [hasKnownCountry, setHasKnownCountry] = useState(false);
+  const [isMorocco, setIsMorocco] = useState(
+    () => cachedGeoCountry === "MA" || cachedGeoCountry === "MOROCCO",
+  );
+  const [hasKnownCountry, setHasKnownCountry] = useState(
+    () => Boolean(cachedGeoCountry),
+  );
   const hasItems = totals.itemCount > 0;
 
   useEffect(() => {
@@ -70,16 +76,26 @@ export function CheckoutForm({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const hasOverride = params.has("country");
+    if (!hasOverride && cachedGeoCountry !== undefined) {
+      setHasKnownCountry(Boolean(cachedGeoCountry));
+      setIsMorocco(cachedGeoCountry === "MA" || cachedGeoCountry === "MOROCCO");
+      return;
+    }
     const countryParam = params.get("country")
       ? `?country=${encodeURIComponent(params.get("country")!)}`
       : "";
     fetch(`/api/geo${countryParam}`)
       .then((res) => res.json())
       .then((data: { country?: string }) => {
+        const resolved = (data?.country || "").trim().toUpperCase() || null;
+        if (!hasOverride) {
+          cachedGeoCountry = resolved;
+        }
         // A query override is useful for previewing copy, not for bypassing
         // the server's country guard. Unknown countries also retain that path.
-        setHasKnownCountry(Boolean(data?.country) && !params.has("country"));
-        if (data?.country === "MA" || data?.country === "MOROCCO") {
+        setHasKnownCountry(Boolean(resolved) && !hasOverride);
+        if (resolved === "MA" || resolved === "MOROCCO") {
           setIsMorocco(true);
         }
       })

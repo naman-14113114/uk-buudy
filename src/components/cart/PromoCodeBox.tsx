@@ -76,7 +76,7 @@ export function PromoCodeBox() {
       <form className="flex gap-2 max-[420px]:flex-col" onSubmit={handleApply}>
         <input
           aria-label="Promo code"
-          className="buudy-display h-10 min-w-0 flex-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-5 text-sm uppercase text-[var(--plum)] outline-none transition placeholder:text-[rgba(58,31,61,.45)] focus:border-[var(--gold)] disabled:opacity-50"
+          className="buudy-display h-10 min-h-10 min-w-0 w-full flex-none sm:flex-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-5 text-sm uppercase text-[var(--plum)] outline-none transition placeholder:text-[rgba(58,31,61,.45)] focus:border-[var(--gold)] disabled:opacity-50"
           disabled={!active}
           onChange={(event) => {
             setCode(event.target.value);

@@ -7,87 +7,140 @@ export function getCheckoutUrl() {
   return process.env.NEXT_PUBLIC_CHECKOUT_URL || fallbackCheckoutUrl;
 }
 
-type CheckoutLine = { productId: string; quantity: number; type?: string };
+export type CheckoutLine = { productId: string; quantity: number; type?: string };
 
-// The common mask checkout needs no server-created session: Whop quotes and
+export const WHOP_PRODUCT_PLANS: Record<string, string> = {
+  "buudy-led-mask": "plan_IY6bXASo3Gh15",
+  "buudy-7-colour-led-mask": "plan_IY6bXASo3Gh15",
+  "buudy-shower-head": "plan_woiesAARodl7d",
+  "buudy-filtered-showerhead": "plan_woiesAARodl7d",
+  "buudy-red-torch": "plan_QnRz8CSLzBOhH",
+  "buudy-ipl-device": "plan_l0AqhpIR9dKJj",
+  "buudy-light-activating-hyaluronic-serum": "plan_j074lrPIrDe34",
+  "buudy-hyaluronic-serum": "plan_j074lrPIrDe34",
+};
+
+const ADDON_PRODUCT_IDS = new Set([
+  "buudy-package-protection",
+  "package-protection",
+  "buudy-gift-card",
+  "gift-card",
+  "buudy-skincare-ebook",
+  "skincare-ebook",
+]);
+
+export function isAddonCheckoutProductId(productId: string) {
+  return ADDON_PRODUCT_IDS.has(productId);
+}
+
+export function resolveWhopPlanId(productId: string): string | null {
+  const canonical = resolveCheckoutProductId(productId);
+  return WHOP_PRODUCT_PLANS[canonical] ?? WHOP_PRODUCT_PLANS[productId] ?? null;
+}
+
+export function resolveWhopPromoCode(
+  codes: readonly string[],
+  planIds: readonly string[],
+): string {
+  const normalized = codes.map((code) => code.trim().toUpperCase()).filter(Boolean);
+  if (!normalized.length) return "";
+
+  const has = (code: string) => normalized.includes(code);
+  const hasShowerHead = planIds.includes("plan_woiesAARodl7d");
+  const hasHighValueProduct = planIds.some((id) =>
+    id === "plan_IY6bXASo3Gh15" ||
+    id === "plan_woiesAARodl7d" ||
+    id === "plan_l0AqhpIR9dKJj",
+  );
+
+  if (has("EX64FY32Z556") && hasHighValueProduct) return "EX64FY32Z556";
+  if (has("GIFT30") && hasShowerHead) return "GIFT30";
+
+  const hasBuudy = has("BUUDY10") || has("BUUDY");
+  const hasSeasonal =
+    has("HOLIDAY10") ||
+    has("CYBERMONDAY10") ||
+    has("CHRISTMAS10") ||
+    has("BLACKFRIDAY10");
+
+  if (has("HOLIDAY20")) return "HOLIDAY20";
+  if ((hasBuudy && hasSeasonal) || has("BUUDYBF20") || has("BUUDY10BLACKFRIDAY10")) {
+    return "BUUDYBF20";
+  }
+  for (const single of [
+    "HOLIDAY10",
+    "CYBERMONDAY10",
+    "CHRISTMAS10",
+    "BLACKFRIDAY10",
+    "BUUDY10",
+    "VIP50",
+  ]) {
+    if (has(single)) return single;
+  }
+  if (hasBuudy) return "BUUDY10";
+  return "";
+}
+
+export function buildWhopCheckoutUrlForLines(
+  lines: readonly CheckoutLine[],
+  codes: readonly string[],
+  attribution: AttributionPayload = {},
+): string | null {
+  const productLines = lines.filter((line) => line.type !== "gift");
+  if (!productLines.length) return null;
+
+  const purchasable = productLines.filter(
+    (line) => !isAddonCheckoutProductId(line.productId),
+  );
+  if (!purchasable.length) return null;
+
+  const mergedByPlan = new Map<string, number>();
+  for (const line of purchasable) {
+    if (!Number.isInteger(line.quantity) || line.quantity < 1) return null;
+    const planId = resolveWhopPlanId(line.productId);
+    if (!planId) return null;
+    const nextQty = (mergedByPlan.get(planId) ?? 0) + line.quantity;
+    if (nextQty > 100) return null;
+    mergedByPlan.set(planId, nextQty);
+  }
+
+  const whopItems = Array.from(mergedByPlan.entries()).map(([planId, quantity]) => ({
+    planId,
+    quantity,
+  }));
+  const primary = whopItems[0];
+  if (!primary) return null;
+
+  const promoToSend = resolveWhopPromoCode(
+    codes,
+    whopItems.map((item) => item.planId),
+  );
+
+  const checkout = new URL(`/checkout/${primary.planId}`, "https://buudy.com");
+  checkout.searchParams.set("quantity", String(primary.quantity));
+  checkout.searchParams.set(
+    "items",
+    whopItems.map((item) => `${item.planId}:${item.quantity}`).join(","),
+  );
+  checkout.searchParams.set("checkoutSource", "buudy-uk");
+  if (promoToSend) {
+    checkout.searchParams.set("promoCode", promoToSend);
+  }
+
+  const clean = Object.fromEntries(
+    Object.entries(attribution)
+      .filter((entry): entry is [string, string] => typeof entry[1] === "string")
+      .map(([key, value]) => [key, value.slice(0, 500)]),
+  );
+  return appendAttributionToAbsoluteUrl(checkout.toString(), clean);
+}
+
+// The common Whop checkouts need no server-created session: Whop quotes and
 // validates the final amount itself. Unrecognised carts retain server validation.
 export function buildFastWhopCheckoutUrl(
   lines: CheckoutLine[],
   codes: string[],
   attribution: AttributionPayload,
 ): string | null {
-  const products = lines.filter(line => line.type !== "gift");
-  if (!products.length) return null;
-
-  // Single serum purchase
-  const isSerumOnly = products.length === 1 && products[0].productId === "buudy-light-activating-hyaluronic-serum";
-  if (isSerumOnly) {
-    const quantity = products[0].quantity;
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) return null;
-    const planId = "plan_j074lrPIrDe34";
-    const checkout = new URL(`/checkout/${planId}`, "https://buudy.com");
-    checkout.searchParams.set("quantity", String(quantity));
-    checkout.searchParams.set("items", `${planId}:${quantity}`);
-    checkout.searchParams.set("checkoutSource", "buudy-uk");
-    const clean = Object.fromEntries(Object.entries(attribution).filter((entry): entry is [string, string] => typeof entry[1] === "string").map(([key, value]) => [key, value.slice(0, 500)]));
-    return appendAttributionToAbsoluteUrl(checkout.toString(), clean);
-  }
-
-  // Single filtered showerhead purchase
-  const isShowerHeadOnly = products.length === 1 && products[0].productId === "buudy-shower-head";
-  if (isShowerHeadOnly) {
-    const quantity = products[0].quantity;
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) return null;
-    const planId = "plan_woiesAARodl7d";
-    const checkout = new URL(`/checkout/${planId}`, "https://buudy.com");
-    checkout.searchParams.set("quantity", String(quantity));
-    checkout.searchParams.set("items", `${planId}:${quantity}`);
-    checkout.searchParams.set("checkoutSource", "buudy-uk");
-    const promoCodes = codes.map(code => code.trim().toUpperCase()).filter(Boolean);
-    if (promoCodes.includes("EX64FY32Z556")) {
-      checkout.searchParams.set("promoCode", "EX64FY32Z556");
-    } else if (promoCodes.includes("GIFT30")) {
-      checkout.searchParams.set("promoCode", "GIFT30");
-    }
-    const clean = Object.fromEntries(Object.entries(attribution).filter((entry): entry is [string, string] => typeof entry[1] === "string").map(([key, value]) => [key, value.slice(0, 500)]));
-    return appendAttributionToAbsoluteUrl(checkout.toString(), clean);
-  }
-
-  if (products.some(line => resolveCheckoutProductId(line.productId) !== "buudy-led-mask" || !Number.isInteger(line.quantity) || line.quantity < 1)) return null;
-  const quantity = products.reduce((sum, line) => sum + line.quantity, 0);
-  if (quantity > 100) return null;
-  const promoCodes = codes.map(code => code.trim().toUpperCase()).filter(Boolean);
-  if (promoCodes.some(code => !["AUTO", "GLOWKIT", "BUUDY", "BUUDY10", "BLACKFRIDAY10", "CYBERMONDAY10", "CHRISTMAS10", "HOLIDAY10", "BUUDYBF20", "BUUDY10BLACKFRIDAY10", "EX64FY32Z556", "VIP50"].includes(code))) return null;
-  const checkout = new URL("/checkout/plan_IY6bXASo3Gh15", "https://buudy.com");
-  checkout.searchParams.set("quantity", String(quantity));
-  checkout.searchParams.set("items", `plan_IY6bXASo3Gh15:${quantity}`);
-  checkout.searchParams.set("checkoutSource", "buudy-uk");
-  const hasGiftCard30 = promoCodes.includes("EX64FY32Z556");
-  const hasBuudy = promoCodes.includes("BUUDY10") || promoCodes.includes("BUUDY");
-  const hasChristmas = promoCodes.includes("CHRISTMAS10");
-  const hasHoliday = promoCodes.includes("HOLIDAY10");
-  const hasCyberMonday = promoCodes.includes("CYBERMONDAY10");
-  const hasBlackFriday = promoCodes.includes("BLACKFRIDAY10");
-
-  let promoToSend = "";
-  if (hasGiftCard30) {
-    promoToSend = "EX64FY32Z556";
-  } else if (hasBuudy && (hasHoliday || hasCyberMonday || hasChristmas || hasBlackFriday)) {
-    promoToSend = "BUUDYBF20";
-  } else if (hasHoliday) {
-    promoToSend = "HOLIDAY10";
-  } else if (hasCyberMonday) {
-    promoToSend = "CYBERMONDAY10";
-  } else if (hasChristmas) {
-    promoToSend = "CHRISTMAS10";
-  } else if (hasBlackFriday) {
-    promoToSend = "BLACKFRIDAY10";
-  } else if (hasBuudy) {
-    promoToSend = "BUUDY10";
-  } else if (promoCodes.includes("BUUDYBF20") || promoCodes.includes("BUUDY10BLACKFRIDAY10")) {
-    promoToSend = "BUUDYBF20";
-  }
-  checkout.searchParams.set("promoCode", promoToSend);
-  const clean = Object.fromEntries(Object.entries(attribution).filter((entry): entry is [string, string] => typeof entry[1] === "string").map(([key, value]) => [key, value.slice(0, 500)]));
-  return appendAttributionToAbsoluteUrl(checkout.toString(), clean);
+  return buildWhopCheckoutUrlForLines(lines, codes, attribution);
 }

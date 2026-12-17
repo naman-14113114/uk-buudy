@@ -36,12 +36,12 @@ export const buudyShowerHead = {
   compareAtCents: 29900,
   rating: 4.9,
   reviewCount: 2612,
-  description: "A fixed, polished-chrome 20-stage filtered showerhead with a 152 mm spray face and replaceable filter cartridge.",
+  description: "A fixed, polished-chrome 25-stage filtered showerhead with a 152 mm spray face and replaceable filter cartridge.",
   gallery,
   hero: gallery[0],
 };
 
-export const showerHeadBundleDescription = "Filtered showerhead with its 20-stage filter, plus 2 extra replacement filters (3 cartridges in total — 9 months of pure water).";
+export const showerHeadBundleDescription = "Filtered showerhead with its 25-stage filter, plus 2 extra replacement filters (3 cartridges in total — 9 months of pure water).";
 
 export const showerHeadCartProduct: Product = {
   ...buudyShowerHead,
@@ -64,7 +64,7 @@ export const showerHeadCartProduct: Product = {
   specs: [],
   included: [
     { quantity: "1", label: "Buudy Filtered Showerhead (polished chrome, 152 mm face)" },
-    { quantity: "1", label: "20-Stage Filter Cartridge (pre-installed inside head)" },
+    { quantity: "1", label: "25-Stage Filter Cartridge (pre-installed inside head)" },
     { quantity: "2", label: "Extra Replacement Filter Cartridges (3 filters total)" },
     { quantity: "1", label: "Roll of Teflon Thread-Seal Tape" },
     { quantity: "1", label: "Rubber O-Ring Flow Seal" },

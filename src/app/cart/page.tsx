@@ -20,6 +20,9 @@ export default function CartPage() {
   return (
     <>
     <link rel="preconnect" href="https://buudy.com" />
+    <link rel="dns-prefetch" href="https://buudy.com" />
+    <link rel="preconnect" href="https://cdn.whop.com" crossOrigin="anonymous" />
+    <link rel="preconnect" href="https://api.whop.com" crossOrigin="anonymous" />
     <CartPageContent
       initialCustomer={{
         fullName: "",
