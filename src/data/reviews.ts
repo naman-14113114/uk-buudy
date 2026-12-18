@@ -42,6 +42,7 @@ function normalizeStaticReview(r: ProductReview) {
 }
 
 const maskReviewList = maskReviews.map(normalizeStaticReview) as ProductReview[];
+const iplReviewList = iplReviews.map(normalizeStaticReview) as ProductReview[];
 
 const reviewCollections = {
   "buudy-led-mask": maskReviewList,
@@ -53,7 +54,8 @@ const reviewCollections = {
   "buudy-led-mask-2": maskReviewList,
   "buudy-led-mask-compact": maskReviewList,
   "buudy-red-torch": torchReviews.map(normalizeStaticReview) as ProductReview[],
-  "buudy-ipl-device": iplReviews.map(normalizeStaticReview) as ProductReview[],
+  "buudy-ipl-device": iplReviewList,
+  "buudy-ipl-hair-removal-device": iplReviewList,
   "buudy-light-activating-hyaluronic-serum": serumReviews.map(normalizeStaticReview) as ProductReview[],
   "buudy-collagen-boost-serum": serumReviews.map(normalizeStaticReview) as ProductReview[],
   "double-hydration-boost-gel": serumReviews.map(normalizeStaticReview) as ProductReview[],

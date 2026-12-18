@@ -604,6 +604,7 @@ export function OmniluxProductGallery({
           align-items: center;
           justify-content: center;
           color: #ffffff;
+          pointer-events: none;
         }
 
         /* RIGHT MAIN GALLERY COLUMN (STAGE + TABS) */
