@@ -116,6 +116,14 @@ export default function RootLayout({
       className={`${inter.variable} ${fraunces.variable} ${jetBrains.variable} ${playfair.variable}`}
       data-scroll-behavior="smooth"
     >
+      <head>
+        <script
+          id="microsoft-uet-355060364"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti: "355060364",enableAutoSpaTracking: true});`,
+          }}
+        />
+      </head>
       <body>
         <GlobalImageLoader />
         <CartProvider>

@@ -8,21 +8,15 @@ const GA4_MEASUREMENT_ID =
 const GOOGLE_ADS_ID = "AW-11011334237";
 const BING_UET_TAG_ID =
   process.env.NEXT_PUBLIC_BING_UET_TAG_ID || "211072489";
-const MICROSOFT_SHOPPING_UET_TAG_ID = "355060364";
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    uetq?: {
-      push: (...args: unknown[]) => unknown;
-    };
-    shoppingUetq?: {
-      push: (...args: unknown[]) => unknown;
-    };
+    uetq?: unknown[];
+    bingPrimaryUetq?: unknown[];
     __buudyGa4Ready?: boolean;
     __buudyUetReady?: boolean;
-    __buudyShoppingUetReady?: boolean;
   }
 }
 
@@ -90,53 +84,33 @@ function trackGa4PageView() {
 }
 
 function initBingUet() {
-  if (
-    (!BING_UET_TAG_ID && !MICROSOFT_SHOPPING_UET_TAG_ID) ||
-    (window.__buudyUetReady && window.__buudyShoppingUetReady)
-  ) {
+  if (!BING_UET_TAG_ID || window.__buudyUetReady) {
     return;
   }
 
-  window.uetq = window.uetq || { push: () => undefined };
-  window.shoppingUetq = window.shoppingUetq || {
-    push: () => undefined,
-  };
+  // Note: Microsoft Shopping UET tag 355060364 is loaded directly in <head> (layout.tsx)
+  // via window.uetq so it is present in SSR HTML and avoids duplicate pageLoad beacons.
+  // Keep primary UET tag 211072489 on its own official multi-tag queue (?q=bingPrimaryUetq).
+  window.bingPrimaryUetq = window.bingPrimaryUetq || [];
 
   const script = document.createElement("script");
   script.id = "buudy-bing-uet-loader";
   script.text = `
-    (function(w,d,t,r,u,s){
-      var f,n,i;
-      w[u]=w[u]||[];
-      w[s]=w[s]||[];
-      f=function(){
-        var o={ti:"${BING_UET_TAG_ID}", enableAutoSpaTracking:true};
-        o.q=w[u];
-        w[u]=new UET(o);
-        w[u].push("pageLoad");
-
-        var shoppingOptions={ti:"${MICROSOFT_SHOPPING_UET_TAG_ID}", enableAutoSpaTracking:true};
-        shoppingOptions.q=w[s];
-        w[s]=new UET(shoppingOptions);
-        w[s].push("pageLoad");
+    (function(w, d, t, u, o) {
+      w[u] = w[u] || [], o.ts = (new Date).getTime();
+      var n = d.createElement(t);
+      n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),
+      n.async = 1,
+      n.onload = n.onreadystatechange = function() {
+        var s = this.readyState;
+        s && "loaded" !== s && "complete" !== s || (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"), n.onload = n.onreadystatechange = null);
       };
-      n=d.createElement(t);
-      n.src=r;
-      n.async=1;
-      n.onload=n.onreadystatechange=function(){
-        var s=this.readyState;
-        if(!s||s==="loaded"||s==="complete"){
-          f();
-          n.onload=n.onreadystatechange=null;
-        }
-      };
-      i=d.getElementsByTagName(t)[0];
-      i.parentNode.insertBefore(n,i);
-    })(window,document,"script","https://bat.bing.com/bat.js","uetq","shoppingUetq");
+      var i = d.getElementsByTagName(t)[0];
+      i.parentNode.insertBefore(n, i);
+    })(window, document, "script", "bingPrimaryUetq", { ti: "${BING_UET_TAG_ID}", enableAutoSpaTracking: true });
   `;
   document.head.appendChild(script);
   window.__buudyUetReady = true;
-  window.__buudyShoppingUetReady = true;
 }
 
 export function MarketingAnalytics() {
@@ -165,8 +139,8 @@ export function MarketingAnalytics() {
       });
     }
 
-    if (lastTrackedPath.current && window.shoppingUetq) {
-      window.shoppingUetq.push("event", "page_view", {
+    if (lastTrackedPath.current && window.bingPrimaryUetq) {
+      window.bingPrimaryUetq.push("event", "page_view", {
         page_path: path,
         page_location: window.location.href,
         page_title: document.title,
