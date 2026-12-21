@@ -1,4 +1,4 @@
-import { productAsset, type ProductImage } from "@/lib/media";
+import { productAsset, productMediaAsset, type ProductImage } from "@/lib/media";
 import { market } from "@/lib/market";
 import type { Product } from "./products";
 import galleryDisplay from "./shower-head-gallery-display.json";
@@ -22,10 +22,24 @@ const gallery: ProductImage[] = [
 
 const displayBySource: Partial<Record<string, ProductImage["display"]>> = galleryDisplay;
 
-export const showerHeadGallery = gallery.map((image) => ({
+const [heroSlide, ...remainingSlides] = gallery.map((image) => ({
   ...image,
   display: displayBySource[image.src],
 }));
+
+export const showerHeadGallery: ProductImage[] = [
+  heroSlide,
+  {
+    src: productMediaAsset("buudy-filtered-showerhead-water-flow.mp4", slug, "videos"),
+    alt: "Water flowing from a chrome showerhead, with close-ups of the spray face and jets",
+    video: {
+      poster: showerHeadAsset("buudy-filtered-showerhead-water-flow.webp"),
+      fullscreenSrc: productMediaAsset("buudy-filtered-showerhead-water-flow-4k.mp4", slug, "videos"),
+      fullscreenType: 'video/mp4; codecs="hvc1.1.6.L180.90, mp4a.40.2"',
+    },
+  },
+  ...remainingSlides,
+];
 
 export const buudyShowerHead = {
   slug,

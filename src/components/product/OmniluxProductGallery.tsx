@@ -128,6 +128,7 @@ type MediaItem =
       type: "video";
       src: string;
       alt: string;
+      video?: ProductImage["video"];
     };
 
 const galleryImageSizes = "(min-width: 1280px) 520px, (min-width: 1024px) 44vw, calc(100vw - 32px)";
@@ -157,6 +158,7 @@ export function OmniluxProductGallery({
         src: img.src,
         alt: img.alt,
         display: img.display,
+        video: img.video,
         badge: img.badge,
       }));
 
@@ -489,6 +491,7 @@ export function OmniluxProductGallery({
   };
 
   const currentItem = allMediaItems[currentIndex] || allMediaItems[0];
+  const video = currentItem.type === "video" ? currentItem.video : undefined;
 
   return (
     <>
@@ -1274,12 +1277,24 @@ export function OmniluxProductGallery({
               >
                 {item.type === "video" || item.src.endsWith(".mp4") || item.src.endsWith(".webm") ? (
                   <>
-                    <LazyAutoplayVideo
-                      src={item.src}
-                      ariaLabel={item.alt}
-                      className="omni-thumb-img"
-                      rootMargin="120px 0px"
-                    />
+                    {item.type === "video" && item.video ? (
+                      <Image
+                        src={item.video.poster}
+                        alt={item.alt}
+                        className="omni-thumb-img"
+                        width={128}
+                        height={128}
+                        loading="eager"
+                        unoptimized
+                      />
+                    ) : (
+                      <LazyAutoplayVideo
+                        src={item.src}
+                        ariaLabel={item.alt}
+                        className="omni-thumb-img"
+                        rootMargin="120px 0px"
+                      />
+                    )}
                     {item.type === "video" && (
                       <div className="omni-video-thumb-overlay">
                         <Play size={15} fill="currentColor" />
@@ -1440,10 +1455,11 @@ export function OmniluxProductGallery({
               )}
 
               {/* 3. DEDICATED VIDEO DISPLAY (Footer Guarantee Video & How-To-Use Video) */}
-              {currentItem.type === "video" && (
+              {currentItem.type === "video" && !(video && isLightboxOpen) && (
                 <div className="omni-video-wrapper">
                   <video
                     key={currentItem.src}
+                    aria-label={currentItem.alt}
                     className="omni-video-element"
                     playsInline
                     loop
@@ -1453,7 +1469,7 @@ export function OmniluxProductGallery({
                     poster={
                       currentItem.src.includes("how-to-use")
                         ? "/images/products/buudy-led-mask/buudy-7-colour-led-mask-unboxing-video-poster-16s-uk.webp"
-                        : undefined
+                        : video?.poster
                     }
                     ref={videoPlayerRef}
                     src={currentItem.src}
@@ -1605,12 +1621,22 @@ export function OmniluxProductGallery({
                   {currentItem.type === "video" || currentItem.src.endsWith(".mp4") || currentItem.src.endsWith(".webm") ? (
                     <video
                       className="buudyLED-23435t23-lightbox_img"
-                      src={currentItem.src}
+                      aria-label={currentItem.alt}
+                      src={video ? undefined : currentItem.src}
+                      poster={video?.poster}
+                      muted={video ? isVideoMuted : undefined}
                       autoPlay
                       loop
                       playsInline
                       controls
-                    />
+                    >
+                      {video && (
+                        <>
+                          <source src={video.fullscreenSrc} type={video.fullscreenType} />
+                          <source src={currentItem.src} type="video/mp4" />
+                        </>
+                      )}
+                    </video>
                   ) : (
                     <img
                       className="buudyLED-23435t23-lightbox_img"
