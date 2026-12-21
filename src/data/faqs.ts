@@ -10,7 +10,7 @@ export const faqsData: FaqItem[] = [
       <ul class="list-disc pl-5 space-y-2 text-sm leading-6">
         <li><strong>Change-of-mind returns (14 days):</strong> Unused items in original sealed packaging with all accessories and complimentary bundle gifts intact can be returned within 14 days of delivery with prior written authorization from <a href="mailto:support@buudy.co.uk" class="underline text-[var(--plum)] font-semibold">support@buudy.co.uk</a> (customer pays tracked return shipping).</li>
         <li><strong>Defective, damaged, incorrect, or missing items (30 days):</strong> Covered within 30 days of delivery with clear photo or video evidence and written authorization from support. Items must never be returned to the package sender address without written authorization.</li>
-        <li>Once an authorized return is received and inspected, approved refunds are initiated within 5–10 business days to the original payment method. Read our complete <a href="/policies/return-policy" class="underline text-[var(--plum)] font-semibold">Return Policy</a>.</li>
+        <li>Once an authorized return is received and inspected, approved refunds are initiated within 14 days to the original payment method. Read our complete <a href="/policies/return-policy" class="underline text-[var(--plum)] font-semibold">Return Policy</a>.</li>
       </ul>
     `
   },

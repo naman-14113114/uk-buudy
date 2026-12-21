@@ -217,7 +217,7 @@ export const refundPolicyHtml = `
 
 <h2>3. Refund Processing Times</h2>
 <p>Once a cancellation is confirmed or an authorized return is received and inspected:</p>
-<p><strong>Refund initiation time:</strong> Within <strong>5–10 business days</strong> back to your original payment method.</p>
+<p><strong>Refund initiation time:</strong> Within <strong>14 days</strong> back to your original payment method.</p>
 <p>Your bank or card issuer may take a few extra working days to post the credit to your statement. Where original shipping fees were charged and are refundable under applicable law, those will be included in the refund.</p>
 
 <h2>4. Return Shipping Costs</h2>
