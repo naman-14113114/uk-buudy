@@ -30,6 +30,15 @@ const [heroSlide, ...remainingSlides] = gallery.map((image) => ({
 export const showerHeadGallery: ProductImage[] = [
   heroSlide,
   {
+    src: productMediaAsset("buudy-filtered-showerhead-routine.mp4", slug, "videos"),
+    alt: "Installing the Buudy Filtered Showerhead and rinsing hair under the spray",
+    video: {
+      poster: showerHeadAsset("buudy-filtered-showerhead-routine.webp"),
+      fullscreenSrc: productMediaAsset("buudy-filtered-showerhead-routine-full.mp4", slug, "videos"),
+      fullscreenType: "video/mp4",
+    },
+  },
+  {
     src: productMediaAsset("buudy-filtered-showerhead-water-flow.mp4", slug, "videos"),
     alt: "Water flowing from a chrome showerhead, with close-ups of the spray face and jets",
     video: {
