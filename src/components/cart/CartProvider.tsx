@@ -23,6 +23,7 @@ import {
   isPromoCodeEligibleForLines,
   normalizeManualPromoCode,
   normalizeCartLines,
+  resolveProductVariantForLine,
   upsertProductCartLines,
   type CartState,
 } from "@/lib/cart";
@@ -251,9 +252,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return current;
       }
 
+      const existingLine = current.lines.find(
+        (line) => line.type === "product" && line.productId === productId,
+      );
+      const effectiveProduct = resolveProductVariantForLine(product, existingLine);
+
       const nextState = {
         ...current,
-        lines: upsertProductCartLines(current.lines, product, quantity),
+        lines: upsertProductCartLines(current.lines, effectiveProduct, quantity),
       };
 
       if (!hasProductLines(nextState)) {

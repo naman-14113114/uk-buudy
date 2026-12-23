@@ -329,6 +329,18 @@ function findProductForLine(line: CartLine) {
   );
 }
 
+export function resolveProductVariantForLine(product: Product, line?: CartLine): Product {
+  if (product.id !== "buudy-shower-head" || !line) {
+    return product;
+  }
+  const validPrice = line.unitPriceCents === 9900 || line.unitPriceCents === 14900;
+  return {
+    ...product,
+    priceCents: validPrice ? line.unitPriceCents : product.priceCents,
+    shortDescription: line.subtitle || product.shortDescription,
+  };
+}
+
 export function normalizeCartLines(lines: CartLine[]) {
   const productLines = lines.filter((line) => line.type === "product");
 
@@ -339,7 +351,7 @@ export function normalizeCartLines(lines: CartLine[]) {
       return [];
     }
 
-    return buildProductCartLines(product, line.quantity);
+    return buildProductCartLines(resolveProductVariantForLine(product, line), line.quantity);
   });
 }
 
@@ -365,6 +377,16 @@ export function ensureProductInCart(
   if (isProtocol) {
     if (existing && existing.quantity === requestedQuantity) return state;
     return { ...state, lines: upsertProductCartLines(state.lines, product, requestedQuantity) };
+  }
+  if (product.id === "buudy-shower-head" && existing) {
+    const sameOffer =
+      existing.unitPriceCents === product.priceCents &&
+      existing.subtitle === product.shortDescription;
+    if (sameOffer && existing.quantity >= requestedQuantity) return state;
+    return {
+      ...state,
+      lines: upsertProductCartLines(state.lines, product, Math.max(existing.quantity, requestedQuantity)),
+    };
   }
   if (existing && existing.quantity >= requestedQuantity) return state;
   return { ...state, lines: upsertProductCartLines(state.lines, product, requestedQuantity) };
@@ -439,7 +461,7 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
       return {
         ...line,
         title: line.productId === "buudy-led-mask" ? "Buudy LED Mask" : line.title,
-        subtitle: isProtocol && line.subtitle ? line.subtitle : (prod?.shortDescription ?? line.subtitle),
+        subtitle: (isProtocol || line.productId === "buudy-shower-head") && line.subtitle ? line.subtitle : (prod?.shortDescription ?? line.subtitle),
         image:
           line.productId === "buudy-led-mask"
             ? (getProductById("buudy-led-mask")?.cartImage ?? line.image)

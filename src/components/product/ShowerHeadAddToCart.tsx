@@ -6,6 +6,7 @@ import { ShoppingBag, Clock } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
 import { Button } from "@/components/ui/Button";
 import { showerHeadCartProduct } from "@/data/buudyShowerHead";
+import type { Product } from "@/data/products";
 import { appendAttributionToPath, pickAttributionFromSearch } from "@/lib/attribution";
 
 function useCountdown(seconds: number) {
@@ -46,7 +47,13 @@ function useDeliveryDate(daysFromToday: number) {
   return dateLabel;
 }
 
-export function ShowerHeadAddToCart() {
+export function ShowerHeadAddToCart({
+  product = showerHeadCartProduct,
+  ctaPriceLabel,
+}: {
+  product?: Product;
+  ctaPriceLabel?: string;
+} = {}) {
   const { addProduct, isHydrated } = useCart();
   const router = useRouter();
   const [isNavigating, startTransition] = useTransition();
@@ -126,14 +133,14 @@ export function ShowerHeadAddToCart() {
         className="min-h-14 w-full text-base font-bold uppercase tracking-wide sm:text-lg"
         disabled={!isHydrated || isNavigating}
         onClick={() => {
-          addProduct(showerHeadCartProduct);
+          addProduct(product);
           startTransition(() => {
             router.push(appendAttributionToPath("/cart", pickAttributionFromSearch(window.location.search)));
           });
         }}
       >
         <ShoppingBag size={19} aria-hidden="true" />
-        {isNavigating ? "Opening cart…" : "Add to Cart"}
+        {isNavigating ? "Opening cart…" : ctaPriceLabel ? `Add to Cart — ${ctaPriceLabel}` : "Add to Cart"}
       </Button>
     </div>
   );

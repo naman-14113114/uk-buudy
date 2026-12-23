@@ -7,7 +7,7 @@ export function getCheckoutUrl() {
   return process.env.NEXT_PUBLIC_CHECKOUT_URL || fallbackCheckoutUrl;
 }
 
-export type CheckoutLine = { productId: string; quantity: number; type?: string };
+export type CheckoutLine = { productId: string; quantity: number; type?: string; subtitle?: string };
 
 export const WHOP_PRODUCT_PLANS: Record<string, string> = {
   "buudy-led-mask": "plan_IY6bXASo3Gh15",
@@ -125,6 +125,19 @@ export function buildWhopCheckoutUrlForLines(
   checkout.searchParams.set("checkoutSource", "buudy-uk");
   if (promoToSend) {
     checkout.searchParams.set("promoCode", promoToSend);
+  }
+
+  const showerHeadLine = purchasable.find(
+    (line) => resolveWhopPlanId(line.productId) === "plan_woiesAARodl7d",
+  );
+  if (showerHeadLine?.subtitle) {
+    const sub = showerHeadLine.subtitle.toLowerCase();
+    if (sub.includes("subscription")) {
+      checkout.searchParams.set("offer", "subscribe");
+      checkout.searchParams.set("frequency", sub.includes("90") ? "90d" : "45d");
+    } else if (sub.includes("one-time")) {
+      checkout.searchParams.set("offer", "one-time");
+    }
   }
 
   const clean = Object.fromEntries(

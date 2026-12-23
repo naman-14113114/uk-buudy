@@ -12,29 +12,28 @@ import {
   IconStack3,
   IconTool,
 } from "@tabler/icons-react";
-import { EarlyBlackFridaySaleBadge } from "@/components/product/EarlyBlackFridayElements";
 import { FAQSection } from "@/components/product/FAQSection";
 import { OmniluxProductGallery } from "@/components/product/OmniluxProductGallery";
 import { ProductReviewsSection } from "@/components/product/ProductReviewsSection";
-import { ShowerHeadAddToCart } from "@/components/product/ShowerHeadAddToCart";
 import { ShowerHeadBenefitsMarquee } from "@/components/product/ShowerHeadBenefitsMarquee";
+import {
+  ShowerHeadBuyBox,
+  ShowerHeadOfferProvider,
+  ShowerHeadStickyAddToCart,
+} from "@/components/product/ShowerHeadBuyBox";
 import { ShowerHeadDetailsAccordion } from "@/components/product/ShowerHeadDetailsAccordion";
 import { ShowerHeadExperienceSection } from "@/components/product/ShowerHeadExperienceSection";
 import { ShowerHeadFiltration } from "@/components/product/ShowerHeadFiltration";
 import { ShowerHeadSocialProofCarousel } from "@/components/product/ShowerHeadSocialProofCarousel";
 import { ShowerHeadWaterProblemSection } from "@/components/product/ShowerHeadWaterProblemSection";
-import { StickyAddToCart } from "@/components/product/StickyAddToCart";
-import { Price } from "@/components/ui/Price";
 import {
   buudyShowerHead,
   showerHeadGallery,
-  showerHeadCartProduct,
   kiierrAsset,
 } from "@/data/buudyShowerHead";
-import { percentOff } from "@/lib/money";
 import { getProductReviewSummary } from "@/data/reviews";
 
-const { compareAtCents, href, name, priceCents } = buudyShowerHead;
+const { href, name } = buudyShowerHead;
 const reviewSummary = getProductReviewSummary("buudy-shower-head");
 const avgRatingDisplay = (reviewSummary?.averageRating ?? buudyShowerHead.rating).toFixed(1);
 const totalReviewsDisplay = (reviewSummary?.total ?? buudyShowerHead.reviewCount).toLocaleString("en-GB");
@@ -179,7 +178,8 @@ const faqs = [
 
 export default function BuudyShowerHeadPage() {
   return (
-    <article className="bg-[var(--cream)]">
+    <ShowerHeadOfferProvider>
+      <article className="bg-[var(--cream)]">
       
       {/* SECTION 1: Product Hero Section */}
       <section
@@ -199,44 +199,44 @@ export default function BuudyShowerHeadPage() {
           </div>
 
           {/* Scrolling Product Details Column */}
-          <div className="w-full [overflow-anchor:none] pb-2 lg:pt-2">
-            
-            {/* Social Proof & Rating Bar */}
+          <div className="w-full [overflow-anchor:none] pb-2 lg:pt-1">
+            {/* Kiierr Eyebrow Product Name */}
+            <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
+              {name}
+            </p>
+
+            {/* Kiierr Headline Structure in Buudy Display Typography */}
+            <h1
+              id="shower-head-title"
+              className="buudy-heading mt-2 !text-[clamp(2.2rem,4.4vw,3.35rem)] leading-[1.08]"
+            >
+              Healthier hair &amp; skin starts with{" "}
+              <em className="buudy-italic">cleaner water.</em>
+            </h1>
+
+            {/* Trusted Customer Statement + Stars (without numeric rating) */}
             <a
               href="#reviews"
-              className="flex flex-wrap items-center gap-3 no-underline hover:no-underline cursor-pointer"
+              className="mt-3 inline-flex flex-wrap items-center gap-3 no-underline hover:no-underline cursor-pointer"
             >
               <div
                 className="text-xl sm:text-2xl leading-none text-[var(--gold)]"
-                aria-hidden
+                aria-hidden="true"
               >
                 ★★★★★
               </div>
-              <span className="font-sans text-sm sm:text-base font-medium text-[var(--plum)] bg-[rgba(184,149,86,.18)] px-2.5 py-0.5 rounded-md">
-                4.9 · TRUSTED BY 10,000+ CUSTOMERS
+              <span className="font-sans text-xs sm:text-sm font-semibold tracking-wide text-[var(--plum)] bg-[rgba(184,149,86,.18)] px-2.5 py-1 rounded-md">
+                TRUSTED BY 10,000+ CUSTOMERS
               </span>
             </a>
 
-            {/* Product Title */}
-            <h1
-              id="shower-head-title"
-              className="buudy-heading mt-3 !text-[clamp(2.35rem,5vw,3.8rem)] leading-[1.08]"
-            >
-              {name}
-            </h1>
-
-            {/* Kiierr Sub-Headline */}
-            <p className="mt-2 text-base sm:text-lg font-playfair font-medium text-[var(--plum)] leading-snug">
-              Healthier hair & skin starts with cleaner water.
+            {/* 25-Stage Filtration Narrative Paragraph */}
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+              25-stage filtration with a Vitamin C + Alkaline Ion core removes
+              the chlorine and heavy metals that dry out your scalp and weaken
+              every strand — so your daily rinse works with your routine, not
+              against it.
             </p>
-
-            {/* Price & Early Black Friday Discount placed directly above bullets */}
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Price priceCents={priceCents} compareAtCents={compareAtCents} hideDiscount />
-              <EarlyBlackFridaySaleBadge
-                discountText={`${percentOff(priceCents, compareAtCents)}% OFF`}
-              />
-            </div>
 
             {/* Benefit-Driven Feature Grid (Miroooo structure in Buudy theme) */}
             <ul className="mt-4 mb-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5">
@@ -263,31 +263,8 @@ export default function BuudyShowerHeadPage() {
               ))}
             </ul>
 
-            {/* Cyber Monday Bundle Presentation Card */}
-            <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 shadow-sm">
-              <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border)]">
-                <Image
-                  src={kiierrAsset("5b1e0cf2-ae80-4de7-b67d-9cffbd07ea62")}
-                  alt="Buudy Filtered Showerhead complete Holiday Sale bundle with extra cartridges"
-                  fill
-                  sizes="(min-width: 640px) 96px, 80px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="buudy-display text-lg leading-tight sm:text-xl text-[var(--plum)]">
-                  Holiday Sale Bundle
-                </p>
-                <p className="mt-1 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
-                  Filtered showerhead with its 25-stage filter, plus 2 extra replacement filters (3 cartridges in total — 9 months of pure water).
-                </p>
-              </div>
-            </div>
-
-            {/* Delivery Countdown Timer + Add to Cart CTA */}
-            <div className="mt-4">
-              <ShowerHeadAddToCart />
-            </div>
+            {/* ColdLife-Style Subscribe & Save / One-Time Offer Selector + CTA */}
+            <ShowerHeadBuyBox />
 
             {/* Social Proof Marquee Carousel (Kiierr style) */}
             <ShowerHeadSocialProofCarousel />
@@ -526,8 +503,9 @@ export default function BuudyShowerHeadPage() {
       <FAQSection faqs={faqs} className="py-10 md:py-12" />
 
       {/* SECTION 12: Sticky Floating Add to Cart */}
-      <StickyAddToCart product={showerHeadCartProduct} />
+      <ShowerHeadStickyAddToCart />
 
-    </article>
+      </article>
+    </ShowerHeadOfferProvider>
   );
 }
