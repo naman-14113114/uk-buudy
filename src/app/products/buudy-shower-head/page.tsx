@@ -3,14 +3,10 @@ import Image from "next/image";
 import { Star, CheckCircle2 } from "lucide-react";
 import {
   IconAtom,
-  IconCalendarStats,
-  IconDropletCheck,
   IconDroplets,
-  IconFilter,
-  IconGauge,
+  IconFeather,
+  IconShieldCheck,
   IconShieldHeart,
-  IconStack3,
-  IconTool,
 } from "@tabler/icons-react";
 import { FAQSection } from "@/components/product/FAQSection";
 import { OmniluxProductGallery } from "@/components/product/OmniluxProductGallery";
@@ -238,27 +234,30 @@ export default function BuudyShowerHeadPage() {
               against it.
             </p>
 
-            {/* Benefit-Driven Feature Grid (Miroooo structure in Buudy theme) */}
-            <ul className="mt-4 mb-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5">
+            {/* Benefit-Driven Feature Bullets (Kiierr style in Buudy theme) */}
+            <ul className="mt-4 mb-5 flex flex-col gap-2.5 pl-0.5">
               {[
-                { lead: "25-Stage", text: "KDF-55 & Vitamin C filter", icon: IconFilter },
-                { lead: "152 mm", text: "high-flow spray face (1.8 GPM)", icon: IconGauge },
-                { lead: "99% chlorine", text: "& heavy metals reduction", icon: IconDropletCheck },
-                { lead: "90-day", text: "cartridge life (~10,000 gal)", icon: IconCalendarStats },
-                { lead: "2-minute", text: 'tool-free G 1/2" universal fit', icon: IconTool },
-                { lead: "2 extra filters", text: "included (9 months total)", icon: IconStack3 },
-              ].map(({ lead, text, icon: Icon }) => (
+                {
+                  text: "Reduces chlorine, rust and heavy metals in every rinse",
+                  icon: IconDroplets,
+                },
+                {
+                  text: "Softer, shinier hair and a calmer, less itchy scalp",
+                  icon: IconFeather,
+                },
+                {
+                  text: "Protects skin lipid barrier and restores skin-neutral pH",
+                  icon: IconShieldCheck,
+                },
+              ].map(({ text, icon: Icon }) => (
                 <li
-                  key={lead}
-                  className="flex items-center gap-2.5 text-[13.5px] sm:text-sm leading-snug text-[var(--muted)] font-sans"
+                  key={text}
+                  className="flex items-center gap-3 text-sm sm:text-base font-normal leading-snug text-[var(--plum)] buudy-display"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[rgba(184,149,86,0.38)] bg-[var(--card)] text-[var(--gold)] shadow-[0_1px_2px_rgba(58,31,61,0.04)]">
-                    <Icon size={16} stroke={1.65} aria-hidden="true" />
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[var(--gold)]">
+                    <Icon size={17} stroke={1.7} aria-hidden="true" />
                   </span>
-                  <span>
-                    <strong className="font-semibold text-[var(--plum)]">{lead}</strong>{" "}
-                    {text}
-                  </span>
+                  <span>{text}</span>
                 </li>
               ))}
             </ul>
