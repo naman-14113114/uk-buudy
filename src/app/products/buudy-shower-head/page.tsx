@@ -201,13 +201,14 @@ export default function BuudyShowerHeadPage() {
               {name}
             </p>
 
-            {/* Kiierr Headline Structure in Buudy Display Typography */}
+            {/* Kiierr Headline Structure in Buudy Display Typography (2 lines desktop) */}
             <h1
               id="shower-head-title"
-              className="buudy-heading mt-2 !text-[clamp(2.2rem,4.4vw,3.35rem)] leading-[1.08]"
+              className="buudy-heading mt-2 !text-[clamp(1.65rem,2.75vw,2.45rem)] leading-[1.12]"
             >
-              Healthier hair &amp; skin starts with{" "}
-              <em className="buudy-italic">cleaner water.</em>
+              Healthier hair &amp; skin
+              <br className="hidden sm:inline" />{" "}
+              starts with <em className="buudy-italic">cleaner water.</em>
             </h1>
 
             {/* Trusted Customer Statement + Stars (without numeric rating) */}

@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   LoaderCircle,
+  Pause,
   PencilLine,
   Play,
   Send,
@@ -403,6 +404,125 @@ function ReviewFiltersToolbar({
   );
 }
 
+const REVIEW_CLIP_DURATION_SECONDS = 4;
+
+function ReviewVideoPreview({
+  className,
+  compact = false,
+  hideToggle = false,
+  name,
+  video,
+}: {
+  className?: string;
+  compact?: boolean;
+  hideToggle?: boolean;
+  name: string;
+  video: ProductReviewVideo;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const userPausedRef = useRef(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!el) return;
+        if (entry.isIntersecting && !userPausedRef.current && !reducedMotion) {
+          el.muted = true;
+          void el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [video.mp4]);
+
+  function handleTimeUpdate() {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.currentTime >= REVIEW_CLIP_DURATION_SECONDS) {
+      el.currentTime = 0;
+      if (!userPausedRef.current) {
+        void el.play().catch(() => {});
+      }
+    }
+  }
+
+  function handleEnded() {
+    const el = videoRef.current;
+    if (!el || userPausedRef.current) return;
+    el.currentTime = 0;
+    void el.play().catch(() => {});
+  }
+
+  function handleTogglePlay(event: React.MouseEvent<HTMLButtonElement>) {
+    event.stopPropagation();
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      userPausedRef.current = false;
+      el.muted = true;
+      void el.play().catch(() => {});
+    } else {
+      userPausedRef.current = true;
+      el.pause();
+    }
+  }
+
+  return (
+    <div className={cn("relative h-full w-full overflow-hidden bg-[var(--ink)]", className)}>
+      <video
+        aria-label={`Video review preview from ${name}`}
+        className="h-full w-full object-cover"
+        muted
+        onEnded={handleEnded}
+        onPause={() => setIsPlaying(false)}
+        onPlay={() => setIsPlaying(true)}
+        onTimeUpdate={handleTimeUpdate}
+        playsInline
+        poster={video.poster}
+        preload="metadata"
+        ref={videoRef}
+      >
+        <source src={video.mp4} type="video/mp4" />
+        {video.webm ? <source src={video.webm} type="video/webm" /> : null}
+      </video>
+      {!hideToggle ? (
+        <button
+          aria-label={
+            isPlaying
+              ? `Pause video review preview from ${name}`
+              : `Play video review preview from ${name}`
+          }
+          aria-pressed={isPlaying}
+          className={cn(
+            "absolute z-10 grid place-items-center rounded-full border border-[rgba(184,149,86,0.55)] bg-[rgba(30,12,31,0.78)] text-[var(--cream)] shadow-md backdrop-blur-sm transition hover:scale-105 hover:bg-[var(--plum)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]",
+            compact ? "bottom-2 right-2 h-8 w-8" : "bottom-3 right-3 h-10 w-10",
+          )}
+          onClick={handleTogglePlay}
+          type="button"
+        >
+          {isPlaying ? (
+            <Pause aria-hidden="true" size={compact ? 14 : 16} />
+          ) : (
+            <Play aria-hidden="true" className="translate-x-[1px] fill-current" size={compact ? 14 : 16} />
+          )}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 function ReviewMedia({
   images,
   name,
@@ -420,45 +540,13 @@ function ReviewMedia({
 
   const visibleMedia = mediaItems.slice(0, 3);
 
-  const renderPlayBadge = (compact = false) => (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[rgba(30,12,31,.72)] text-[var(--cream)] shadow-lg ring-1 ring-white/25 backdrop-blur-sm",
-        compact ? "h-9 w-9" : "h-12 w-12",
-      )}
-    >
-      <Play className="translate-x-[1px] fill-current" size={compact ? 16 : 20} />
-    </span>
-  );
-
   if (visibleMedia.length === 1) {
     const item = visibleMedia[0];
 
     if (item.kind === "video") {
       return (
         <div className="relative mb-5 overflow-hidden rounded-[16px] border border-[rgba(58,31,61,.12)] bg-[var(--ink)]">
-          {item.poster ? (
-            <Image
-              alt={`Video review thumbnail from ${name}`}
-              className="block h-auto w-full"
-              height={0}
-              loading="lazy"
-              sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 92vw"
-              src={item.poster}
-              width={0}
-            />
-          ) : (
-            <video
-              aria-label={`Video review preview from ${name}`}
-              className="block aspect-[4/5] w-full object-cover"
-              muted
-              playsInline
-              preload="metadata"
-              src={item.mp4}
-            />
-          )}
-          {renderPlayBadge()}
+          <ReviewVideoPreview className="aspect-[4/5]" name={name} video={item} />
         </div>
       );
     }
@@ -487,7 +575,6 @@ function ReviewMedia({
     <div className="mb-5 grid grid-cols-2 overflow-hidden rounded-[16px] border border-[rgba(58,31,61,.12)]">
       {visibleMedia.map((item, index) => {
         const key = item.kind === "video" ? item.mp4 : item.src;
-        const thumbSrc = item.kind === "video" ? item.poster : item.src;
 
         return (
           <div
@@ -502,34 +589,25 @@ function ReviewMedia({
             )}
             key={`${key}-${index}`}
           >
-            {thumbSrc ? (
+            {item.kind === "video" ? (
+              <ReviewVideoPreview
+                compact
+                hideToggle={index === 2 && mediaItems.length > 3}
+                name={name}
+                video={item}
+              />
+            ) : (
               <Image
-                alt={
-                  item.kind === "video"
-                    ? `Video review thumbnail from ${name}`
-                    : `Review photo from ${name}`
-                }
+                alt={`Review photo from ${name}`}
                 className="object-cover"
                 fill
                 loading="lazy"
                 sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 92vw"
-                src={thumbSrc}
+                src={item.src}
               />
-            ) : item.kind === "video" ? (
-              <video
-                aria-label={`Video review preview from ${name}`}
-                className="h-full w-full object-cover"
-                muted
-                playsInline
-                preload="metadata"
-                src={item.mp4}
-              />
-            ) : null}
-            {item.kind === "video" && !(index === 2 && mediaItems.length > 3)
-              ? renderPlayBadge(true)
-              : null}
+            )}
             {index === 2 && mediaItems.length > 3 ? (
-              <span className="absolute inset-0 grid place-items-center bg-[rgba(30,12,31,.56)] text-sm font-semibold text-[var(--cream)]">
+              <span className="absolute inset-0 z-20 grid place-items-center bg-[rgba(30,12,31,.56)] text-sm font-semibold text-[var(--cream)]">
                 +{mediaItems.length - 3}
               </span>
             ) : null}
@@ -550,22 +628,29 @@ function ReviewCard({
   review: AnimatableProductReview;
 }) {
   return (
-    <button
+    <div
       aria-label={`Open full review from ${review.customerName}`}
       className={cn(
-        "w-full min-w-0 rounded-[18px] border border-[rgba(58,31,61,.14)] bg-[var(--card)] p-5 text-left shadow-[0_18px_44px_-34px_rgba(58,31,61,.45)] transition duration-300 hover:-translate-y-1 hover:border-[rgba(180,145,76,.5)] hover:shadow-[0_24px_48px_-32px_rgba(58,31,61,.58)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]",
+        "w-full min-w-0 cursor-pointer rounded-[18px] border border-[rgba(58,31,61,.14)] bg-[var(--card)] p-5 text-left shadow-[0_18px_44px_-34px_rgba(58,31,61,.45)] transition duration-300 hover:-translate-y-1 hover:border-[rgba(180,145,76,.5)] hover:shadow-[0_24px_48px_-32px_rgba(58,31,61,.58)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]",
         review.isNew && "animate-fade-in-up",
       )}
       onClick={() => void onOpen(review)}
       onFocus={() => onPrefetch(review)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          void onOpen(review);
+        }
+      }}
       onPointerDown={() => onPrefetch(review)}
       onPointerEnter={() => onPrefetch(review)}
+      role="button"
       style={
         review.isNew && review.staggerIndex !== undefined
           ? { animationDelay: `${review.staggerIndex * 75}ms`, animationFillMode: "both" }
           : undefined
       }
-      type="button"
+      tabIndex={0}
     >
       <ReviewMedia images={review.images} name={review.customerName} videos={review.videos} />
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
@@ -588,8 +673,8 @@ function ReviewCard({
           <span className="sm:hidden">
             {(() => {
               const parts = review.customerName.trim().split(" ");
-              return parts.length > 1 
-                ? `${parts[0]} ${parts[parts.length - 1][0]}.` 
+              return parts.length > 1
+                ? `${parts[0]} ${parts[parts.length - 1][0]}.`
                 : parts[0];
             })()}
           </span>
@@ -600,7 +685,7 @@ function ReviewCard({
           <span className="hidden sm:inline">Verified</span>
         </span>
       </div>
-    </button>
+    </div>
   );
 }
 
