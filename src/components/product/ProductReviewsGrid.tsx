@@ -11,7 +11,6 @@ import {
   ChevronLeft,
   ChevronRight,
   LoaderCircle,
-  Pause,
   PencilLine,
   Play,
   Send,
@@ -409,38 +408,45 @@ const REVIEW_CLIP_DURATION_SECONDS = 4;
 function ReviewVideoPreview({
   className,
   compact = false,
-  hideToggle = false,
+  hideBadge = false,
   name,
   video,
 }: {
   className?: string;
   compact?: boolean;
-  hideToggle?: boolean;
+  hideBadge?: boolean;
   name: string;
   video: ProductReviewVideo;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const userPausedRef = useRef(false);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const el = videoRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
+    if (!el) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      el.pause();
       return;
     }
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.muted = true;
+    void el.play().catch(() => {});
+
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!el) return;
-        if (entry.isIntersecting && !userPausedRef.current && !reducedMotion) {
+        if (entry.isIntersecting) {
           el.muted = true;
           void el.play().catch(() => {});
         } else {
           el.pause();
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.1 },
     );
 
     observer.observe(el);
@@ -452,72 +458,41 @@ function ReviewVideoPreview({
     if (!el) return;
     if (el.currentTime >= REVIEW_CLIP_DURATION_SECONDS) {
       el.currentTime = 0;
-      if (!userPausedRef.current) {
-        void el.play().catch(() => {});
-      }
-    }
-  }
-
-  function handleEnded() {
-    const el = videoRef.current;
-    if (!el || userPausedRef.current) return;
-    el.currentTime = 0;
-    void el.play().catch(() => {});
-  }
-
-  function handleTogglePlay(event: React.MouseEvent<HTMLButtonElement>) {
-    event.stopPropagation();
-    const el = videoRef.current;
-    if (!el) return;
-    if (el.paused) {
-      userPausedRef.current = false;
-      el.muted = true;
       void el.play().catch(() => {});
-    } else {
-      userPausedRef.current = true;
-      el.pause();
     }
   }
 
   return (
-    <div className={cn("relative h-full w-full overflow-hidden bg-[var(--ink)]", className)}>
+    <div className={cn("group relative h-full w-full overflow-hidden bg-[var(--ink)]", className)}>
       <video
         aria-label={`Video review preview from ${name}`}
-        className="h-full w-full object-cover"
+        autoPlay
+        className="pointer-events-none block h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+        loop
         muted
-        onEnded={handleEnded}
-        onPause={() => setIsPlaying(false)}
-        onPlay={() => setIsPlaying(true)}
         onTimeUpdate={handleTimeUpdate}
         playsInline
         poster={video.poster}
-        preload="metadata"
+        preload="auto"
         ref={videoRef}
       >
         <source src={video.mp4} type="video/mp4" />
         {video.webm ? <source src={video.webm} type="video/webm" /> : null}
       </video>
-      {!hideToggle ? (
-        <button
-          aria-label={
-            isPlaying
-              ? `Pause video review preview from ${name}`
-              : `Play video review preview from ${name}`
-          }
-          aria-pressed={isPlaying}
+      {!hideBadge ? (
+        <span
+          aria-hidden="true"
           className={cn(
-            "absolute z-10 grid place-items-center rounded-full border border-[rgba(184,149,86,0.55)] bg-[rgba(30,12,31,0.78)] text-[var(--cream)] shadow-md backdrop-blur-sm transition hover:scale-105 hover:bg-[var(--plum)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]",
-            compact ? "bottom-2 right-2 h-8 w-8" : "bottom-3 right-3 h-10 w-10",
+            "pointer-events-none absolute left-1/2 top-1/2 z-[2] grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[rgba(247,241,232,0.95)] text-[var(--plum)] shadow-[0_8px_24px_rgba(30,12,31,0.3)] ring-1 ring-[rgba(184,149,86,0.38)] backdrop-blur-sm transition duration-200 ease-out group-hover:scale-110 group-hover:bg-[var(--plum)] group-hover:text-[var(--cream)] group-hover:ring-[var(--gold)]",
+            compact ? "h-9 w-9" : "h-[52px] w-[52px]",
           )}
-          onClick={handleTogglePlay}
-          type="button"
         >
-          {isPlaying ? (
-            <Pause aria-hidden="true" size={compact ? 14 : 16} />
-          ) : (
-            <Play aria-hidden="true" className="translate-x-[1px] fill-current" size={compact ? 14 : 16} />
-          )}
-        </button>
+          <Play
+            aria-hidden="true"
+            className="translate-x-[1.5px] fill-current"
+            size={compact ? 16 : 21}
+          />
+        </span>
       ) : null}
     </div>
   );
@@ -546,7 +521,7 @@ function ReviewMedia({
     if (item.kind === "video") {
       return (
         <div className="relative mb-5 overflow-hidden rounded-[16px] border border-[rgba(58,31,61,.12)] bg-[var(--ink)]">
-          <ReviewVideoPreview className="aspect-[4/5]" name={name} video={item} />
+          <ReviewVideoPreview className="aspect-[3/4]" name={name} video={item} />
         </div>
       );
     }
@@ -592,7 +567,7 @@ function ReviewMedia({
             {item.kind === "video" ? (
               <ReviewVideoPreview
                 compact
-                hideToggle={index === 2 && mediaItems.length > 3}
+                hideBadge={index === 2 && mediaItems.length > 3}
                 name={name}
                 video={item}
               />
