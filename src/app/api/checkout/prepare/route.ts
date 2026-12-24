@@ -306,7 +306,7 @@ export async function POST(request: NextRequest) {
     ...(body.cart?.promoCodes || []),
     ...(body.cart?.manualPromoCode ? [body.cart.manualPromoCode] : []),
   ]
-    .map((c) => c.trim().toUpperCase())
+    .map((c) => c.replace(/\s+/g, "").toUpperCase())
     .filter(Boolean);
 
   if (!body.cart) {
