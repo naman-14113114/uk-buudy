@@ -4,6 +4,8 @@ import { market } from "@/lib/market";
 const routes = [
   { path: "/", lastModified: "2026-06-16" },
   { path: "/products/buudy-led-mask", lastModified: "2026-06-16" },
+  { path: "/products/buudy-shower-head", lastModified: "2026-12-24" },
+  { path: "/products/buudy-replacement-filter", lastModified: "2026-12-24" },
   { path: "/pages/best-led-face-mask-uk", lastModified: "2026-06-16" },
   { path: "/products/red-light-torch", lastModified: "2026-06-16" },
   { path: "/pages/contact-us", lastModified: "2026-06-16" },

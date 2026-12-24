@@ -241,6 +241,14 @@ const items: AccordionItem[] = [
             ) : null}
           </li>
         ))}
+        <li className="pt-1 text-right">
+          <a
+            href="/products/buudy-replacement-filter"
+            className="text-xs font-bold text-[var(--plum)] underline decoration-[var(--gold)] underline-offset-4 hover:text-[var(--gold)]"
+          >
+            Order Spare 25-Stage Replacement Filters →
+          </a>
+        </li>
       </ul>
     ),
   },

@@ -13,10 +13,16 @@ import {
   IconHelpCircle,
   IconTruck,
 } from "@tabler/icons-react";
+import Link from "next/link";
 import { ShowerHeadAddToCart } from "@/components/product/ShowerHeadAddToCart";
 import { StickyAddToCart } from "@/components/product/StickyAddToCart";
 import { showerHeadCartProduct } from "@/data/buudyShowerHead";
 import type { Product } from "@/data/products";
+import {
+  SHOWERHEAD_ONETIME_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+} from "@/lib/checkout";
 import { formatMoney } from "@/lib/money";
 
 export type ShowerHeadOfferMode = "subscribe" | "one-time";
@@ -33,8 +39,8 @@ interface ShowerHeadOfferContextValue {
 const ShowerHeadOfferContext =
   createContext<ShowerHeadOfferContextValue | null>(null);
 
-const SUBSCRIBE_PRICE_CENTS = 9900;
-const ONETIME_PRICE_CENTS = 14900;
+const SUBSCRIBE_PRICE_CENTS = 14900;
+const ONETIME_PRICE_CENTS = 19900;
 const COMPARE_AT_CENTS = 29900;
 const REFILL_PRICE_CENTS = 3500;
 const REFILL_COMPARE_CENTS = 4500;
@@ -57,13 +63,20 @@ export function ShowerHeadOfferProvider({
     const isSubscribe = offerMode === "subscribe";
     const freqLabel =
       frequency === "45" ? "45 days (2+ people)" : "90 days (1 person)";
+    const planId = isSubscribe
+      ? frequency === "45"
+        ? SHOWERHEAD_SUBSCRIBE_45_PLAN_ID
+        : SHOWERHEAD_SUBSCRIBE_90_PLAN_ID
+      : SHOWERHEAD_ONETIME_PLAN_ID;
     return {
       ...showerHeadCartProduct,
+      planId,
+      isSubscription: isSubscribe,
       priceCents: isSubscribe ? SUBSCRIBE_PRICE_CENTS : ONETIME_PRICE_CENTS,
       compareAtCents: COMPARE_AT_CENTS,
       shortDescription: isSubscribe
-        ? `Filter Subscription · ${freqLabel} — ${formatMoney(REFILL_PRICE_CENTS, showerHeadCartProduct.currency)}/delivery`
-        : "One-Time Christmas Bundle · 3 Cartridges (9 Months Supply)",
+        ? `Filter Subscription · ${freqLabel} — Includes 2 FREE Extra Filters (${formatMoney(REFILL_PRICE_CENTS, showerHeadCartProduct.currency)}/refill after)`
+        : "One-Time Bundle · Showerhead + 2 Extra Filters (3 Cartridges — 9 Months Supply)",
     };
   }, [offerMode, frequency]);
 
@@ -133,12 +146,15 @@ export function ShowerHeadBuyBox() {
 
       {showWhySubscribe && (
         <div className="mt-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 text-xs leading-relaxed text-[var(--muted)]">
-          Lock in the {subscribePrice} Christmas Showerhead offer plus{" "}
+          Lock in the {subscribePrice} Filtered Showerhead offer with{" "}
+          <strong className="font-semibold text-[var(--plum)]">
+            2 FREE Extra Filters ({formatMoney(9000, currency)} value — 3 cartridges total)
+          </strong>{" "}
+          plus{" "}
           <strong className="font-semibold text-[var(--plum)]">
             {refillPrice} replacement cartridges
           </strong>{" "}
-          delivered on your schedule. Pause, skip, or cancel anytime after 1
-          filter renewal.
+          delivered on your schedule. Pause, skip, or cancel anytime.
         </div>
       )}
 
@@ -180,7 +196,7 @@ export function ShowerHeadBuyBox() {
       {offerMode === "subscribe" ? (
         <div className="relative mt-3 rounded-2xl border-2 border-[var(--plum)] bg-[var(--card)] p-4 sm:p-5 shadow-sm">
           <span className="absolute right-4 top-4 rounded-full border border-[rgba(184,149,86,0.5)] bg-[var(--plum)] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#f3dca8]">
-            67% OFF
+            50% OFF
           </span>
 
           {/* Radio Title */}
@@ -209,14 +225,25 @@ export function ShowerHeadBuyBox() {
             </span>
           </div>
 
+          {/* Included 2 Free Filters Callout */}
+          <div className="mt-2.5 rounded-xl border border-emerald-700/20 bg-emerald-50/75 px-3 py-2 text-xs leading-snug text-emerald-950">
+            <strong className="font-bold">+ 2 FREE Extra Replacement Filters Included ({formatMoney(9000, currency)} value)</strong>
+            <span className="block mt-0.5 text-emerald-900/90">
+              Includes Showerhead (with 1 pre-installed filter) + 2 FREE extra cartridges (3 cartridges total — 9 months supply).
+            </span>
+          </div>
+
           {/* Filter Delivery Price */}
           <p className="mt-2 text-xs sm:text-sm text-[var(--plum)] font-medium">
-            Filter delivery:{" "}
+            Filter refills after:{" "}
             <strong className="font-bold text-[var(--plum)]">
               {refillPrice}
             </strong>{" "}
             <span className="line-through text-[var(--muted)]">
               {refillCompare}
+            </span>{" "}
+            <span className="text-[11.5px] font-normal text-[var(--muted)]">
+              (pause or cancel anytime)
             </span>
           </p>
 
@@ -301,7 +328,7 @@ export function ShowerHeadBuyBox() {
         <div className="mt-3 space-y-3">
           <div className="relative rounded-2xl border-2 border-[var(--plum)] bg-[var(--card)] p-4 sm:p-5 shadow-sm">
             <span className="absolute right-4 top-4 rounded-full border border-[rgba(184,149,86,0.5)] bg-[var(--plum)] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#f3dca8]">
-              50% OFF
+              33% OFF
             </span>
 
             <div className="flex items-center gap-2.5 pr-20">
@@ -312,7 +339,7 @@ export function ShowerHeadBuyBox() {
                 <span className="h-2 w-2 rounded-full bg-[var(--plum)]" />
               </span>
               <span className="font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
-                One Time Christmas Bundle
+                One Time Bundle
               </span>
             </div>
 
@@ -389,6 +416,19 @@ export function ShowerHeadBuyBox() {
           product={selectedProduct}
           ctaPriceLabel={activeCtaPrice}
         />
+      </div>
+
+      {/* Replacement Cartridge Quick Link */}
+      <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-white/80 px-3.5 py-2.5 text-xs">
+        <span className="text-[var(--muted)]">
+          Already own the Buudy Filtered Showerhead?
+        </span>
+        <Link
+          href="/products/buudy-replacement-filter"
+          className="shrink-0 font-bold text-[var(--plum)] underline decoration-[var(--gold)] underline-offset-4 hover:text-[var(--gold)]"
+        >
+          Shop Filters →
+        </Link>
       </div>
     </div>
   );

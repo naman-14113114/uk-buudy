@@ -22,7 +22,14 @@ type CheckoutPrepareBody = {
   customerEmail?: string;
   quantity?: number;
   cart?: {
-    lines: Array<{ productId: string; quantity: number; type?: string }>;
+    lines: Array<{
+      productId: string;
+      quantity: number;
+      type?: string;
+      planId?: string;
+      subtitle?: string;
+      unitPriceCents?: number;
+    }>;
     manualPromoCode?: string;
     manualPromoCodes?: string[];
     promoCodes?: string[];
@@ -51,6 +58,9 @@ const prepareSchema = z.object({
       productId: z.string().min(1).max(100),
       quantity: z.number().int().min(1).max(100),
       type: z.enum(["product", "gift"]).optional(),
+      planId: z.string().max(64).optional(),
+      subtitle: z.string().max(300).optional(),
+      unitPriceCents: z.number().int().min(0).optional(),
     })).min(1).max(100),
     manualPromoCode: z.string().max(60).optional(),
     manualPromoCodes: z.array(z.string().max(60)).max(20).optional(),

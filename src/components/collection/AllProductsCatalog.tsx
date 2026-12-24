@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ShoppingBag, Truck, ShieldCheck, RefreshCw, Clock } from "lucide-react";
+import { buudyReplacementFilter } from "@/data/buudyReplacementFilter";
 import { buudyShowerHead } from "@/data/buudyShowerHead";
 import { products, type Product } from "@/data/products";
 import { formatMoney } from "@/lib/money";
@@ -121,9 +122,19 @@ function getProductDisplayInfo(product: Product) {
   return { title, subtitle, benefit };
 }
 
-function ShowerHeadCatalogCard() {
-  const { description, hero, href, name, status } = buudyShowerHead;
-
+function EditorialCatalogCard({
+  href,
+  hero,
+  name,
+  status,
+  description,
+}: {
+  href: string;
+  hero: { src: string; alt: string };
+  name: string;
+  status: string;
+  description: string;
+}) {
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-[rgba(46,16,47,0.08)] bg-white shadow-sm transition-all duration-300 hover:border-[rgba(184,149,86,0.4)] hover:shadow-xl">
       <Link href={href} className="relative block aspect-square w-full overflow-hidden bg-white">
@@ -179,7 +190,13 @@ export function AllProductsCatalog({ includeShowerHead = false }: { includeShowe
   }, []);
 
   const counts = useMemo(() => {
-    const res = { all: catalogProducts.length + Number(includeShowerHead), devices: 0, skincare: 0, bundles: 0, digital: 0 };
+    const res = {
+      all: catalogProducts.length + (includeShowerHead ? 2 : 0),
+      devices: 0,
+      skincare: 0,
+      bundles: 0,
+      digital: 0,
+    };
     for (const p of catalogProducts) {
       const cat = getProductCategory(p);
       res[cat] = (res[cat] || 0) + 1;
@@ -213,7 +230,7 @@ export function AllProductsCatalog({ includeShowerHead = false }: { includeShowe
   }, [catalogProducts, selectedCategory, sortBy]);
 
   const showShowerHead = includeShowerHead && selectedCategory === "all";
-  const resultCount = filteredAndSortedProducts.length + Number(showShowerHead);
+  const resultCount = filteredAndSortedProducts.length + (showShowerHead ? 2 : 0);
 
   const handleAddToCart = (e: React.MouseEvent, product: Product) => {
     e.preventDefault();
@@ -427,7 +444,12 @@ export function AllProductsCatalog({ includeShowerHead = false }: { includeShowe
                   </div>
                 );
               })}
-              {showShowerHead && <ShowerHeadCatalogCard />}
+              {showShowerHead && (
+                <>
+                  <EditorialCatalogCard {...buudyShowerHead} />
+                  <EditorialCatalogCard {...buudyReplacementFilter} />
+                </>
+              )}
             </div>
           )}
         </div>

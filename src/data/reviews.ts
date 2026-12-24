@@ -84,6 +84,8 @@ const reviewCollections = {
   "the-ultimate-renewal-collection-box": renewalReviews.map(normalizeStaticReview) as ProductReview[],
   "ultimate-renewal-collection-box": renewalReviews.map(normalizeStaticReview) as ProductReview[],
   "buudy-shower-head": showerHeadReviews.map(normalizeStaticReview) as ProductReview[],
+  "buudy-replacement-filter": showerHeadReviews.map(normalizeStaticReview) as ProductReview[],
+  "replacement-filter": showerHeadReviews.map(normalizeStaticReview) as ProductReview[],
 } as const;
 
 export type ReviewProductHandle = keyof typeof reviewCollections;

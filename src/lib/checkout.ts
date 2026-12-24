@@ -7,18 +7,62 @@ export function getCheckoutUrl() {
   return process.env.NEXT_PUBLIC_CHECKOUT_URL || fallbackCheckoutUrl;
 }
 
-export type CheckoutLine = { productId: string; quantity: number; type?: string; subtitle?: string };
+export type CheckoutLine = {
+  productId: string;
+  quantity: number;
+  type?: string;
+  subtitle?: string;
+  planId?: string;
+  unitPriceCents?: number;
+};
+
+export const SHOWERHEAD_ONETIME_PLAN_ID = "plan_woiesAARodl7d";
+export const SHOWERHEAD_SUBSCRIBE_45_PLAN_ID = "plan_nEUTP2eVP3iWt";
+export const SHOWERHEAD_SUBSCRIBE_90_PLAN_ID = "plan_0gJHJ80KLWzXL";
+
+export const FILTER_ONETIME_1_PLAN_ID = "plan_yoBHvrPDhtwYe";
+export const FILTER_ONETIME_3_PLAN_ID = "plan_pZObIwZVGQK4f";
+export const FILTER_SUBSCRIBE_45_PLAN_ID = "plan_Kn5vGWxL9ErQM";
+export const FILTER_SUBSCRIBE_90_PLAN_ID = "plan_CPy1iswohfHXl";
+
+const SHOWERHEAD_PLAN_IDS = new Set([
+  SHOWERHEAD_ONETIME_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+]);
 
 export const WHOP_PRODUCT_PLANS: Record<string, string> = {
   "buudy-led-mask": "plan_IY6bXASo3Gh15",
   "buudy-7-colour-led-mask": "plan_IY6bXASo3Gh15",
-  "buudy-shower-head": "plan_woiesAARodl7d",
-  "buudy-filtered-showerhead": "plan_woiesAARodl7d",
+  "buudy-shower-head": SHOWERHEAD_ONETIME_PLAN_ID,
+  "buudy-filtered-showerhead": SHOWERHEAD_ONETIME_PLAN_ID,
+  "buudy-replacement-filter": FILTER_ONETIME_1_PLAN_ID,
+  "replacement-filter": FILTER_ONETIME_1_PLAN_ID,
   "buudy-red-torch": "plan_QnRz8CSLzBOhH",
   "buudy-ipl-device": "plan_l0AqhpIR9dKJj",
   "buudy-light-activating-hyaluronic-serum": "plan_j074lrPIrDe34",
   "buudy-hyaluronic-serum": "plan_j074lrPIrDe34",
 };
+
+const KNOWN_WHOP_PLAN_IDS = new Set<string>([
+  ...Object.values(WHOP_PRODUCT_PLANS),
+  SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+  FILTER_ONETIME_3_PLAN_ID,
+  FILTER_SUBSCRIBE_45_PLAN_ID,
+  FILTER_SUBSCRIBE_90_PLAN_ID,
+]);
+
+const SUBSCRIPTION_WHOP_PLAN_IDS = new Set<string>([
+  SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+  FILTER_SUBSCRIBE_45_PLAN_ID,
+  FILTER_SUBSCRIBE_90_PLAN_ID,
+]);
+
+export function isWhopSubscriptionPlan(planId: string | null | undefined): boolean {
+  return Boolean(planId && SUBSCRIPTION_WHOP_PLAN_IDS.has(planId));
+}
 
 const ADDON_PRODUCT_IDS = new Set([
   "buudy-package-protection",
@@ -38,6 +82,34 @@ export function resolveWhopPlanId(productId: string): string | null {
   return WHOP_PRODUCT_PLANS[canonical] ?? WHOP_PRODUCT_PLANS[productId] ?? null;
 }
 
+export function resolveWhopPlanIdForLine(line: CheckoutLine): string | null {
+  if (line.planId && KNOWN_WHOP_PLAN_IDS.has(line.planId)) {
+    return line.planId;
+  }
+
+  const canonical = resolveCheckoutProductId(line.productId);
+  const sub = (line.subtitle || "").toLowerCase();
+
+  if (canonical === "buudy-shower-head" || canonical === "buudy-filtered-showerhead") {
+    if (sub.includes("subscription")) {
+      return sub.includes("90") ? SHOWERHEAD_SUBSCRIBE_90_PLAN_ID : SHOWERHEAD_SUBSCRIBE_45_PLAN_ID;
+    }
+    return SHOWERHEAD_ONETIME_PLAN_ID;
+  }
+
+  if (canonical === "buudy-replacement-filter" || canonical === "replacement-filter") {
+    if (sub.includes("subscription")) {
+      return sub.includes("90") ? FILTER_SUBSCRIBE_90_PLAN_ID : FILTER_SUBSCRIBE_45_PLAN_ID;
+    }
+    if (sub.includes("3-pack") || sub.includes("3 pack") || line.unitPriceCents === 9900) {
+      return FILTER_ONETIME_3_PLAN_ID;
+    }
+    return FILTER_ONETIME_1_PLAN_ID;
+  }
+
+  return resolveWhopPlanId(line.productId);
+}
+
 export function resolveWhopPromoCode(
   codes: readonly string[],
   planIds: readonly string[],
@@ -46,11 +118,12 @@ export function resolveWhopPromoCode(
   if (!normalized.length) return "";
 
   const has = (code: string) => normalized.includes(code);
-  const hasShowerHead = planIds.includes("plan_woiesAARodl7d");
+  const hasShowerHead = planIds.some((id) => SHOWERHEAD_PLAN_IDS.has(id));
   const hasHighValueProduct = planIds.some((id) =>
     id === "plan_IY6bXASo3Gh15" ||
-    id === "plan_woiesAARodl7d" ||
-    id === "plan_l0AqhpIR9dKJj",
+    SHOWERHEAD_PLAN_IDS.has(id) ||
+    id === "plan_l0AqhpIR9dKJj" ||
+    id === FILTER_ONETIME_3_PLAN_ID,
   );
 
   if (has("EX64FY32Z556") && hasHighValueProduct) return "EX64FY32Z556";
@@ -97,9 +170,12 @@ export function buildWhopCheckoutUrlForLines(
   const mergedByPlan = new Map<string, number>();
   for (const line of purchasable) {
     if (!Number.isInteger(line.quantity) || line.quantity < 1) return null;
-    const planId = resolveWhopPlanId(line.productId);
+    const planId = resolveWhopPlanIdForLine(line);
     if (!planId) return null;
-    const nextQty = (mergedByPlan.get(planId) ?? 0) + line.quantity;
+    const lineQuantity = isWhopSubscriptionPlan(planId) ? 1 : line.quantity;
+    const nextQty = isWhopSubscriptionPlan(planId)
+      ? 1
+      : (mergedByPlan.get(planId) ?? 0) + lineQuantity;
     if (nextQty > 100) return null;
     mergedByPlan.set(planId, nextQty);
   }
@@ -127,15 +203,24 @@ export function buildWhopCheckoutUrlForLines(
     checkout.searchParams.set("promoCode", promoToSend);
   }
 
-  const showerHeadLine = purchasable.find(
-    (line) => resolveWhopPlanId(line.productId) === "plan_woiesAARodl7d",
-  );
+  const showerHeadLine = purchasable.find((line) => {
+    const pid = resolveWhopPlanIdForLine(line);
+    return Boolean(pid && SHOWERHEAD_PLAN_IDS.has(pid));
+  });
   if (showerHeadLine?.subtitle) {
     const sub = showerHeadLine.subtitle.toLowerCase();
-    if (sub.includes("subscription")) {
+    const resolvedId = resolveWhopPlanIdForLine(showerHeadLine);
+    if (
+      resolvedId === SHOWERHEAD_SUBSCRIBE_45_PLAN_ID ||
+      resolvedId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID ||
+      sub.includes("subscription")
+    ) {
       checkout.searchParams.set("offer", "subscribe");
-      checkout.searchParams.set("frequency", sub.includes("90") ? "90d" : "45d");
-    } else if (sub.includes("one-time")) {
+      checkout.searchParams.set(
+        "frequency",
+        resolvedId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID || sub.includes("90") ? "90d" : "45d",
+      );
+    } else if (sub.includes("one-time") || resolvedId === SHOWERHEAD_ONETIME_PLAN_ID) {
       checkout.searchParams.set("offer", "one-time");
     }
   }

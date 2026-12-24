@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import type { CartLine } from "@/lib/cart";
+import { isSubscriptionCartLine } from "@/lib/cart";
 import { formatMoney } from "@/lib/money";
 import { useCart } from "./CartProvider";
 
@@ -118,6 +119,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
       line.slug === "buudy-led-mask" ||
       line.title.toLowerCase().includes("mask"));
 
+  const isSubscription = isSubscriptionCartLine(line);
   const itemHref = isTorch
     ? "/products/red-light-torch"
     : isEbook
@@ -126,6 +128,8 @@ export function CartLineItem({ line }: { line: CartLine }) {
     ? "/pages/premium-travel-box"
     : line.type === "product" && line.slug
     ? `/products/${line.slug}`
+    : line.type === "product" && line.productId
+    ? `/products/${line.productId}`
     : undefined;
 
   return (
@@ -211,8 +215,10 @@ export function CartLineItem({ line }: { line: CartLine }) {
               </span>
               <button
                 aria-label="Increase quantity"
-                className="grid h-9 w-9 place-items-center"
+                className="grid h-9 w-9 place-items-center disabled:opacity-35 disabled:cursor-not-allowed"
                 data-testid={`quantity-increase-${line.productId}`}
+                disabled={isSubscription}
+                title={isSubscription ? "Subscriptions are limited to 1 per order" : undefined}
                 onClick={() => setQuantity(line.productId, line.quantity + 1)}
                 type="button"
               >
@@ -221,6 +227,11 @@ export function CartLineItem({ line }: { line: CartLine }) {
             </div>
           )}
         </div>
+        {isSubscription ? (
+          <p className="mt-1 text-[11px] font-medium text-[var(--gold)]">
+            Recurring filter plan · 1 per order (click − to remove)
+          </p>
+        ) : null}
 
         {isMask ? <IncludedInTheBox items={MASK_INCLUDED_ITEMS} /> : null}
       </div>

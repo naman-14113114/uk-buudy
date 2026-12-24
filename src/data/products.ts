@@ -15,6 +15,10 @@ import {
   type Wavelength,
 } from "./productSections";
 
+import {
+  REPLACEMENT_FILTER_ID,
+  replacementFilterCartProduct,
+} from "./buudyReplacementFilter";
 import { SHOWER_HEAD_ID, showerHeadCartProduct } from "./buudyShowerHead";
 
 export { standardMaskFaqs, buudyLedMaskFaqs };
@@ -43,6 +47,8 @@ export type Product = {
   id: string;
   sku: string;
   slug: string;
+  planId?: string;
+  isSubscription?: boolean;
   template: "mask" | "torch" | "ipl" | "minimal" | "serum" | "cleanser";
   name: string;
   heroTitle: string;
@@ -2659,6 +2665,8 @@ export const productsById = Object.fromEntries(
 ) as Record<string, Product>;
 
 export function getProductBySlug(slug: string) {
+  if (slug === REPLACEMENT_FILTER_ID || slug === "replacement-filter") return replacementFilterCartProduct;
+  if (slug === SHOWER_HEAD_ID || slug === "buudy-filtered-showerhead") return showerHeadCartProduct;
   if (slug === "buudy-gift-card" || slug === "gift-card" || slug === "buudygiftcard") return buudyGiftCard;
   if (slug === "buudy-package-protection" || slug === "package-protection" || slug === "buudypackageprotection") return buudyPackageProtection;
   if (slug === "skincare-ebook" || slug === "buudy-skincare-ebook") return buudySkincareEbook;
@@ -2774,6 +2782,7 @@ export function getProductBySlug(slug: string) {
 }
 
 export function getProductById(id: string) {
+  if (id === REPLACEMENT_FILTER_ID) return replacementFilterCartProduct;
   // Cart-only offer. Storefront discovery is controlled by the UK collections page.
   return id === SHOWER_HEAD_ID ? showerHeadCartProduct : productsById[id];
 }

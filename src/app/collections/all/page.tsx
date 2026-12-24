@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AllProductsCatalog } from "@/components/collection/AllProductsCatalog";
+import { buudyReplacementFilter } from "@/data/buudyReplacementFilter";
 import { buudyShowerHead } from "@/data/buudyShowerHead";
 import { products } from "@/data/products";
 
@@ -42,6 +43,7 @@ export default function CollectionsAllPage() {
       itemListElement: [
         ...products.filter((p) => !EXCLUDED_SCHEMA_IDS.has(p.id)),
         buudyShowerHead,
+        buudyReplacementFilter,
       ]
         .map((p, index) => ({
           "@type": "ListItem",

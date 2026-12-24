@@ -1,5 +1,15 @@
 import { getProductById, getProductBySlug, type Product } from "@/data/products";
 import { showerHeadCartProduct } from "@/data/buudyShowerHead";
+import {
+  FILTER_ONETIME_1_PLAN_ID,
+  FILTER_ONETIME_3_PLAN_ID,
+  FILTER_SUBSCRIBE_45_PLAN_ID,
+  FILTER_SUBSCRIBE_90_PLAN_ID,
+  isWhopSubscriptionPlan,
+  SHOWERHEAD_ONETIME_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+} from "@/lib/checkout";
 
 export type CartLineType = "product" | "gift";
 
@@ -7,6 +17,8 @@ export type CartLine = {
   id: string;
   productId: string;
   slug?: string;
+  planId?: string;
+  isSubscription?: boolean;
   type: CartLineType;
   title: string;
   subtitle?: string;
@@ -16,6 +28,16 @@ export type CartLine = {
   quantity: number;
   locked?: boolean;
 };
+
+export function isSubscriptionCartLine(
+  line: Pick<CartLine, "planId" | "subtitle" | "isSubscription">,
+): boolean {
+  return Boolean(
+    line.isSubscription ||
+      isWhopSubscriptionPlan(line.planId) ||
+      line.subtitle?.toLowerCase().includes("subscription"),
+  );
+}
 
 export type CartState = {
   lines: CartLine[];
@@ -259,7 +281,13 @@ export function getProtocolCartDetails(product: Product, quantity: number) {
 }
 
 export function buildProductCartLines(product: Product, quantity = 1): CartLine[] {
-  const normalizedQuantity = Math.max(quantity, 0);
+  const isSubscription = Boolean(
+    product.isSubscription ||
+      isWhopSubscriptionPlan(product.planId) ||
+      product.shortDescription.toLowerCase().includes("subscription"),
+  );
+  const rawQuantity = Math.max(quantity, 0);
+  const normalizedQuantity = isSubscription && rawQuantity > 0 ? 1 : rawQuantity;
 
   if (normalizedQuantity <= 0) {
     return [];
@@ -283,6 +311,8 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
     id: product.id,
     productId: product.id,
     slug: product.slug,
+    planId: product.planId,
+    isSubscription,
     type: "product",
     title: product.name,
     subtitle,
@@ -330,15 +360,104 @@ function findProductForLine(line: CartLine) {
 }
 
 export function resolveProductVariantForLine(product: Product, line?: CartLine): Product {
-  if (product.id !== "buudy-shower-head" || !line) {
+  if (!line) {
     return product;
   }
-  const validPrice = line.unitPriceCents === 9900 || line.unitPriceCents === 14900;
-  return {
-    ...product,
-    priceCents: validPrice ? line.unitPriceCents : product.priceCents,
-    shortDescription: line.subtitle || product.shortDescription,
-  };
+
+  if (product.id === "buudy-shower-head") {
+    const sub = (line.subtitle || "").toLowerCase();
+    const inferredSub =
+      line.isSubscription ||
+      line.planId === SHOWERHEAD_SUBSCRIBE_45_PLAN_ID ||
+      line.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID ||
+      sub.includes("subscription") ||
+      line.unitPriceCents === 9900;
+
+    if (inferredSub) {
+      const is90 = line.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID || sub.includes("90");
+      return {
+        ...product,
+        planId: is90 ? SHOWERHEAD_SUBSCRIBE_90_PLAN_ID : SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+        isSubscription: true,
+        priceCents: 14900,
+        compareAtCents: 29900,
+        shortDescription:
+          line.subtitle && !line.subtitle.includes("£35.00/delivery")
+            ? line.subtitle
+            : `Filter Subscription · ${is90 ? "90 days (1 person)" : "45 days (2+ people)"} — Includes 2 FREE Extra Filters (£35.00/refill after)`,
+      };
+    }
+
+    return {
+      ...product,
+      planId: SHOWERHEAD_ONETIME_PLAN_ID,
+      isSubscription: false,
+      priceCents: 19900,
+      compareAtCents: 29900,
+      shortDescription:
+        line.subtitle ||
+        "One-Time Bundle · Showerhead + 2 Extra Filters (3 Cartridges — 9 Months Supply)",
+    };
+  }
+
+  if (product.id === "buudy-replacement-filter") {
+    const sub = (line.subtitle || "").toLowerCase();
+    if (
+      line.isSubscription ||
+      line.planId === FILTER_SUBSCRIBE_45_PLAN_ID ||
+      line.planId === FILTER_SUBSCRIBE_90_PLAN_ID ||
+      sub.includes("subscription")
+    ) {
+      const is90 = line.planId === FILTER_SUBSCRIBE_90_PLAN_ID || sub.includes("90");
+      return {
+        ...product,
+        planId: is90 ? FILTER_SUBSCRIBE_90_PLAN_ID : FILTER_SUBSCRIBE_45_PLAN_ID,
+        isSubscription: true,
+        priceCents: 3500,
+        compareAtCents: 4500,
+        cartImage: "/images/products/buudy-replacement-filter/04-filter-angle.webp",
+        stickyCartImage: "/images/products/buudy-replacement-filter/04-filter-angle.webp",
+        shortDescription:
+          line.subtitle ||
+          `Filter Subscription · Delivered every ${is90 ? "90 days (1 person)" : "45 days (2+ people)"}`,
+      };
+    }
+
+    if (
+      line.planId === FILTER_ONETIME_3_PLAN_ID ||
+      line.unitPriceCents === 9900 ||
+      sub.includes("3-pack") ||
+      sub.includes("3 pack")
+    ) {
+      return {
+        ...product,
+        planId: FILTER_ONETIME_3_PLAN_ID,
+        isSubscription: false,
+        priceCents: 9900,
+        compareAtCents: 13500,
+        cartImage: "/images/products/buudy-replacement-filter/05-filter-3pack-bundle.webp",
+        stickyCartImage: "/images/products/buudy-replacement-filter/05-filter-3pack-bundle.webp",
+        shortDescription:
+          line.subtitle ||
+          "3-Pack Replacement Cartridges (9 Months Supply) — One-Time Bundle",
+      };
+    }
+
+    return {
+      ...product,
+      planId: FILTER_ONETIME_1_PLAN_ID,
+      isSubscription: false,
+      priceCents: 4500,
+      compareAtCents: 4500,
+      cartImage: "/images/products/buudy-replacement-filter/04-filter-angle.webp",
+      stickyCartImage: "/images/products/buudy-replacement-filter/04-filter-angle.webp",
+      shortDescription:
+        line.subtitle ||
+        "Single 25-Stage Replacement Cartridge (3 Months / 10,000 Gal) — One-Time",
+    };
+  }
+
+  return product;
 }
 
 export function normalizeCartLines(lines: CartLine[]) {
@@ -378,14 +497,20 @@ export function ensureProductInCart(
     if (existing && existing.quantity === requestedQuantity) return state;
     return { ...state, lines: upsertProductCartLines(state.lines, product, requestedQuantity) };
   }
-  if (product.id === "buudy-shower-head" && existing) {
+  if ((product.id === "buudy-shower-head" || product.id === "buudy-replacement-filter") && existing) {
     const sameOffer =
+      existing.planId === product.planId &&
       existing.unitPriceCents === product.priceCents &&
       existing.subtitle === product.shortDescription;
     if (sameOffer && existing.quantity >= requestedQuantity) return state;
+    const targetQty = product.isSubscription
+      ? 1
+      : sameOffer
+        ? Math.max(existing.quantity, requestedQuantity)
+        : requestedQuantity;
     return {
       ...state,
-      lines: upsertProductCartLines(state.lines, product, Math.max(existing.quantity, requestedQuantity)),
+      lines: upsertProductCartLines(state.lines, product, targetQty),
     };
   }
   if (existing && existing.quantity >= requestedQuantity) return state;
@@ -461,13 +586,21 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
       return {
         ...line,
         title: line.productId === "buudy-led-mask" ? "Buudy LED Mask" : line.title,
-        subtitle: (isProtocol || line.productId === "buudy-shower-head") && line.subtitle ? line.subtitle : (prod?.shortDescription ?? line.subtitle),
+        subtitle:
+          (isProtocol ||
+            line.productId === "buudy-shower-head" ||
+            line.productId === "buudy-replacement-filter") &&
+          line.subtitle
+            ? line.subtitle
+            : (prod?.shortDescription ?? line.subtitle),
         image:
           line.productId === "buudy-led-mask"
             ? (getProductById("buudy-led-mask")?.cartImage ?? line.image)
             : line.productId === "buudy-shower-head"
               ? showerHeadCartProduct.cartImage
-              : (prod?.stickyCartImage ?? line.image),
+              : line.productId === "buudy-replacement-filter"
+                ? line.image
+                : (prod?.stickyCartImage ?? line.image),
       };
     }
     if (
