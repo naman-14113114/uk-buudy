@@ -63,7 +63,7 @@ export function ShowerHeadOfferProvider({
       compareAtCents: COMPARE_AT_CENTS,
       shortDescription: isSubscribe
         ? `Filter Subscription · ${freqLabel} — ${formatMoney(REFILL_PRICE_CENTS, showerHeadCartProduct.currency)}/delivery`
-        : "One-Time Holiday Bundle · 3 Cartridges (9 Months Supply)",
+        : "One-Time Christmas Bundle · 3 Cartridges (9 Months Supply)",
     };
   }, [offerMode, frequency]);
 
@@ -133,7 +133,7 @@ export function ShowerHeadBuyBox() {
 
       {showWhySubscribe && (
         <div className="mt-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 text-xs leading-relaxed text-[var(--muted)]">
-          Lock in the {subscribePrice} Holiday Showerhead offer plus{" "}
+          Lock in the {subscribePrice} Christmas Showerhead offer plus{" "}
           <strong className="font-semibold text-[var(--plum)]">
             {refillPrice} replacement cartridges
           </strong>{" "}
@@ -312,7 +312,7 @@ export function ShowerHeadBuyBox() {
                 <span className="h-2 w-2 rounded-full bg-[var(--plum)]" />
               </span>
               <span className="font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
-                One Time Holiday Bundle
+                One Time Christmas Bundle
               </span>
             </div>
 

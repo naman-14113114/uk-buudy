@@ -53,7 +53,7 @@ export const buudyShowerHead = {
   slug,
   href: `/products/${slug}`,
   name: "Buudy Filtered Showerhead",
-  status: "Holiday Sale bundle",
+  status: "Christmas Sale bundle",
   priceCents: 14900,
   compareAtCents: 29900,
   rating: 4.9,
