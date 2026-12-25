@@ -305,7 +305,7 @@ export function ShowerHeadBuyBox() {
               {LOYALTY_REWARDS.map(({ step, benefit, icon: Icon }) => (
                 <div
                   key={step}
-                  className="flex flex-col items-center rounded-xl border border-dashed border-[rgba(184,149,86,0.55)] bg-white/80 px-2 py-2.5 text-center"
+                  className="flex flex-col items-center rounded-xl border border-dashed border-[rgba(184,149,86,0.55)] bg-white/80 px-2 py-1.5 text-center"
                 >
                   <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--gold)]">
                     {step}
@@ -389,7 +389,7 @@ export function ShowerHeadBuyBox() {
       )}
 
       {/* Charged Today Summary Row */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-[var(--muted)]">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-[var(--muted)]">
         <span>
           Charged today:{" "}
           <strong className="font-bold text-[var(--plum)]">
@@ -411,12 +411,16 @@ export function ShowerHeadBuyBox() {
       </div>
 
       {/* Countdown Bar + Add to Cart CTA */}
-      <div className="mt-3">
+      <div className="mt-2">
         <ShowerHeadAddToCart
           product={selectedProduct}
           ctaPriceLabel={activeCtaPrice}
         />
       </div>
+
+      <p className="mt-2 text-center text-[11.5px] text-[var(--muted)]">
+        Universal UK ½&quot; BSP fit · Works with combi &amp; standard showers · 2-min tool-free install
+      </p>
 
       {/* Replacement Cartridge Quick Link */}
       <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-white/80 px-3.5 py-2.5 text-xs">

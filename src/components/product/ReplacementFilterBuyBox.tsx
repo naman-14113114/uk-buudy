@@ -185,7 +185,7 @@ export function ReplacementFilterBuyBox() {
         <div className="mt-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 text-xs leading-relaxed text-[var(--muted)]">
           Each 25-stage cartridge is rated for{" "}
           <strong className="font-semibold text-[var(--plum)]">
-            10,000 gallons (~90 days for 1 person, ~45 days for 2+ people)
+            ~37,850 litres (~90 days for 1 person, ~45 days for 2+ people)
           </strong>
           . Once KDF-55, Vitamin C, and calcium sulfite reach saturation,
           chlorine and heavy-metal reduction drops off — swapping on schedule
@@ -407,7 +407,7 @@ export function ReplacementFilterBuyBox() {
               </span>
             </div>
             <p className="mt-1.5 pl-6 text-xs text-[var(--muted)]">
-              Single 25-stage replacement cartridge (10,000 gallons). No subscription.
+              Single 25-stage replacement cartridge (~37,850 litres). No subscription.
             </p>
           </button>
 

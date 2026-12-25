@@ -77,11 +77,11 @@ export function CartPageContent({
           <ShoppingBag className="mx-auto text-[var(--gold)]" size={42} />
           <h1 className="buudy-heading mt-5">Your cart is empty.</h1>
           <p className="buudy-copy mx-auto mt-5 max-w-lg">
-            Add the Buudy LED Mask or Buudy LED Torch to unlock current offers and
-            free shipping.
+            Explore the Buudy LED Mask, Filtered Showerhead, or Replacement
+            Filters to unlock current offers and free UK shipping.
           </p>
           <Button asChild className="mt-8">
-            <Link href="/">Shop Buudy</Link>
+            <Link href="/collections/all">Shop Buudy</Link>
           </Button>
         </div>
       </section>

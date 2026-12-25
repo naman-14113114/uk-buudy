@@ -113,7 +113,7 @@ export function ShowerHeadWaterProblemSection() {
           <div>
             <p className="text-sm sm:text-base font-medium leading-relaxed text-[var(--plum)]">
               Millions of homes rely on old plumbing lined with rust, scale, and
-              bacteria buildup, risking health damages with every wash
+              bacteria buildup, affecting skin and hair health with every wash
             </p>
 
             <ul className="mt-6 space-y-5 border-t border-[var(--border)] pt-6">

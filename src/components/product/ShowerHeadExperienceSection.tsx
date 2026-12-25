@@ -69,10 +69,12 @@ export function ShowerHeadExperienceSection() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {EXPERIENCE_CARDS.map(({ image, alt, title, copy }) => (
+          {EXPERIENCE_CARDS.map(({ image, alt, title, copy }, idx) => (
             <article
               key={title}
-              className="rounded-[24px] overflow-hidden border border-[var(--border)] bg-[var(--card)] shadow-sm transition-transform hover:-translate-y-1 duration-200 flex flex-col"
+              className={`rounded-[24px] overflow-hidden border border-[var(--border)] bg-[var(--card)] shadow-sm transition-transform hover:-translate-y-1 duration-200 flex flex-col ${
+                idx === 2 ? "sm:col-span-2 lg:col-span-1" : ""
+              }`}
             >
               <div className="relative aspect-square w-full overflow-hidden bg-[var(--cream)]">
                 <Image

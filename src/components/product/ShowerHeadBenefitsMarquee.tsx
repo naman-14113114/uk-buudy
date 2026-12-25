@@ -1,7 +1,7 @@
 const MARQUEE_BENEFITS = [
   "Smooth Skin",
   "Less Acne",
-  "Few Flares Up",
+  "Fewer Flare-Ups",
   "Less Tangled Hair",
   "Softer Hair",
 ] as const;

@@ -174,7 +174,7 @@ const faqs = [
   {
     question: "How often should I replace my white filter cartridge?",
     answer:
-      "Every 90 days (roughly 10,000 gallons) for a single-person household, or every 45 days for households with 2 or more people showering daily. Our Subscribe & Save plan ships fresh filters automatically at £35/delivery so you never miss a swap.",
+      "Every 90 days (roughly 37,850 litres) for a single-person household, or every 45 days for households with 2 or more people showering daily. Our Subscribe & Save plan ships fresh filters automatically at £35/delivery so you never miss a swap.",
   },
   {
     question: "Will replacing the filter lower my shower pressure?",

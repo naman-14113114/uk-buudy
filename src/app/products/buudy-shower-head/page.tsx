@@ -148,7 +148,7 @@ const faqs = [
   {
     question: "How often do I replace the filter cartridge?",
     answer:
-      "Every 90 days, or about 10,000 gallons — sooner if your household showers multiple times a day. The Christmas Sale bundle includes 3 total cartridges (9 months of pure filtered water). Swapping a cartridge takes about 30 seconds: simply twist open the housing, pop in the fresh cartridge, and hand-tighten.",
+      "Every 90 days (roughly 37,850 litres) — sooner if your household showers multiple times a day. The Christmas Sale bundle includes 3 total cartridges (9 months of pure filtered water). Swapping a cartridge takes about 30 seconds: simply twist open the housing, pop in the fresh cartridge, and hand-tighten.",
   },
   {
     question: "Is it safe for color-treated or keratin-treated hair?",
@@ -228,7 +228,7 @@ export default function BuudyShowerHeadPage() {
             </a>
 
             {/* 25-Stage Filtration Narrative Paragraph */}
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
               25-stage filtration with a Vitamin C + Alkaline Ion core removes
               the chlorine and heavy metals that dry out your scalp and weaken
               every strand — so your daily rinse works with your routine, not
@@ -236,7 +236,7 @@ export default function BuudyShowerHeadPage() {
             </p>
 
             {/* Benefit-Driven Feature Bullets (Kiierr style in Buudy theme) */}
-            <ul className="mt-4 mb-5 flex flex-col gap-2.5 pl-0.5">
+            <ul className="mt-2.5 mb-3 flex flex-col gap-1.5 pl-0.5">
               {[
                 {
                   text: "Reduces chlorine, rust and heavy metals in every rinse",
@@ -469,7 +469,7 @@ export default function BuudyShowerHeadPage() {
               <em className="buudy-italic">rinsing their scalp in pool water.</em>
             </h2>
             <p className="buudy-copy mt-4 text-sm sm:text-base leading-relaxed">
-              Municipal water carries roughly the same chlorine as a swimming pool, plus rust, copper,
+              UK tap water carries roughly the same chlorine as a swimming pool, plus rust, copper,
               and dissolved minerals. Hot water opens the hair cuticle and skin pores, and all of it goes straight in.
             </p>
 

@@ -5,6 +5,8 @@ export const footerMenus = [
       { label: "Home", href: "/" },
       { label: "LED Face Mask", href: "/products/buudy-led-mask" },
       { label: "Best LED Mask UK Guide", href: "/pages/best-led-face-mask-uk" },
+      { label: "Filtered Showerhead", href: "/products/buudy-shower-head" },
+      { label: "Replacement Filters", href: "/products/buudy-replacement-filter" },
       { label: "Buudy LED Torch", href: "/products/red-light-torch" },
       { label: "Skincare E-Book", href: "/products/skincare-ebook" },
       { label: "Buudy Gift Card", href: "/products/buudy-gift-card" },

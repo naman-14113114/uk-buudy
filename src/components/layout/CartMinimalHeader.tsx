@@ -22,7 +22,7 @@ export function CartMinimalHeader() {
             height={74}
             priority
             sizes="(min-width: 640px) 160px, 132px"
-            src="/media/products/buudy-led-mask/images/ChatGPT Image May 31, 2026, 12_10_21 AM.png"
+            src="/media/products/buudy-led-mask/images/ChatGPT%20Image%20May%2031%2C%202026%2C%2012_10_21%20AM.png"
             width={220}
           />
         </Link>

@@ -78,11 +78,11 @@ export function CartDrawer() {
                 Your bag is waiting.
               </p>
               <p className="buudy-copy mt-3 max-w-xs text-sm">
-                Add the Buudy LED Mask or Buudy LED Torch to unlock current offers
-                and free shipping.
+                Explore the Buudy LED Mask, Filtered Showerhead, or Replacement
+                Filters to unlock current offers and free UK shipping.
               </p>
               <Button asChild className="mt-6" onClick={closeCart}>
-                <Link href="/">Shop Buudy</Link>
+                <Link href="/collections/all">Shop Buudy</Link>
               </Button>
             </div>
           )}

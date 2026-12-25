@@ -78,7 +78,7 @@ export const replacementFilterCartProduct: Product = {
   gifts: [],
   specs: [
     { label: "Filtration core", value: "25-Stage KDF-55, Calcium Sulfite, Vitamin C & Carbon" },
-    { label: "Filter capacity", value: "10,000 gallons (~90 days for 1 person / 45 days for 2+)" },
+    { label: "Filter capacity", value: "~37,850 litres (~90 days for 1 person / 45 days for 2+)" },
     { label: "Cartridge shell", value: "Unbranded smooth matte white BPA-free housing" },
     { label: "Swap time", value: "Under 30 seconds — twist open & drop in, zero tools" },
   ],

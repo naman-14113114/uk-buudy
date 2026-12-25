@@ -94,7 +94,7 @@ const specRows = [
   },
   {
     label: "Cartridge lifespan",
-    value: "~90 days / 10,000 gallons per filter",
+    value: "~90 days / ~37,850 litres per filter",
     icon: IconClock,
   },
   {

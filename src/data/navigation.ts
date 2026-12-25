@@ -1,5 +1,6 @@
 export const primaryNavigation = [
   { label: "LED Face Mask", href: "/products/buudy-led-mask" },
+  { label: "Showerhead", href: "/products/buudy-shower-head" },
   { label: "Buudy LED Torch", href: "/products/red-light-torch" },
   { label: "Skincare Quiz", href: "/pages/skincare-quiz" },
 ];
