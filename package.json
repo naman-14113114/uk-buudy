@@ -6,7 +6,7 @@
     "dev": "next dev --webpack",
     "normalize:reviews": "node scripts/normalize-reviews.mjs",
     "update:reviews": "node scripts/update-review-dates.mjs",
-    "build": "next build",
+    "build": "next build --webpack",
     "sync:assets": "node scripts/sync-product-assets.mjs",
     "start": "next start",
     "lint": "eslint"
