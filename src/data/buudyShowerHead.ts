@@ -84,7 +84,16 @@ export const showerHeadCartProduct: Product = {
   promoCode: "",
   promoLabel: "",
   cartImage: gallery[0].src,
-  gifts: [],
+  gifts: [
+    {
+      id: "buudy-replacement-filter-bonus",
+      label: "Free Gift",
+      name: "Buudy 25-Stage Replacement Filter",
+      valueCents: 4500,
+      image: "/images/products/buudy-replacement-filter/04-filter-angle.webp",
+      href: "/products/buudy-replacement-filter",
+    },
+  ],
   specs: [],
   included: [
     { quantity: "1", label: "Buudy Filtered Showerhead (polished chrome, 152 mm face)" },

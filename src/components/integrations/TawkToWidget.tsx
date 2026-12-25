@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { runAfterEngagement } from "@/lib/loadOnEngagement";
 
 const tawkToScript = `
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -72,25 +71,28 @@ const tawkToPositionScript = `
 `;
 
 export function TawkToWidget() {
-  useEffect(
-    () =>
-      runAfterEngagement(() => {
-        if (!document.querySelector("script[data-buudy-tawk-position='true']")) {
-          const positionScript = document.createElement("script");
-          positionScript.dataset.buudyTawkPosition = "true";
-          positionScript.textContent = tawkToPositionScript;
-          document.head.appendChild(positionScript);
-        }
+  useEffect(() => {
+    // Load Tawk immediately so every visitor appears in the live app (even before scroll/click),
+    // matching buudy.com's live behavior.
+    const load = () => {
+      if (!document.querySelector("script[data-buudy-tawk-position='true']")) {
+        const positionScript = document.createElement("script");
+        positionScript.dataset.buudyTawkPosition = "true";
+        positionScript.textContent = tawkToPositionScript;
+        document.head.appendChild(positionScript);
+      }
 
-        if (!document.querySelector("script[data-buudy-tawk='true']")) {
-          const widgetScript = document.createElement("script");
-          widgetScript.dataset.buudyTawk = "true";
-          widgetScript.textContent = tawkToScript;
-          document.head.appendChild(widgetScript);
-        }
-      }),
-    [],
-  );
+      if (!document.querySelector("script[data-buudy-tawk='true']")) {
+        const widgetScript = document.createElement("script");
+        widgetScript.dataset.buudyTawk = "true";
+        widgetScript.textContent = tawkToScript;
+        document.head.appendChild(widgetScript);
+      }
+    };
+
+    const timer = window.setTimeout(load, 800);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return null;
 }

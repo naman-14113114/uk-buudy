@@ -327,10 +327,19 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
     const isEbook = gift.id === "skincare-ebook";
     const isTravelBox = gift.id === "premium-travel-box";
     const isTorch = gift.id === "buudy-led-torch" || gift.id.includes("torch");
+    const isFilterBonus = gift.id === "buudy-replacement-filter-bonus";
     return {
       id: `${product.id}:${gift.id}`,
       productId: product.id,
-      slug: isEbook ? "skincare-ebook" : isTravelBox ? "premium-travel-box" : isTorch ? "red-light-torch" : product.slug,
+      slug: isEbook
+        ? "skincare-ebook"
+        : isTravelBox
+        ? "premium-travel-box"
+        : isTorch
+        ? "red-light-torch"
+        : isFilterBonus
+        ? "buudy-replacement-filter"
+        : product.slug,
       type: "gift",
       title: isTravelBox ? "Premium Travel Case" : gift.name,
       subtitle: isEbook
@@ -339,12 +348,14 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
         ? "Luxury protective hard travel case"
         : isTorch
         ? "Targeted red and near-infrared light therapy device"
+        : isFilterBonus
+        ? "Included FREE with your Filtered Showerhead (3 filters total — 9 months supply)"
         : `${product.name} free gift unlocked`,
       image: gift.image,
       unitPriceCents: 0,
       compareAtCents:
         gift.valueCents > 0 ? gift.valueCents : undefined,
-      quantity: normalizedQuantity,
+      quantity: isFilterBonus ? normalizedQuantity * 2 : normalizedQuantity,
       locked: true,
     };
   });
@@ -454,7 +465,7 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
       stickyCartImage: "/images/products/buudy-replacement-filter/04-filter-angle.webp",
       shortDescription:
         line.subtitle ||
-        "Single 25-Stage Replacement Cartridge (3 Months / 10,000 Gal) — One-Time",
+        "Single 25-Stage Replacement Cartridge (3 Months / ~37,850 L) — One-Time",
     };
   }
 
@@ -654,6 +665,7 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
 
   const lineOrder = (line: CartLine) => {
     if (line.type === "product") return 0;
+    if (line.id.includes("buudy-replacement-filter-bonus")) return 1;
     if (line.id.includes("buudy-led-torch") || line.title.toLowerCase().includes("torch")) return 1;
     if (line.id.includes("premium-travel-box") || line.title.toLowerCase().includes("travel")) return 2;
     if (line.id.includes("skincare-ebook") || line.title.toLowerCase().includes("ebook") || line.title.toLowerCase().includes("e-book")) return 3;

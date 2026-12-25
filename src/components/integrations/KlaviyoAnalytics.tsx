@@ -109,12 +109,21 @@ function toAbsoluteUrl(url: string) {
   return new URL(url, window.location.origin).href;
 }
 
+function getProductCategories(product: Pick<Product, "id" | "slug" | "template"> | undefined): string[] {
+  const idOrSlug = `${product?.id || ""} ${product?.slug || ""}`.toLowerCase();
+  if (idOrSlug.includes("replacement-filter")) return ["Water Filtration", "Replacement Filters"];
+  if (idOrSlug.includes("shower-head") || idOrSlug.includes("showerhead")) return ["Water Filtration", "Filtered Showerhead"];
+  if (product?.template === "torch") return ["Light Therapy", "Buudy LED Torch"];
+  if (product?.template === "mask") return ["Light Therapy", "LED Mask"];
+  return ["Buudy", "Skincare & Wellness"];
+}
+
 function productPayload(product: Product) {
   return {
     ProductName: product.name,
     ProductID: product.id,
     SKU: product.sku,
-    Categories: ["Light Therapy", product.template === "mask" ? "LED Mask" : "Buudy LED Torch"],
+    Categories: getProductCategories(product),
     ImageURL: toAbsoluteUrl(product.cartImage),
     URL: toAbsoluteUrl(`/products/${product.slug}`),
     Brand: "Buudy",
@@ -137,10 +146,7 @@ function cartLinePayload(line: CartLine) {
     RowTotal: (line.unitPriceCents * line.quantity) / 100,
     ProductURL: product ? toAbsoluteUrl(`/products/${product.slug}`) : undefined,
     ImageURL: toAbsoluteUrl(line.image),
-    ProductCategories: [
-      "Light Therapy",
-      product?.template === "torch" ? "Buudy LED Torch" : "LED Mask",
-    ],
+    ProductCategories: getProductCategories(product ?? { id: line.productId, slug: line.slug, template: "minimal" }),
   };
 }
 

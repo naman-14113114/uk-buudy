@@ -108,6 +108,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
   const isTravelBox =
     line.id.includes("premium-travel-box") ||
     line.title.toLowerCase().includes("travel");
+  const isFilterBonus = line.id.includes("buudy-replacement-filter-bonus");
 
   const isMask =
     line.type === "product" &&
@@ -126,6 +127,8 @@ export function CartLineItem({ line }: { line: CartLine }) {
     ? "/products/skincare-ebook"
     : isTravelBox
     ? "/pages/premium-travel-box"
+    : isFilterBonus
+    ? "/products/buudy-replacement-filter"
     : line.type === "product" && line.slug
     ? `/products/${line.slug}`
     : line.type === "product" && line.productId
