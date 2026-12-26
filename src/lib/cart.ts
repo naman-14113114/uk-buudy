@@ -70,6 +70,7 @@ export const VALID_PROMO_CODES: Record<
   BUUDYBF20: { code: "BUUDYBF20", discountCents: 2000, type: "promo" },
   BUUDY10BLACKFRIDAY10: { code: "BUUDY10BLACKFRIDAY10", discountCents: 2000, type: "promo" },
   GIFT30: { code: "GIFT30", discountCents: 3000, type: "promo" },
+  SHOWER40: { code: "SHOWER40", discountCents: 4000, type: "promo" },
   EX64FY32Z556: {
     code: "EX64FY32Z556",
     discountCents: 3000,
@@ -116,6 +117,16 @@ export function isPromoCodeEligibleForLines(
 ): boolean {
   const config = getPromoCodeConfig(code);
   if (!config) return false;
+  if (config.code === "SHOWER40" || config.code === "GIFT30") {
+    return lines.some(
+      (line) =>
+        line.type === "product" &&
+        line.quantity > 0 &&
+        (line.productId === "buudy-shower-head" ||
+          line.productId === "buudy-filtered-showerhead" ||
+          line.slug === "buudy-shower-head"),
+    );
+  }
   if (!config.minProductUnitPriceCents) return true;
   return lines.some(
     (line) =>

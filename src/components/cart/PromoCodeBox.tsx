@@ -40,8 +40,12 @@ export function PromoCodeBox() {
     }
 
     if (!isPromoCodeEligibleForLines(canonical, lines)) {
-      const minGbp = Math.floor((config.minProductUnitPriceCents || 0) / 100);
-      setMessage(`Code ${canonical} is only valid for products priced over £${minGbp}.`);
+      if (canonical === "SHOWER40" || canonical === "GIFT30") {
+        setMessage(`Code ${canonical} applies exclusively to the Buudy Filtered Showerhead.`);
+      } else {
+        const minGbp = Math.floor((config.minProductUnitPriceCents || 0) / 100);
+        setMessage(`Code ${canonical} is only valid for products priced over £${minGbp}.`);
+      }
       setStatus("error");
       return;
     }

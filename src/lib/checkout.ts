@@ -127,6 +127,7 @@ export function resolveWhopPromoCode(
   );
 
   if (has("EX64FY32Z556") && hasHighValueProduct) return "EX64FY32Z556";
+  if (has("SHOWER40") && hasShowerHead) return "SHOWER40";
   if (has("GIFT30") && hasShowerHead) return "GIFT30";
 
   const hasBuudy = has("BUUDY10") || has("BUUDY");

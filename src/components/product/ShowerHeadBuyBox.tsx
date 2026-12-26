@@ -289,7 +289,7 @@ export function ShowerHeadBuyBox() {
           </div>
 
           <p className="mt-2 text-[11.5px] text-[var(--muted)]">
-            Pause or cancel anytime after 1 filter renewal
+            Pause or cancel anytime · Free tracked UK delivery
           </p>
 
           {/* Loyalty Rewards Row */}

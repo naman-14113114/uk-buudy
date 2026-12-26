@@ -2,10 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Minus, Plus } from "lucide-react";
+import { ChevronDown, Minus, Plus, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import type { CartLine } from "@/lib/cart";
 import { isSubscriptionCartLine } from "@/lib/cart";
+import {
+  FILTER_ONETIME_1_PLAN_ID,
+  FILTER_SUBSCRIBE_45_PLAN_ID,
+  FILTER_SUBSCRIBE_90_PLAN_ID,
+  SHOWERHEAD_ONETIME_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+} from "@/lib/checkout";
 import { formatMoney } from "@/lib/money";
 import { useCart } from "./CartProvider";
 
@@ -95,7 +103,7 @@ function IncludedInTheBox({
 }
 
 export function CartLineItem({ line }: { line: CartLine }) {
-  const { setQuantity } = useCart();
+  const { setQuantity, switchLinePlan } = useCart();
 
   const isTorch =
     line.title === "Buudy LED Torch" || line.id.includes("buudy-led-torch");
@@ -121,6 +129,24 @@ export function CartLineItem({ line }: { line: CartLine }) {
       line.title.toLowerCase().includes("mask"));
 
   const isSubscription = isSubscriptionCartLine(line);
+  const isShowerheadProduct =
+    line.type === "product" &&
+    (line.productId === "buudy-shower-head" ||
+      line.productId === "buudy-filtered-showerhead" ||
+      line.slug === "buudy-shower-head");
+  const isFilterProduct =
+    line.type === "product" &&
+    !isFilterBonus &&
+    (line.productId === "buudy-replacement-filter" ||
+      line.slug === "buudy-replacement-filter");
+  const subDays: "45" | "90" =
+    line.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID ||
+    line.planId === FILTER_SUBSCRIBE_90_PLAN_ID ||
+    (line.subtitle || "").includes("90")
+      ? "90"
+      : "45";
+  const isFilterOneTime1x =
+    isFilterProduct && !isSubscription && line.unitPriceCents !== 9900;
   const itemHref = isTorch
     ? "/products/red-light-torch"
     : isEbook
@@ -182,6 +208,17 @@ export function CartLineItem({ line }: { line: CartLine }) {
               </p>
             )}
             <p className="mt-1 text-xs leading-5 text-[var(--muted)]">{line.subtitle}</p>
+            {isSubscription ? (
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(184,149,86,0.5)] bg-[rgba(184,149,86,0.12)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--plum)]">
+                  <RefreshCw size={11} strokeWidth={2.2} aria-hidden="true" />
+                  {subDays}-day subscription
+                </span>
+                <span className="text-[11px] font-medium text-[var(--muted)]">
+                  Pause or cancel anytime
+                </span>
+              </div>
+            ) : null}
           </div>
           <div className="text-right">
             <p className="buudy-display text-lg text-[var(--plum)]">
@@ -231,9 +268,127 @@ export function CartLineItem({ line }: { line: CartLine }) {
           )}
         </div>
         {isSubscription ? (
-          <p className="mt-1 text-[11px] font-medium text-[var(--gold)]">
-            Recurring filter plan · 1 per order (click − to remove)
-          </p>
+          <div className="mt-2.5 rounded-xl border border-[rgba(184,149,86,0.35)] bg-[var(--cream)] px-3 py-2.5 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] leading-snug text-[var(--plum)]">
+              <span>
+                {isShowerheadProduct ? (
+                  <>
+                    First payment <strong>{formatMoney(line.unitPriceCents)}</strong>, then{" "}
+                    <strong>£35 every {subDays} days</strong>
+                  </>
+                ) : (
+                  <>
+                    Renews at <strong>£35 every {subDays} days</strong> (free UK delivery)
+                  </>
+                )}
+              </span>
+              <span className="text-[10.5px] font-medium text-[var(--muted)]">
+                1 per order
+              </span>
+            </div>
+
+            {isShowerheadProduct || isFilterProduct ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)]">
+                <div className="inline-flex items-center gap-1" role="group" aria-label="Filter refill frequency">
+                  <span className="text-[10.5px] font-medium text-[var(--muted)] mr-1">Refills:</span>
+                  {(["45", "90"] as const).map((days) => {
+                    const active = subDays === days;
+                    return (
+                      <button
+                        key={days}
+                        type="button"
+                        onClick={() => {
+                          if (isShowerheadProduct) {
+                            switchLinePlan(line.productId, {
+                              planId: days === "45" ? SHOWERHEAD_SUBSCRIBE_45_PLAN_ID : SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+                              unitPriceCents: 14900,
+                              compareAtCents: 29900,
+                              subtitle: `Filter Subscription · ${days === "45" ? "45 days (2+ people)" : "90 days (1 person)"} — Includes 2 FREE Extra Filters (£35/refill after)`,
+                              isSubscription: true,
+                            });
+                          } else {
+                            switchLinePlan(line.productId, {
+                              planId: days === "45" ? FILTER_SUBSCRIBE_45_PLAN_ID : FILTER_SUBSCRIBE_90_PLAN_ID,
+                              unitPriceCents: 3500,
+                              compareAtCents: 4500,
+                              subtitle: `Filter Subscription · Delivered every ${days} days`,
+                              isSubscription: true,
+                            });
+                          }
+                        }}
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
+                          active
+                            ? "bg-[var(--plum)] text-[var(--cream)]"
+                            : "border border-[var(--border)] bg-white text-[var(--plum)] hover:border-[var(--plum)]"
+                        }`}
+                      >
+                        {days}d
+                      </button>
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isShowerheadProduct) {
+                      switchLinePlan(line.productId, {
+                        planId: SHOWERHEAD_ONETIME_PLAN_ID,
+                        unitPriceCents: 19900,
+                        compareAtCents: 29900,
+                        subtitle: "One-Time Bundle · Showerhead + 2 Extra Filters (3 Cartridges — 9 Months Supply)",
+                        isSubscription: false,
+                      });
+                    } else {
+                      switchLinePlan(line.productId, {
+                        planId: FILTER_ONETIME_1_PLAN_ID,
+                        unitPriceCents: 4500,
+                        compareAtCents: 4500,
+                        subtitle: "1x White 25-Stage Replacement Cartridge (3 Months)",
+                        isSubscription: false,
+                      });
+                    }
+                  }}
+                  className="text-[11px] font-semibold text-[var(--muted)] underline decoration-[var(--gold)]/70 underline-offset-2 hover:text-[var(--plum)] cursor-pointer"
+                >
+                  {isShowerheadProduct ? "Switch to one-time (£199)" : "Switch to one-time (£45)"}
+                </button>
+              </div>
+            ) : null}
+          </div>
+        ) : isShowerheadProduct ? (
+          <button
+            type="button"
+            onClick={() =>
+              switchLinePlan(line.productId, {
+                planId: SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+                unitPriceCents: 14900,
+                compareAtCents: 29900,
+                subtitle: "Filter Subscription · 45 days (2+ people) — Includes 2 FREE Extra Filters (£35/refill after)",
+                isSubscription: true,
+              })
+            }
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[rgba(184,149,86,0.6)] bg-[var(--cream)] px-3 py-1 text-[11px] font-bold text-[var(--plum)] transition hover:bg-[var(--plum)] hover:text-[var(--cream)] cursor-pointer"
+          >
+            <RefreshCw size={11} strokeWidth={2.2} aria-hidden="true" />
+            Switch &amp; save £50 — Subscribe (£149)
+          </button>
+        ) : isFilterOneTime1x ? (
+          <button
+            type="button"
+            onClick={() =>
+              switchLinePlan(line.productId, {
+                planId: FILTER_SUBSCRIBE_45_PLAN_ID,
+                unitPriceCents: 3500,
+                compareAtCents: 4500,
+                subtitle: "Filter Subscription · Delivered every 45 days",
+                isSubscription: true,
+              })
+            }
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[rgba(184,149,86,0.6)] bg-[var(--cream)] px-3 py-1 text-[11px] font-bold text-[var(--plum)] transition hover:bg-[var(--plum)] hover:text-[var(--cream)] cursor-pointer"
+          >
+            <RefreshCw size={11} strokeWidth={2.2} aria-hidden="true" />
+            Switch &amp; save £10 — Subscribe (£35/45d)
+          </button>
         ) : null}
 
         {isMask ? <IncludedInTheBox items={MASK_INCLUDED_ITEMS} /> : null}

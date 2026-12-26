@@ -4,7 +4,11 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown, Tag } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { formatMoney } from "@/lib/money";
-import { getDisplayLines } from "@/lib/cart";
+import { getDisplayLines, isSubscriptionCartLine } from "@/lib/cart";
+import {
+  FILTER_SUBSCRIBE_90_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+} from "@/lib/checkout";
 import { Button } from "@/components/ui/Button";
 import { useCart } from "./CartProvider";
 import { PromoCodeBox } from "./PromoCodeBox";
@@ -54,6 +58,21 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
   );
   const totalSavingsCents =
     productSavingsCents + giftOfferDiscountCents + totals.promoDiscountCents;
+  const subscriptionLines = getDisplayLines(lines).filter(
+    (line) => line.type === "product" && line.quantity > 0 && isSubscriptionCartLine(line),
+  );
+  const hasSubscription = subscriptionLines.length > 0;
+  const recurringSummary = subscriptionLines
+    .map((line) => {
+      const days =
+        line.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID ||
+        line.planId === FILTER_SUBSCRIBE_90_PLAN_ID ||
+        (line.subtitle || "").includes("90")
+          ? 90
+          : 45;
+      return `£35 every ${days} days`;
+    })
+    .join(" + ");
 
   return (
     <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
@@ -145,7 +164,7 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
 
       <div className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--border)] pt-5">
         <span className="buudy-display block text-xl uppercase text-[var(--plum)]">
-          Sub Total
+          {hasSubscription ? "Due Today" : "Sub Total"}
         </span>
         <span
           className={`buudy-display block text-right text-4xl transition-all duration-300 ease-out ${
@@ -156,7 +175,28 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
         </span>
       </div>
 
+      {hasSubscription ? (
+        <div className="mt-3 rounded-xl border border-[rgba(184,149,86,0.45)] bg-[var(--cream)] px-3.5 py-2.5 text-xs text-[var(--plum)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold">Recurring refills after</span>
+            <span className="font-bold">{recurringSummary}</span>
+          </div>
+          <p className="mt-1 text-[11px] leading-snug text-[var(--muted)]">
+            Starts after your first {subscriptionLines[0]?.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID || subscriptionLines[0]?.planId === FILTER_SUBSCRIBE_90_PLAN_ID || (subscriptionLines[0]?.subtitle || "").includes("90") ? "90" : "45"} days · Pause or cancel anytime.
+          </p>
+        </div>
+      ) : null}
+
       {children ? <div className="mt-4">{children}</div> : null}
+
+      {hasSubscription && action === "summary" ? (
+        <p className="mt-3 text-[11px] leading-relaxed text-[var(--muted)]">
+          One or more items in your bag is an auto-renewing filter subscription. By continuing to checkout, you agree to be charged {recurringSummary} after your initial period until you pause or cancel via{" "}
+          <a href="mailto:support@buudy.co.uk" className="underline hover:text-[var(--plum)]">
+            support@buudy.co.uk
+          </a>.
+        </p>
+      ) : null}
 
       {action === "cart" ? (
         <Button asChild className="mt-5 w-full" onClick={closeCart}>

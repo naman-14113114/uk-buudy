@@ -35,6 +35,7 @@ type CartContextValue = CartState & {
   activePromoCodes: string[];
   addProduct: (product: Product, quantity?: number) => void;
   setQuantity: (productId: string, quantity: number) => void;
+  switchLinePlan: (productId: string, next: { planId: string; unitPriceCents: number; compareAtCents?: number; subtitle: string; isSubscription: boolean }) => void;
   removeProduct: (productId: string) => void;
   clearCart: () => void;
   openCart: () => void;
@@ -272,6 +273,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  function switchLinePlan(
+    productId: string,
+    next: { planId: string; unitPriceCents: number; compareAtCents?: number; subtitle: string; isSubscription: boolean },
+  ) {
+    setState((current) => {
+      const updatedLines = current.lines.map((line) => {
+        if (line.type !== "product" || line.productId !== productId) return line;
+        return {
+          ...line,
+          planId: next.planId,
+          unitPriceCents: next.unitPriceCents,
+          compareAtCents: next.compareAtCents ?? line.compareAtCents,
+          subtitle: next.subtitle,
+          quantity: next.isSubscription ? 1 : line.quantity,
+        };
+      });
+      const nextState = { ...current, lines: updatedLines };
+      writeCheckoutSnapshot(nextState);
+      return nextState;
+    });
+  }
+
   function removeProduct(productId: string) {
     setState((current) => {
       const nextState = {
@@ -371,6 +394,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       activePromoCodes,
       addProduct,
       setQuantity,
+      switchLinePlan,
       removeProduct,
       clearCart,
       openCart: () => setIsOpen(true),
