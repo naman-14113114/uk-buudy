@@ -103,7 +103,7 @@ const specRows = [
     icon: IconDiamond,
   },
   {
-    label: "Christmas bundle supply",
+    label: "Christmas Extended bundle supply",
     value: "3 cartridges total (9 months supply)",
     icon: IconPackage,
   },

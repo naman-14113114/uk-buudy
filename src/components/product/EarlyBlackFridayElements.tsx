@@ -8,11 +8,18 @@ const INITIAL_TIMER_PLACEHOLDER = "--h : --m : --s";
 /**
  * Seconds remaining until the end of the current calendar day in UK time (Europe/London).
  */
-// End of Christmas Day in UK time (Europe/London is GMT / UTC+0 in December).
-const UK_CHRISTMAS_END_MS = Date.UTC(2026, 11, 25, 23, 59, 59);
-
+// Rolling daily end-of-day countdown in UK time (Europe/London).
 function getUKEndOfDayRemainingSeconds(now = new Date()): number {
-  return Math.max(0, Math.floor((UK_CHRISTMAS_END_MS - now.getTime()) / 1000));
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  const elapsed = get("hour") * 3600 + get("minute") * 60 + get("second");
+  return Math.max(0, 86399 - elapsed);
 }
 
 function getUKEndOfDayTimeLeft(now = new Date()): string {
@@ -49,7 +56,7 @@ function useUKMidnightCountdown() {
 }
 
 /**
- * Top announcement banner for Christmas Sale
+ * Top announcement banner for Christmas Extended
  */
 export function EarlyBlackFridayTopBanner() {
   const timer = useUKMidnightCountdown();
@@ -61,7 +68,7 @@ export function EarlyBlackFridayTopBanner() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e5c17d] opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
         </span>
-          CHRISTMAS SALE IS LIVE
+          CHRISTMAS EXTENDED IS LIVE
         </span>
         <span className="text-[rgba(247,241,232,0.4)]">|</span>
         <span className="text-[#f7f1e8]/90 font-medium text-[11px] whitespace-nowrap">
@@ -95,7 +102,7 @@ export function EarlyBlackFridayTopBanner() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
             </span>
             <span className="font-bold tracking-wider uppercase text-[#e5c17d] text-[11px] sm:text-xs">
-              CHRISTMAS SALE IS LIVE
+              CHRISTMAS EXTENDED IS LIVE
             </span>
           <span className="text-[rgba(247,241,232,0.4)]">|</span>
           <span className="text-[#f7f1e8]/90 font-medium">
@@ -153,13 +160,13 @@ export function EarlyBlackFridaySaleBadge({ discountText }: { discountText?: str
         className="h-6 sm:h-7 w-[1px] bg-[var(--plum)]/35 shrink-0"
       />
 
-      {/* Stacked Christmas Sale */}
+      {/* Stacked Christmas Extended */}
       <div className="flex flex-col text-left leading-[1.12] shrink-0">
         <span className="font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--plum)]">
           CHRISTMAS
         </span>
         <span className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--plum)]/80">
-          SALE
+          EXTENDED
         </span>
       </div>
     </div>
@@ -194,7 +201,7 @@ export function EarlyBlackFridayVoucherCallout({
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
             <p className="text-xs sm:text-[13px] font-bold text-[var(--plum)] leading-tight">
-              Christmas Sale Voucher: Extra £10 OFF
+              Christmas Extended Voucher: Extra £10 OFF
             </p>
             <span className="text-[10px] uppercase font-bold bg-[#18081b] text-[#e5c17d] px-1.5 py-0.2 rounded-full border border-[rgba(184,149,86,0.35)]">
               Final Hours
@@ -239,7 +246,7 @@ export function EarlyBlackFridayGuarantees() {
       <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-[rgba(58,31,61,0.1)]">
         <Sparkles className="w-4 h-4 text-[var(--gold)]" />
         <h4 className="font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--plum)]">
-          Christmas Sale Buyer Protection
+          Christmas Extended Buyer Protection
         </h4>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
@@ -250,7 +257,7 @@ export function EarlyBlackFridayGuarantees() {
               Price Lock Guarantee
             </p>
             <p className="text-[11px] text-[var(--plum)]/80 leading-relaxed mt-0.5">
-              Our lowest Christmas Sale price — if it drops further, we automatically refund the difference.
+              Our lowest Christmas Extended price — if it drops further, we automatically refund the difference.
             </p>
           </div>
         </div>
@@ -262,7 +269,7 @@ export function EarlyBlackFridayGuarantees() {
               Extended Christmas Returns
             </p>
             <p className="text-[11px] text-[var(--plum)]/80 leading-relaxed mt-0.5">
-              Stress-free Christmas gifting with 90-day trial through January 31st.
+              Stress-free shopping with our extended 90-day trial through January 31st.
             </p>
           </div>
         </div>
@@ -271,10 +278,10 @@ export function EarlyBlackFridayGuarantees() {
           <Truck className="w-4 h-4 shrink-0 text-[var(--gold)] mt-0.5" />
           <div>
             <p className="text-xs font-bold text-[var(--plum)] leading-snug">
-              Beat Christmas Rush
+              Priority UK Dispatch
             </p>
             <p className="text-[11px] text-[var(--plum)]/80 leading-relaxed mt-0.5">
-              Tracked fast UK dispatch before Christmas delivery backlogs.
+              Tracked fast UK dispatch with priority post-Christmas shipping.
             </p>
           </div>
         </div>
