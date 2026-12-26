@@ -128,7 +128,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
       line.slug === "buudy-led-mask" ||
       line.title.toLowerCase().includes("mask"));
 
-  const isSubscription = isSubscriptionCartLine(line);
+  const isSubscription = line.type === "product" && !line.locked && isSubscriptionCartLine(line);
   const isShowerheadProduct =
     line.type === "product" &&
     (line.productId === "buudy-shower-head" ||
