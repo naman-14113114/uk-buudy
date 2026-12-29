@@ -29,9 +29,9 @@ const QUICK_CHECKS = [
 const VISUAL_STEPS: StepItem[] = [
   {
     step: "Step 01",
-    title: "Charge Fully, Then Unplug",
+    title: "Charge Fully (5V / 0.5A), Then Unplug",
     description:
-      "Charge via the included USB-C cable until charging finishes, then unplug the cable completely before switching on.",
+      "Charge via the supplied USB-C cable using a standard 5V / 0.5A adapter (avoid fast/laptop chargers) until the indicator shows full (solid blue or green, depending on batch), then unplug completely before switching on.",
     image: "/media/products/buudy-led-mask/how-to-use/buudy-step-01-charge-and-unplug.jpg",
     highlight: "Safety lockout active while plugged in",
   },
@@ -74,9 +74,9 @@ const VISUAL_STEPS: StepItem[] = [
   },
   {
     step: "Step 07",
-    title: "Cleanse, Fit Eye Shields & Adjust Strap",
+    title: "Cleanse, Fit “N” Eye Cushions & Adjust Strap",
     description:
-      "Start with clean, dry skin. Position the soft silicone eye shields comfortably around the eyes and adjust the head strap for a snug, light-tight fit.",
+      "Check the zip pocket inside your travel case for the eye cushions, strap & cable. Press the silicone eye cushions in with the wider “N” side facing your nose, and pre-adjust the strap off your face (leaving 2 fingers of slack) — or recline strap-free.",
     image: "/media/products/buudy-led-mask/how-to-use/buudy-step-07-prep-eyes-and-strap.jpg",
   },
   {
@@ -122,7 +122,7 @@ export function HowToUseMaskPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-[var(--plum)] bg-white/80 px-6 py-3 text-sm font-semibold text-[var(--plum)] transition hover:bg-white"
                 >
-                  Download PDF User Manual
+                  Download 8-Page UK User Manual (PDF)
                 </a>
               </div>
 
@@ -339,10 +339,52 @@ export function HowToUseMaskPage() {
               </div>
               <div className="rounded-xl bg-[#FAF5EE] p-5">
                 <h3 className="font-semibold text-[var(--ink)]">
+                  Complimentary Buudy Red Light Torch — Quick Specs &amp; Safety
+                </h3>
+                <p className="mt-1.5">
+                  Stainless Steel body (125 &times; 25&nbsp;mm, 0.2&nbsp;kg) with tri-wavelength{" "}
+                  <strong className="text-[var(--ink)]">630 / 660 / 850&nbsp;nm</strong> 3-diode head
+                  (217&nbsp;mW/cm&sup2; at surface, 51&nbsp;mW/cm&sup2; at 3&nbsp;in, 180&nbsp;lux at 15&nbsp;cm).
+                  Powered by a removable <strong className="text-[var(--ink)]">18650</strong> rechargeable battery
+                  (remove if unused for 1&nbsp;month+). Features a{" "}
+                  <strong className="text-[var(--ink)]">5-minute auto-off timer</strong> &mdash; allow at least
+                  1&nbsp;minute cool-down between spots. Do not treat near eyes or water; wipe dry cloth only.
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#FAF5EE] p-5">
+                <h3 className="font-semibold text-[var(--ink)]">
+                  Safety Contraindications, UK Warranty &amp; Full Manual
+                </h3>
+                <p className="mt-1.5">
+                  Do not use if pregnant, breastfeeding, photosensitive, taking photosensitising medication, prone to
+                  light-induced migraines/seizures, or over broken/infected skin. These are cosmetic skincare devices,
+                  not medical devices (in a UK medical emergency call 999 or NHS&nbsp;111). Covered by UK statutory
+                  rights under the <strong className="text-[var(--ink)]">Consumer Rights Act 2015</strong>, our{" "}
+                  <Link href="/policies/return-policy" className="font-semibold text-[var(--plum)] underline">
+                    30-day defective/damage cover &amp; 14-day change-of-mind policy
+                  </Link>
+                  .
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#FAF5EE] p-5">
+                <h3 className="font-semibold text-[var(--ink)]">
                   Need personal help from our UK support team?
                 </h3>
                 <p className="mt-1.5">
-                  Email{" "}
+                  Download the{" "}
+                  <a
+                    href="/Buudy-Cleopatra-LED-Mask-User-Manual.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[var(--plum)] underline"
+                  >
+                    Complete 8-Page UK User Manual (PDF)
+                  </a>
+                  , browse our{" "}
+                  <Link href="/pages/faqs" className="font-semibold text-[var(--plum)] underline">
+                    FAQs
+                  </Link>
+                  , email{" "}
                   <a href="mailto:support@buudy.co.uk" className="font-semibold text-[var(--plum)] underline">
                     support@buudy.co.uk
                   </a>{" "}

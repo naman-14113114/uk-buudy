@@ -32,12 +32,23 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-3">
                 {menu.links.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      className="text-sm text-[rgba(247,241,232,.72)] transition hover:text-[var(--cream)]"
-                      href={link.href}
-                    >
-                      {link.label}
-                    </Link>
+                    {link.href.endsWith(".pdf") ? (
+                      <a
+                        className="text-sm text-[rgba(247,241,232,.72)] transition hover:text-[var(--cream)]"
+                        href={link.href}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        className="text-sm text-[rgba(247,241,232,.72)] transition hover:text-[var(--cream)]"
+                        href={link.href}
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

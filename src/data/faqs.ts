@@ -74,6 +74,98 @@ export const faqsData: FaqItem[] = [
     `
   },
   {
+    question: "Where is the instruction manual for my Buudy LED Mask and Torch?",
+    answerHtml: `
+      <div class="space-y-3 text-sm leading-6">
+        <p>To reduce unnecessary packaging paper waste, we deliver the full user manual digitally rather than packing a printed booklet inside every box.</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Full 8-Page UK User Manual (PDF):</strong> <a href="/Buudy-Cleopatra-LED-Mask-User-Manual.pdf" target="_blank" rel="noopener noreferrer" class="underline text-[var(--plum)] font-semibold">Download PDF User Manual</a> — covers unboxing, charging, touch controls diagram, comfort &amp; strap fit, all 7 wavelengths + 830&nbsp;nm NIR, the complimentary Torch, troubleshooting, safety contraindications, and UK legal disclaimer.</li>
+          <li><strong>Video &amp; Visual Setup Guide:</strong> Visit our <a href="/pages/how-to-use" class="underline text-[var(--plum)] font-semibold">How to Use Guide</a> for the 18-second turn-on demo, full 5m&nbsp;58s walkthrough, and 8-step illustrated cards.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    question: "My mask flashed once and stayed off — or won't turn on. Is it faulty?",
+    answerHtml: `
+      <div class="space-y-2.5 text-sm leading-6">
+        <p>No — a brief flash when sliding the top switch to <strong>ON</strong> is a normal hardware <strong>self-test</strong> confirming the battery and LEDs are healthy. Please check these 3 steps:</p>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>Unplug the USB-C cable completely:</strong> A built-in safety lockout stops the LEDs from turning on while charging. Charge with a standard <strong>5V / 0.5A USB adapter</strong> (avoid high-wattage fast/laptop chargers) until the indicator shows full (solid blue or green, depending on batch).</li>
+          <li><strong>Slide the physical top master switch to ON:</strong> Next to the USB-C charging port on the upper rim.</li>
+          <li><strong>Tap the OUTER bronze forehead sensor:</strong> The white skin-facing interior is insulated — never press inside. With dry hands, place <strong>2–3 flat fingertips</strong> on the outer bronze forehead centre (~40&nbsp;mm above the nose bridge) until you hear an audible <strong>beep</strong> and the LEDs stay lit.</li>
+        </ol>
+        <p>To power off, tap the centre forehead sensor to standby (beep), then slide the top switch to <strong>OFF</strong> to save battery.</p>
+      </div>
+    `
+  },
+  {
+    question: "How do I switch colours, adjust intensity, and activate 830 nm Near-Infrared?",
+    answerHtml: `
+      <ul class="list-disc pl-5 space-y-2 text-sm leading-6">
+        <li><strong>Colour Select (Right side facing the mask / your LEFT side wearing):</strong> Short-tap to cycle through all 7 visible colours (Red, Blue, Green, Yellow, Purple, Cyan, White) plus an <strong>8th Auto-Cycle mode</strong>. Each valid tap gives a beep.</li>
+        <li><strong>Intensity Levels 1–3 (Left side facing the mask / your RIGHT side wearing):</strong> Short-tap to cycle through Low (Level 1), Medium (Level 2), and High (Level 3). Start on Level 1 for your first session (5–8 minutes, max 15 minutes per day).</li>
+        <li><strong>830&nbsp;nm Near-Infrared (NIR):</strong> Because NIR is invisible to the human eye, it activates automatically when you select <strong>Red</strong> mode and set Intensity to <strong>Level 3</strong> (Red 633&nbsp;nm + invisible 830&nbsp;nm NIR).</li>
+      </ul>
+    `
+  },
+  {
+    question: "Where is the neck attachment?",
+    answerHtml: `
+      <p class="text-sm leading-6">There is no separate clip-on neck piece to assemble — neck coverage is seamlessly integrated into the extended lower contour of the wireless mask shell, treating your face, jawline, and upper neck together in one unit.</p>
+    `
+  },
+  {
+    question: "How should I fit the eye cushions and strap so the mask feels comfortable?",
+    answerHtml: `
+      <ul class="list-disc pl-5 space-y-2 text-sm leading-6">
+        <li><strong>Check the travel case zip pocket:</strong> Your soft silicone eye cushions, adjustable head strap, and USB-C cable are stored inside the zipped pocket inside the lid of the hard-shell travel case.</li>
+        <li><strong>Eye cushion orientation:</strong> Press the cushions in with the wider / <strong>&ldquo;N&rdquo;</strong>-marked side facing your nose bridge.</li>
+        <li><strong>Zero-pressure fit:</strong> Pre-adjust the head strap <strong>off your face first</strong> and leave two fingers of slack at the back of your head — or simply <strong>recline strap-free</strong> and rest the mask gently on your face. Temporary silicone eye-ring marks only occur when the strap is pulled too tight.</li>
+      </ul>
+    `
+  },
+  {
+    question: "What are the specs and safety rules for the complimentary Buudy Red Light Torch?",
+    answerHtml: `
+      <div class="space-y-2.5 text-sm leading-6">
+        <p>Your complimentary handheld booster is made of <strong>Stainless Steel</strong> (125 &times; 25&nbsp;mm, 0.2&nbsp;kg) with a tri-wavelength <strong>630&nbsp;nm Red / 660&nbsp;nm Deep Red / 850&nbsp;nm Near-Infrared</strong> 3-diode head (irradiance: <strong>217&nbsp;mW/cm&sup2;</strong> at surface, <strong>51&nbsp;mW/cm&sup2;</strong> at 3&nbsp;in; illuminance: <strong>180&nbsp;lux</strong> at 15&nbsp;cm).</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Battery:</strong> Powered by a removable rechargeable <strong>18650</strong> battery. Remove the battery if storing unused for 1&nbsp;month or longer to avoid corrosion.</li>
+          <li><strong>Session timer &amp; cool-down:</strong> Built-in <strong>5-minute auto-off timer</strong>. Hold touching lightly to 1&nbsp;in (2.5&nbsp;cm) from clean, dry skin (Light: 1&nbsp;min 1&times;/day; Standard: 2&nbsp;min 2–3&times;/day; Intensive: 5&nbsp;min up to 3&times;/day). Pause at least <strong>1&nbsp;minute</strong> between spots to prevent overheating.</li>
+          <li><strong>Safety &amp; cleaning:</strong> Do not treat near the eyes and never stare directly into the beam. Keep away from water and moisture. Clean the exterior with a soft, dry cloth only — never immerse or use liquids/abrasives.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    question: "Who should avoid using LED light therapy (contraindications & UK safety notice)?",
+    answerHtml: `
+      <div class="space-y-2.5 text-sm leading-6">
+        <p>Do <strong>not</strong> use the Buudy LED Mask or Red Light Torch if you:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Are pregnant, trying to conceive, or breastfeeding.</li>
+          <li>Have lupus, photosensitive eczema, albinism, or any light-sensitivity disorder.</li>
+          <li>Take photosensitising prescription medication (check with your GP or pharmacist first).</li>
+          <li>Experience light-induced migraines/seizures or have genetic eye conditions.</li>
+          <li>Have broken, infected, or freshly sunburnt skin on the target area.</li>
+        </ul>
+        <p>Stop immediately if itching, redness, or discomfort occurs. <strong>UK Notice:</strong> Both devices are cosmetic consumer skincare devices, not medical devices, and are not intended to diagnose, treat, cure, or prevent any disease. Consult your GP if unsure. In a UK medical emergency, call <strong>999</strong> (or <strong>NHS&nbsp;111</strong> for urgent medical advice).</p>
+      </div>
+    `
+  },
+  {
+    question: "What warranty and UK statutory rights cover my order?",
+    answerHtml: `
+      <ul class="list-disc pl-5 space-y-2 text-sm leading-6">
+        <li><strong>Statutory UK Consumer Rights:</strong> Your purchase is fully protected by UK law, including the <strong>Consumer Rights Act 2015</strong> and the Consumer Contracts Regulations 2013.</li>
+        <li><strong>Defective, damaged, incorrect, or missing items (30 days):</strong> Covered within 30 days of delivery with photo or video evidence — Buudy covers reasonable authorised return shipping for verified faults and arranges a replacement, missing parts, repair, or refund.</li>
+        <li><strong>Change-of-mind returns (14 days):</strong> Unused items in original sealed packaging with all accessories and complimentary bundle gifts intact can be returned within 14 days of delivery with prior written RMA authorisation from <a href="mailto:support@buudy.co.uk" class="underline text-[var(--plum)] font-semibold">support@buudy.co.uk</a> (customer pays tracked return shipping).</li>
+        <li>Full terms are available in our <a href="/policies/return-policy" class="underline text-[var(--plum)] font-semibold">Return Policy</a> and <a href="/policies/refund-policy" class="underline text-[var(--plum)] font-semibold">Refund Policy</a>.</li>
+      </ul>
+    `
+  },
+  {
     question: "Why is Cleopatra written on the mask?",
     answerHtml: `
       <p class="text-sm leading-6">This is the genuine Cleopatra Edition LED Face Mask, supplied and distributed exclusively by Buudy in the UK. When you order from Buudy, you receive the authentic clinical multi-spectrum mask, backed by our official UK warranty, fast tracked UK delivery, and dedicated local customer support.</p>

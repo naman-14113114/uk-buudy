@@ -24,6 +24,8 @@ export const footerMenus = [
     links: [
       { label: "Contact Us", href: "/pages/contact-us" },
       { label: "About Us", href: "/pages/about-us" },
+      { label: "How to Use Guide", href: "/pages/how-to-use" },
+      { label: "User Manual (PDF)", href: "/Buudy-Cleopatra-LED-Mask-User-Manual.pdf" },
       { label: "FAQs", href: "/pages/faqs" },
       { label: "Order Tracking", href: "/order-tracking" },
       { label: "Cookies Policy", href: "/policies/cookies-policy" },
