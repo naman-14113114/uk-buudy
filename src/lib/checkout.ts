@@ -1,11 +1,7 @@
 import { appendAttributionToAbsoluteUrl, type AttributionPayload } from "./attribution";
 import { resolveCheckoutProductId } from "./maskLandingPages";
 
-const fallbackCheckoutUrl = "https://buudy.com/cart";
-
-export function getCheckoutUrl() {
-  return process.env.NEXT_PUBLIC_CHECKOUT_URL || fallbackCheckoutUrl;
-}
+export const CHECKOUT_ORIGIN = "https://www.buudy.co.uk";
 
 export type CheckoutLine = {
   productId: string;
@@ -64,6 +60,11 @@ export function isWhopSubscriptionPlan(planId: string | null | undefined): boole
   return Boolean(planId && SUBSCRIPTION_WHOP_PLAN_IDS.has(planId));
 }
 
+export function singleUnitOnly(planId: string | null | undefined): boolean {
+  return isWhopSubscriptionPlan(planId) || planId === WHOP_PRODUCT_PLANS["buudy-ipl-device"] ||
+    planId === WHOP_PRODUCT_PLANS["buudy-red-torch"];
+}
+
 const ADDON_PRODUCT_IDS = new Set([
   "buudy-package-protection",
   "package-protection",
@@ -79,15 +80,27 @@ export function isAddonCheckoutProductId(productId: string) {
 
 export function resolveWhopPlanId(productId: string): string | null {
   const canonical = resolveCheckoutProductId(productId);
-  return WHOP_PRODUCT_PLANS[canonical] ?? WHOP_PRODUCT_PLANS[productId] ?? null;
+  return Object.hasOwn(WHOP_PRODUCT_PLANS, canonical) ? WHOP_PRODUCT_PLANS[canonical] : null;
 }
 
+export function isStorePlan(planId: string): boolean {
+  return KNOWN_WHOP_PLAN_IDS.has(planId);
+}
+
+const FILTER_PLAN_IDS = new Set([
+  FILTER_ONETIME_1_PLAN_ID, FILTER_ONETIME_3_PLAN_ID, FILTER_SUBSCRIBE_45_PLAN_ID, FILTER_SUBSCRIBE_90_PLAN_ID,
+]);
+
 export function resolveWhopPlanIdForLine(line: CheckoutLine): string | null {
-  if (line.planId && KNOWN_WHOP_PLAN_IDS.has(line.planId)) {
-    return line.planId;
+  const canonical = resolveCheckoutProductId(line.productId);
+  const basePlan = resolveWhopPlanId(canonical);
+  if (!basePlan) return null;
+  if (line.planId) {
+    if (basePlan === SHOWERHEAD_ONETIME_PLAN_ID && SHOWERHEAD_PLAN_IDS.has(line.planId)) return line.planId;
+    if (basePlan === FILTER_ONETIME_1_PLAN_ID && FILTER_PLAN_IDS.has(line.planId)) return line.planId;
+    return line.planId === basePlan ? basePlan : null;
   }
 
-  const canonical = resolveCheckoutProductId(line.productId);
   const sub = (line.subtitle || "").toLowerCase();
 
   if (canonical === "buudy-shower-head" || canonical === "buudy-filtered-showerhead") {
@@ -114,7 +127,7 @@ export function resolveWhopPromoCode(
   codes: readonly string[],
   planIds: readonly string[],
 ): string {
-  const normalized = codes.map((code) => code.trim().toUpperCase()).filter(Boolean);
+  const normalized = codes.map((code) => code.replace(/\s+/g, "").toUpperCase()).filter(Boolean);
   if (!normalized.length) return "";
 
   const has = (code: string) => normalized.includes(code);
@@ -147,7 +160,6 @@ export function resolveWhopPromoCode(
     "CHRISTMAS10",
     "BLACKFRIDAY10",
     "BUUDY10",
-    "VIP50",
   ]) {
     if (has(single)) return single;
   }
@@ -163,21 +175,17 @@ export function buildWhopCheckoutUrlForLines(
   const productLines = lines.filter((line) => line.type !== "gift");
   if (!productLines.length) return null;
 
-  const purchasable = productLines.filter(
-    (line) => !isAddonCheckoutProductId(line.productId),
-  );
-  if (!purchasable.length) return null;
+  // Free gifts travel with the base product. Never silently drop a paid line.
+  if (productLines.some((line) => isAddonCheckoutProductId(line.productId))) return null;
+  const purchasable = productLines;
 
   const mergedByPlan = new Map<string, number>();
   for (const line of purchasable) {
     if (!Number.isInteger(line.quantity) || line.quantity < 1) return null;
     const planId = resolveWhopPlanIdForLine(line);
     if (!planId) return null;
-    const lineQuantity = isWhopSubscriptionPlan(planId) ? 1 : line.quantity;
-    const nextQty = isWhopSubscriptionPlan(planId)
-      ? 1
-      : (mergedByPlan.get(planId) ?? 0) + lineQuantity;
-    if (nextQty > 100) return null;
+    const nextQty = (mergedByPlan.get(planId) ?? 0) + line.quantity;
+    if (nextQty > 100 || (singleUnitOnly(planId) && nextQty !== 1)) return null;
     mergedByPlan.set(planId, nextQty);
   }
 
@@ -193,13 +201,7 @@ export function buildWhopCheckoutUrlForLines(
     whopItems.map((item) => item.planId),
   );
 
-  const checkoutOrigin =
-    process.env.NEXT_PUBLIC_EMBEDDED_CHECKOUT === "true"
-      ? typeof window !== "undefined"
-        ? window.location.origin
-        : "https://www.buudy.co.uk"
-      : "https://buudy.com";
-  const checkout = new URL(`/checkout/${primary.planId}`, checkoutOrigin);
+  const checkout = new URL(`/checkout/${primary.planId}`, CHECKOUT_ORIGIN);
   checkout.searchParams.set("quantity", String(primary.quantity));
   checkout.searchParams.set(
     "items",

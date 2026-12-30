@@ -1,3 +1,4 @@
+import { isStorePlan, singleUnitOnly } from "../checkout";
 import {
 	isRecord,
 	ORDER_COMPLETE_PATH,
@@ -191,7 +192,7 @@ export function logFailure(
 	ids: { buyerIds?: true } = {},
 ) {
 	const refusal = refusalOf(failure);
-	const message = failure instanceof Error ? failure.message : String(failure);
+	const message = { status: refusal.status, code: refusal.code };
 	if (failure instanceof UnreadId) {
 		console.error(
 			`[storefront] ${where}: Whop refused to show an id the buyer sent (403). It may be another store's; if the store's own ids get this too, its API key lacks the scope to read them.`,
@@ -271,7 +272,9 @@ function priceable(item: unknown): item is OrderItem {
 		isRecord(item) &&
 		typeof item.planId === "string" &&
 		VARIANT_ID.test(item.planId) &&
-		isLineQuantity(item.quantity)
+		isStorePlan(item.planId) &&
+		(!singleUnitOnly(item.planId) || item.quantity === 1) &&
+		isLineQuantity(item.quantity) && item.quantity <= 100
 	);
 }
 
@@ -1181,17 +1184,16 @@ export async function chargeFor(
 	let connection: ReturnType<typeof connect>;
 	try {
 		connection = connect();
-	} catch (failure) {
+	} catch {
 		console.error(
-			"[storefront] Checkout can't take payments: the store's configuration can't be read.",
-			failure,
+			"[storefront] Checkout configuration unavailable.",
 		);
 		return { refusal: STORE_REFUSED };
 	}
 	const { api, store, origins, pageOrigin, returnRefusals, stale } = connection;
 	try {
 		const { key, resend } = data;
-		const { quoteId, confirmationToken, affiliateCode, termsAccepted } = inputs;
+		const { quoteId, confirmationToken, affiliateCode, termsAccepted, marketingConsent } = inputs;
 		if (inputs.accountId !== store) return { refusal: STORE_REFUSAL };
 		const shippingAddress = addressOf(inputs.shippingAddress);
 		const returnUrl = pageReturnUrl(inputs.returnUrl);
@@ -1207,6 +1209,7 @@ export async function chargeFor(
 			(affiliateCode !== undefined &&
 				(typeof affiliateCode !== "string" ||
 					!AFFILIATE_CODE.test(affiliateCode))) ||
+			(marketingConsent !== undefined && marketingConsent !== true) ||
 			(termsAccepted !== undefined && termsAccepted !== true) ||
 			(resend !== undefined && resend !== true)
 		) {
@@ -1267,9 +1270,12 @@ export async function chargeFor(
 			// payment for the seller to see. It follows the attempt's own inputs,
 			// never the live setting, so a resend after a redeploy that flips it
 			// is the same request under the key.
-			...(termsAccepted === true
-				? { metadata: { terms_accepted: "true" } }
-				: {}),
+			...(termsAccepted || marketingConsent ? {
+				metadata: {
+					...(termsAccepted ? { terms_accepted: "true" } : {}),
+					...(marketingConsent ? { buudy_email_opt_in: "true" } : {}),
+				},
+			} : {}),
 		};
 		send = (timeoutInSeconds) =>
 			api.payments.create(body, {

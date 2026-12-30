@@ -575,7 +575,28 @@ export function getProductProtocolTiers(product: Product): ProtocolTier[] | null
     ];
   }
 
-  // All 30ml Serums
+  if (product.id === "buudy-light-activating-hyaluronic-serum") {
+    // Whop prices every quantity of this variant at the same unit price.
+    return [1, 3, 6].map((tier) => {
+      const priceCents = product.priceCents * tier;
+      const compareAtCents = (product.compareAtCents ?? product.priceCents) * tier;
+      return {
+        tier,
+        label: "BUY " + tier,
+        subtitle: tier === 1 ? "1 Bottle (30ml) · Daily Hydration"
+          : tier === 3 ? "3 Bottles (90ml) · Full 90-Day Protocol" : "6 Bottles (180ml) · 6-Month Protocol",
+        price: priceCents / 100,
+        compareAt: compareAtCents / 100,
+        priceCents,
+        compareAtCents,
+        badge: tier === 3 ? "MOST POPULAR" : null,
+        details: "£" + (product.priceCents / 100).toFixed(2) + " each",
+        savingsText: tier === 1 ? null : "Save £" + (compareAtCents - priceCents) / 100,
+      };
+    });
+  }
+
+  // All other 30ml serums
   let tier1Action = "Daily Hydration";
   if (slug.includes("peptide")) tier1Action = "Post-Light Collagen Lock";
   else if (slug.includes("prebiotic")) tier1Action = "Microbiome & Barrier Balance";

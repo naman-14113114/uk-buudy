@@ -512,6 +512,7 @@ export async function payQuote(
 		confirmationToken: string;
 		address: Address;
 		affiliateCode?: string;
+		marketingConsent?: boolean;
 		termsAccepted?: boolean;
 		requote: Requote;
 		run: ChargeRun;
@@ -531,6 +532,7 @@ export async function payQuote(
 			shippingAddress: input.address,
 			returnUrl: flow.returnUrl(tag, returnToken),
 			affiliateCode: input.affiliateCode,
+			...(input.marketingConsent ? { marketingConsent: true } : {}),
 			...(input.termsAccepted ? { termsAccepted: true } : {}),
 		},
 		origin: order.origin,

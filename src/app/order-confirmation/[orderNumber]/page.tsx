@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { getCurrentAccount } from "@/lib/account";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -40,6 +42,8 @@ export default async function OrderConfirmationPage({
   params,
 }: OrderConfirmationPageProps) {
   const { orderNumber } = await params;
+  const { user } = await getCurrentAccount();
+  if (!user) redirect("/order-tracking");
 
   if (!isSupabaseAdminConfigured()) {
     return <OrderSetupNotice orderNumber={orderNumber} />;
@@ -49,6 +53,7 @@ export default async function OrderConfirmationPage({
   const { data, error } = await admin
     .from("orders")
     .select("*, order_items(*)")
+    .eq("user_id", user.id)
     .eq("order_number", orderNumber)
     .maybeSingle();
   const order = data as OrderWithItems | null;

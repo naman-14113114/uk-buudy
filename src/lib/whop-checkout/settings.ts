@@ -6,7 +6,7 @@ export const CHECKOUT_SETTINGS = {
 	// The UK storefront defaults to GBP. A shopper's explicit currency or
 	// country choice still wins in product, cart and checkout quotes.
 	defaultPresentment: "GB",
-	shipCountries: ["US", "CA", "GB", "AU", "NZ"],
+	shipCountries: ["GB", "US", "CA", "AU", "NZ"],
 	// Whop's API doesn't expose a seller's "require terms agreement" setting, so
 	// it is set here. A wallet sheet has no terms box, so product pages then show
 	// no wallet buttons.

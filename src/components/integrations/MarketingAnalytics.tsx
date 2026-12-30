@@ -61,14 +61,17 @@ function initGa4() {
         "www.bestproductverdict.com",
         "buudy.co.uk",
         "www.buudy.co.uk",
-        "buudy.com",
-        "www.buudy.com",
       ],
       accept_incoming: true,
     });
     window.gtag("config", GOOGLE_ADS_ID);
     window.__buudyGa4Ready = true;
   }
+}
+
+function analyticsPath() {
+  const { pathname, search } = window.location;
+  return pathname === "/order-complete" ? pathname : pathname + search;
 }
 
 function trackGa4PageView() {
@@ -78,8 +81,8 @@ function trackGa4PageView() {
 
   window.gtag("config", GA4_MEASUREMENT_ID, {
     page_title: document.title,
-    page_location: window.location.href,
-    page_path: `${window.location.pathname}${window.location.search}`,
+    page_location: window.location.origin + analyticsPath(),
+    page_path: analyticsPath(),
   });
 }
 
@@ -123,7 +126,7 @@ export function MarketingAnalytics() {
   }, []);
 
   useEffect(() => {
-    const path = `${window.location.pathname}${window.location.search}`;
+    const path = analyticsPath();
 
     if (lastTrackedPath.current === path) {
       return;
@@ -134,7 +137,7 @@ export function MarketingAnalytics() {
     if (lastTrackedPath.current && window.uetq) {
       window.uetq.push("event", "page_view", {
         page_path: path,
-        page_location: window.location.href,
+        page_location: window.location.origin + analyticsPath(),
         page_title: document.title,
       });
     }
@@ -142,7 +145,7 @@ export function MarketingAnalytics() {
     if (lastTrackedPath.current && window.bingPrimaryUetq) {
       window.bingPrimaryUetq.push("event", "page_view", {
         page_path: path,
-        page_location: window.location.href,
+        page_location: window.location.origin + analyticsPath(),
         page_title: document.title,
       });
     }

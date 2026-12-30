@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Order Confirmed",
+  title: "Order status",
   robots: { index: false, follow: false },
 };
 
@@ -30,8 +30,9 @@ export default async function OrderCompleteRoutePage({
 }) {
   const rawSearch = await searchParams;
   const search: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(rawSearch)) {
-    search[k] = Array.isArray(v) ? v[0] : v;
+  for (const key of ["payment_id", "payment", "receipt_id", "order", "rt", "status"]) {
+    const value = rawSearch[key];
+    if (typeof value === "string") search[key] = value;
   }
 
   const paymentId = paymentIdFrom(search);

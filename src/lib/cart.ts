@@ -6,6 +6,8 @@ import {
   FILTER_SUBSCRIBE_45_PLAN_ID,
   FILTER_SUBSCRIBE_90_PLAN_ID,
   isWhopSubscriptionPlan,
+  resolveWhopPlanIdForLine,
+  resolveWhopPromoCode,
   SHOWERHEAD_ONETIME_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
@@ -77,7 +79,6 @@ export const VALID_PROMO_CODES: Record<
     type: "gift_card",
     minProductUnitPriceCents: 9001,
   },
-  VIP50: { code: "VIP50", discountCents: 5000, type: "promo" },
 };
 
 export const emptyCart: CartState = {
@@ -94,7 +95,7 @@ export function normalizeManualPromoCode(code: string | null | undefined) {
 
 export function getPromoCodeConfig(code: string | null | undefined) {
   const normalized = normalizeManualPromoCode(code);
-  return VALID_PROMO_CODES[normalized] || null;
+  return Object.hasOwn(VALID_PROMO_CODES, normalized) ? VALID_PROMO_CODES[normalized] : null;
 }
 
 export function isValidManualPromoCode(code: string | null | undefined) {
@@ -104,6 +105,12 @@ export function isValidManualPromoCode(code: string | null | undefined) {
 export function getAppliedManualPromoCode(code: string | null | undefined) {
   const config = getPromoCodeConfig(code);
   return config ? config.code : "";
+}
+
+export function canCombinePromos(codes: string[]) {
+  if (codes.length <= 1) return true;
+  const seasonal = ["HOLIDAY10", "CYBERMONDAY10", "CHRISTMAS10", "BLACKFRIDAY10"];
+  return codes.length === 2 && codes.includes("BUUDY10") && codes.some((code) => seasonal.includes(code));
 }
 
 export function getPromoDiscountCents(code: string | null | undefined): number {
@@ -260,6 +267,16 @@ export function getProtocolCartDetails(product: Product, quantity: number) {
       unitPriceCents: 9900,
       compareAtCents: 11900,
       subtitle: "1 Bottle (140ml) · Daily Purifying & Balancing",
+    };
+  }
+
+  if (product.id === "buudy-light-activating-hyaluronic-serum") {
+    return {
+      unitPriceCents: product.priceCents,
+      compareAtCents: product.compareAtCents,
+      subtitle: quantity === 3 ? "3 Bottles (90ml) · Full 90-Day Protocol"
+        : quantity === 6 ? "6 Bottles (180ml) · 6-Month Protocol"
+        : quantity === 1 ? "1 Bottle (30ml) · Daily Hydration" : quantity + " Bottles (30ml each)",
     };
   }
 
@@ -571,11 +588,10 @@ export function calculateCartTotals(
   );
   const savingsCents = Math.max(compareAtCents - subtotalCents, 0);
 
-  // Sum unique applied promo code discounts (respecting per-product min price rules)
-  const totalPromoDiscountCents = uniqueAppliedCodes.reduce((acc, code) => {
-    if (!isPromoCodeEligibleForLines(code, lines)) return acc;
-    return acc + getPromoDiscountCents(code);
-  }, 0);
+  // Whop takes one code. Use the same combined offer as the checkout URL.
+  const planIds = productLines.map(resolveWhopPlanIdForLine).filter((p): p is string => Boolean(p));
+  const applicable = uniqueAppliedCodes.filter((code) => isPromoCodeEligibleForLines(code, lines));
+  const totalPromoDiscountCents = getPromoDiscountCents(resolveWhopPromoCode(applicable, planIds));
   const promoEligibleSubtotalCents = productLines.reduce(
     (total, line) => total + line.unitPriceCents * line.quantity,
     0,

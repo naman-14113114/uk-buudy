@@ -14,7 +14,8 @@ export function SeededAddress(props: {
 	onReady?: () => void;
 }) {
 	const [defaultValues] = useState(() =>
-		props.seed ? { address: props.seed.address } : undefined,
+		props.seed ? { address: props.seed.address }
+			: props.mode === "shipping" ? { address: { country: "GB" } } : undefined,
 	);
 	return (
 		<AddressElement

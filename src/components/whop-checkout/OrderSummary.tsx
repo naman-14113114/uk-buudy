@@ -53,6 +53,7 @@ const FILTER_SUB_90_PLAN = "plan_CPy1iswohfHXl";
 
 function summaryLineImage(planId: string | null, title: string, fallback: string): string {
 	if (planId === MASK_BUNDLE_PLAN) return MASK_GALLERY_FIRST_IMAGE;
+	if (planId === "plan_l0AqhpIR9dKJj") return "/images/products/buudy-ipl/hero.png";
 	if (
 		planId === SHOWERHEAD_ONETIME_PLAN ||
 		planId === SHOWERHEAD_SUB_45_PLAN ||
@@ -173,9 +174,6 @@ export function PromoCode(props: { promo: PromoControls }) {
 	const [open, setOpen] = useState(
 		() => Boolean(promo.applied || promo.error || promo.draft.trim()),
 	);
-	useEffect(() => {
-		if (promo.applied || promo.error) setOpen(true);
-	}, [promo.applied, promo.error]);
 	if (!promo.visible) return null;
 
 	if (promo.applied) {
@@ -204,7 +202,7 @@ export function PromoCode(props: { promo: PromoControls }) {
 		);
 	}
 
-	if (!open) {
+	if (!open && !promo.error && !promo.draft.trim()) {
 		return (
 			<div className="ck-promo ck-promo-collapsed">
 				<button

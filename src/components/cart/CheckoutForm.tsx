@@ -10,7 +10,7 @@ import {
   pickAttributionFromSearch,
 } from "@/lib/attribution";
 import { calculateCartTotals, getAppliedManualPromoCode, promoCode } from "@/lib/cart";
-import { buildFastWhopCheckoutUrl } from "@/lib/checkout";
+import { CHECKOUT_ORIGIN, buildFastWhopCheckoutUrl } from "@/lib/checkout";
 import { useCart, writeCheckoutSnapshot } from "./CartProvider";
 
 export type CheckoutCustomer = {
@@ -44,8 +44,6 @@ export function CheckoutForm({
     lines,
     giftMessage,
     activePromoCodes,
-    manualPromoCode,
-    manualPromoCodes,
     applyManualPromoCode,
   } = useCart();
   const [isRedirecting, setIsRedirecting] = useState(false);
@@ -77,11 +75,7 @@ export function CheckoutForm({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const hasOverride = params.has("country");
-    if (!hasOverride && cachedGeoCountry !== undefined) {
-      setHasKnownCountry(Boolean(cachedGeoCountry));
-      setIsMorocco(cachedGeoCountry === "MA" || cachedGeoCountry === "MOROCCO");
-      return;
-    }
+    if (!hasOverride && cachedGeoCountry !== undefined) return;
     const countryParam = params.get("country")
       ? `?country=${encodeURIComponent(params.get("country")!)}`
       : "";
@@ -141,18 +135,18 @@ export function CheckoutForm({
       const promoInput = document.querySelector('input[aria-label="Promo code"]') as HTMLInputElement | null;
       if (promoInput?.value) {
         const canonical = getAppliedManualPromoCode(promoInput.value);
-        if (canonical) {
-          extraCode = canonical;
-          applyManualPromoCode(canonical);
+        if (!canonical || !applyManualPromoCode(canonical)) {
+          setError("This code cannot be applied to your bag. Check your discounts or clear the code to continue.");
+          return;
         }
+        extraCode = canonical;
       }
     }
 
     const appliedCodesList = Array.from(
       new Set(
         [
-          ...(manualPromoCodes || []),
-          manualPromoCode,
+          ...activePromoCodes,
           extraCode,
         ]
           .map((c) => getAppliedManualPromoCode(c))
@@ -204,9 +198,15 @@ export function CheckoutForm({
           }),
         });
 
-        const data = (await response.json()) as { checkoutUrl?: string; error?: string };
-        if (!response.ok || !data.checkoutUrl) throw new Error(data.error || "Could not prepare checkout.");
+        const data = (await response.json().catch(() => null)) as { checkoutUrl?: string; error?: string } | null;
+        if (!response.ok || !data?.checkoutUrl) {
+          throw new Error(data?.error || "We couldn’t prepare checkout. Refresh your bag and try again.");
+        }
         checkoutUrl = data.checkoutUrl;
+      }
+      const destination = new URL(checkoutUrl);
+      if (destination.origin !== CHECKOUT_ORIGIN || !/^\/checkout\/plan_[A-Za-z0-9]+$/.test(destination.pathname)) {
+        throw new Error("We couldn’t open checkout. Refresh your bag and try again.");
       }
 
       // Both paths whitelist attribution. Suppress the referrer so unrelated

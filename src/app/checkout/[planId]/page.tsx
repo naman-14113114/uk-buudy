@@ -55,8 +55,8 @@ export default async function CheckoutRoutePage({
             settings: settingsFingerprint(),
           }),
       );
-    } catch (err) {
-      console.error("[checkout/[planId]] SSR load failed:", err);
+    } catch {
+      console.error("[checkout] Unable to load checkout.");
       loaded = null;
     }
   }

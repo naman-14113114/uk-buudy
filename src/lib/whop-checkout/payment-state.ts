@@ -87,8 +87,9 @@ function statedError(error: PaymentError | null): boolean {
 export function classifyPayment(payment: PaymentState): PaymentKind {
 	switch (payment.status) {
 		case "succeeded":
-		case "requires_capture":
 			return "settled";
+		case "requires_capture":
+			return "clearing";
 		case "processing":
 			return payment.settling ? "clearing" : "undecided";
 		case "requires_action":

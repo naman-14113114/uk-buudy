@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { preloadHints, type WhopConstructor } from "@whop/elements";
 import {
@@ -273,7 +274,6 @@ function getUKEndOfDayTimeLeft() {
 function useUKMidnightCountdown() {
 	const [time, setTime] = useState({ h: "--", m: "--", s: "--" });
 	useEffect(() => {
-		setTime(getUKEndOfDayTimeLeft());
 		const id = window.setInterval(() => {
 			setTime(getUKEndOfDayTimeLeft());
 		}, 1000);
@@ -529,9 +529,9 @@ export function CheckoutPageClient({
 	const linkCode = linkInputsOf(search).promoCode ?? "";
 	const order = loaded && !("refused" in loaded) ? loaded : null;
 
-	const [elements, setElements] = useState<Promise<WhopConstructor> | null>(
-		() => (typeof window !== "undefined" && order ? loadElements() : null),
-	);
+	const hasOrder = Boolean(order);
+	const elements = useMemo<Promise<WhopConstructor> | null>(() =>
+		typeof window !== "undefined" && hasOrder ? loadElements() : null, [hasOrder]);
 	const [email, setEmail] = useState<EmailValue>({
 		email: "",
 		complete: false,
@@ -546,12 +546,6 @@ export function CheckoutPageClient({
 	const [elementsFailure, setElementsFailure] = useState<{
 		retry: () => void;
 	} | null>(null);
-
-	useEffect(() => {
-		if (!order || elements) return;
-		setElements(loadElements());
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [Boolean(order), Boolean(elements)]);
 
 	if (loaded && "refused" in loaded && loaded.gone) {
 		return <CartLinesGone gone={loaded.gone} planId={planId} search={search} />;
@@ -569,9 +563,9 @@ export function CheckoutPageClient({
 		return (
 			<CheckoutNotice title="This order can't be checked out">
 				{loaded.refused}{" "}
-				<a href="/" style={{ color: "var(--brand)" }}>
+				<Link prefetch={false} href="/" style={{ color: "var(--brand)" }}>
 					Go back to the store
-				</a>
+				</Link>
 				.
 			</CheckoutNotice>
 		);
@@ -581,9 +575,9 @@ export function CheckoutPageClient({
 		return (
 			<CheckoutNotice title="We can't find this checkout">
 				This product is no longer available.{" "}
-				<a href="/" style={{ color: "var(--brand)" }}>
+				<Link prefetch={false} href="/" style={{ color: "var(--brand)" }}>
 					Go back to the store
-				</a>{" "}
+				</Link>{" "}
 				and try again.
 			</CheckoutNotice>
 		);
@@ -650,8 +644,9 @@ function Checkout(props: {
 	const [phoneDraft, setPhoneDraft] = useState("");
 	const phone = billingPhone(phoneDraft);
 	const [summaryOpen, setSummaryOpen] = useState(false);
+	const [marketingConsent, setMarketingConsent] = useState(false);
 	const [termsAccepted, setTermsAccepted] = useState(false);
-	const [paymentChoice, setPaymentChoice] = useState<
+	const [chosenMethod, setPaymentChoice] = useState<
 		"card" | "apple_pay" | "google_pay"
 	>("card");
 
@@ -725,6 +720,7 @@ function Checkout(props: {
 		takesHandedQuote: true,
 		setError,
 		payerEmail: emailValue.complete ? emailValue.email.trim() : undefined,
+		marketingConsent: () => marketingConsent,
 		termsAccepted: () =>
 			CHECKOUT_SETTINGS.requireTermsAgreement && termsAccepted,
 		requests,
@@ -860,13 +856,10 @@ function Checkout(props: {
 		(!walletPrimed || promoPending || currencyPending || termsUnmet);
 	const leftoverAttempt = props.charge.stored && !submitting;
 
-	useEffect(() => {
-		if (paymentChoice === "apple_pay" && !walletShown.applePay) {
-			setPaymentChoice("card");
-		} else if (paymentChoice === "google_pay" && !walletShown.googlePay) {
-			setPaymentChoice("card");
-		}
-	}, [paymentChoice, walletShown.applePay, walletShown.googlePay]);
+	const paymentChoice =
+		(chosenMethod === "apple_pay" && !walletShown.applePay) ||
+		(chosenMethod === "google_pay" && !walletShown.googlePay)
+			? "card" : chosenMethod;
 
 	const promoBox = promoShown({
 		asked: promoAsked,
@@ -974,7 +967,7 @@ function Checkout(props: {
 							fallback={
 								props.elementsFailed ? (
 									<p className="ck-panel-error">
-										Payment details couldn't load. Check your connection, then{" "}
+										Payment details couldn&apos;t load. Check your connection, then{" "}
 										<button
 											className="ck-link-button"
 											type="button"
@@ -1023,7 +1016,7 @@ function Checkout(props: {
 										onChange={buyer.setEmail}
 										onError={showPanelError}
 									/>
-									<EmailMarketingConsent email={emailValue.email} complete={emailValue.complete} items={order.lines.map(({ planId, quantity }) => ({ planId, quantity }))} promoCode={quote?.promoCode ?? null} />
+									<EmailMarketingConsent checked={marketingConsent} onChange={setMarketingConsent} />
 								</div>
 
 								<div id="ck-delivery" className="ck-section">
@@ -1225,7 +1218,7 @@ function Checkout(props: {
 																			Express {option.label} Checkout
 																		</p>
 																		<p className="ck-pm-wallet-desc">
-																			After clicking "Pay with {option.label}", {option.label} will open to complete your purchase securely.
+																			After clicking &quot;Pay with {option.label}&quot;, {option.label} will open to complete your purchase securely.
 																		</p>
 																	</div>
 																) : null}
@@ -1241,7 +1234,7 @@ function Checkout(props: {
 										</p>
 									) : termsRequired && order.policiesUnread ? (
 										<p className="ck-error" role="alert">
-											We couldn't load the store's policies.{" "}
+											We couldn&apos;t load the store&apos;s policies.{" "}
 											<button
 												className="ck-link-button"
 												type="button"
@@ -1264,7 +1257,7 @@ function Checkout(props: {
 									) : null}
 									{taxUnavailable ? (
 										<p className="ck-error">
-											We couldn't calculate tax for your order.
+											We couldn&apos;t calculate tax for your order.
 											<button
 												className="ck-link-button"
 												type="button"
@@ -1425,9 +1418,9 @@ function Checkout(props: {
 
 						<div className="ck-policies">
 							{STORE.policyLinks.map((link) => (
-								<a key={link.href} href={link.href}>
+								<Link prefetch={false} key={link.href} href={link.href}>
 									{link.label}
-								</a>
+								</Link>
 							))}
 						</div>
 					</div>

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { onCartUnreadable, useCartStore } from "@/lib/whop-checkout/cart-bridge";
 import {
@@ -32,16 +33,12 @@ import { documentVisibility } from "@/lib/whop-checkout/use-page-visibility";
 import { declinedNote } from "@/lib/whop-checkout/messages";
 import {
 	type Amount,
-	amountOf,
 	money,
 	type OrderItem,
-	paymentBreakdown,
 } from "@/lib/whop-checkout/order";
 import { readPaymentState } from "@/lib/whop-checkout/order.functions";
 import {
-	isRecord,
 	ORDER_PARAM,
-	PAYMENT_ID,
 	RETURN_TOKEN_PARAM,
 } from "@/lib/whop-checkout/shared";
 import { MASK_GALLERY_FIRST_IMAGE } from "@/lib/whop-checkout/media";
@@ -125,10 +122,6 @@ export type Order = {
 	tax: Amount | null;
 };
 
-function asText(value: unknown): string {
-	return typeof value === "string" ? value : "";
-}
-
 function productThumbnailFor(planId: string, label: string): string {
 	if (planId === MASK_BUNDLE_PLAN) return MASK_GALLERY_FIRST_IMAGE;
 	if (planId === TORCH_PLAN) {
@@ -147,6 +140,7 @@ function productThumbnailFor(planId: string, label: string): string {
 		return "https://www.buudy.co.uk/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp";
 	}
 	const lower = label.toLowerCase();
+	if (planId === "plan_l0AqhpIR9dKJj") return "/images/products/buudy-ipl/hero.png";
 	if (lower.includes("3-pack")) {
 		return "/images/products/buudy-replacement-filter/05-filter-3pack-bundle.webp";
 	}
@@ -172,23 +166,6 @@ function productThumbnailFor(planId: string, label: string): string {
 		return "https://www.buudy.co.uk/images/products/skincare-ebook/skincare-ebook.png";
 	}
 	return MASK_GALLERY_FIRST_IMAGE;
-}
-
-function maskEmail(email: string | null | undefined): string | null {
-	if (!email) return null;
-	const at = email.indexOf("@");
-	if (at < 1) return null;
-	return `${email[0]}***${email.slice(at)}`;
-}
-
-function paymentIdFrom(search: Record<string, unknown>): string {
-	for (const key of ["payment_id", "payment", "receipt_id"]) {
-		const value = search[key];
-		if (typeof value === "string" && PAYMENT_ID.test(value)) {
-			return value;
-		}
-	}
-	return "";
 }
 
 async function loadOrder({ data }: { data: { paymentId: string; seen?: string } }): Promise<Order | PaymentMissing | PaymentCheck | null> {
@@ -1134,7 +1111,7 @@ export function OrderSummary({ order }: { order: Order }) {
 				) : null}
 				{order.total !== null ? (
 					<div className="oc-total">
-						<span>Total paid</span>
+						<span>{order.state.status === "succeeded" ? "Total paid" : "Order total"}</span>
 						<span>
 							<span className="oc-currency">
 								{order.total.money.currency.toUpperCase()}
@@ -1144,7 +1121,7 @@ export function OrderSummary({ order }: { order: Order }) {
 					</div>
 				) : null}
 				{order.tax ? null : (
-					<p className="oc-tax">Includes any sales tax collected at payment.</p>
+					<p className="oc-tax">Includes applicable taxes.</p>
 				)}
 			</div>
 
@@ -1160,23 +1137,15 @@ export function OrderSummary({ order }: { order: Order }) {
 }
 
 function Details({ order }: { order: Order }) {
-	const [paidOn, setPaidOn] = useState<string | null>(null);
-	useEffect(() => {
-		setPaidOn(
-			order.paidAt
-				? new Date(order.paidAt).toLocaleDateString("en-GB", {
-						year: "numeric",
-						month: "long",
-						day: "numeric",
-					})
-				: null,
-		);
-	}, [order.paidAt]);
+	const paidOn = order.paidAt && order.state.status === "succeeded"
+		? new Date(order.paidAt).toLocaleDateString("en-GB", {
+			year: "numeric", month: "long", day: "numeric", timeZone: "Europe/London",
+		}) : null;
 	const rows: Array<{ label: string; value: string }> = [
 		{ label: "Order reference", value: order.paymentId },
 	];
 	if (order.maskedEmail) {
-		rows.push({ label: "Receipt emailed to", value: order.maskedEmail });
+		rows.push({ label: "Order email", value: order.maskedEmail });
 	}
 	if (order.shipping?.name || order.shipping?.place) {
 		rows.push({
@@ -1191,8 +1160,8 @@ function Details({ order }: { order: Order }) {
 	return (
 		<section className="oc-card" aria-label="Order details">
 			<div className="oc-card-head">
-				<h2 className="oc-heading">Order Receipt Details</h2>
-				<span className="oc-subtag">Verified Record</span>
+				<h2 className="oc-heading">Order details</h2>
+				<span className="oc-subtag">{order.state.status === "succeeded" ? "Payment received" : "Payment pending"}</span>
 			</div>
 			<div className="oc-detail">
 				{rows.map((row) => (
@@ -1230,8 +1199,8 @@ const FACES: Record<
 	confirmed: {
 		soft: false,
 		eyebrow: "Order Confirmed",
-		title: "your glow ritual is reserved.",
-		lede: "Your payment has been accepted and your parcel is now in our priority dispatch queue.",
+		title: "your order is confirmed.",
+		lede: "We’ve received your payment.",
 		nextSteps: true,
 		back: false,
 	},
@@ -1247,8 +1216,8 @@ const FACES: Record<
 		soft: true,
 		eyebrow: "Payment Clearing",
 		title: "Thanks — your payment is clearing",
-		lede: "Your bank is finalising authorisation. You do not need to pay again — we will email your receipt the second it settles.",
-		nextSteps: true,
+		lede: "Your payment is still pending. Please wait for your receipt before trying again.",
+		nextSteps: false,
 		back: false,
 	},
 	awaiting: {
@@ -1303,7 +1272,7 @@ export function OrderCompleteView({
 		<header className="oc-header">
 			<div className="oc-header-accent" />
 			<div className="oc-header-inner">
-				<a className="oc-brand-link" href="/" aria-label="Buudy Home">
+				<Link prefetch={false} className="oc-brand-link" href="/" aria-label="Buudy Home">
 					{wordmarkFailed || !STORE.wordmark.src ? (
 						<span className="oc-wordmark-text">{STORE.wordmark.alt}</span>
 					) : (
@@ -1315,7 +1284,7 @@ export function OrderCompleteView({
 							onError={() => setWordmarkFailed(true)}
 						/>
 					)}
-				</a>
+				</Link>
 				<span className="oc-header-pill">
 					<ShieldIcon />
 					Insured Tracked Dispatch · Dedicated UK Care
@@ -1384,9 +1353,9 @@ export function OrderCompleteView({
 							</p>
 							<div className="oc-trust-row">
 								<div className="oc-actions">
-									<a className="oc-button" href={STORE.continueShopping.href}>
+									<Link prefetch={false} className="oc-button" href={STORE.continueShopping.href}>
 										{STORE.continueShopping.label}
-									</a>
+									</Link>
 									{supportLinks}
 								</div>
 							</div>
@@ -1418,9 +1387,9 @@ export function OrderCompleteView({
 							</p>
 							<div className="oc-trust-row">
 								<div className="oc-actions">
-									<a className="oc-button" href={STORE.continueShopping.href}>
+									<Link prefetch={false} className="oc-button" href={STORE.continueShopping.href}>
 										Back to Store
-									</a>
+									</Link>
 									{supportLinks}
 								</div>
 							</div>
@@ -1440,15 +1409,14 @@ export function OrderCompleteView({
 				<main className="oc-shell">
 					<div className="oc-main">
 						<section className="oc-hero-card">
-							<div className="oc-mark">
-								<CheckIcon />
+							<div className="oc-mark oc-mark-soft">
+								<ClockIcon />
 							</div>
-							<p className="oc-eyebrow">Thank You</p>
-							<h1 className="oc-title">Your order is being confirmed</h1>
+							<p className="oc-eyebrow">Order status</p>
+							<h1 className="oc-title">We couldn&apos;t verify this order</h1>
 							<p className="oc-lede">
-								We couldn&apos;t display your live receipt summary in this browser
-								session, but if your payment succeeded, your full confirmation email
-								is already on its way to your inbox.
+								Open the receipt in the browser you used at checkout. If you tried
+								to pay, check your email or contact support before trying again.
 							</p>
 							<div className="oc-trust-row">
 								<div className="oc-actions">
@@ -1463,12 +1431,12 @@ export function OrderCompleteView({
 									>
 										{STORE.support.label}
 									</a>
-									<a
+									<Link prefetch={false}
 										className="oc-button oc-button-ghost"
 										href={STORE.continueShopping.href}
 									>
 										{STORE.continueShopping.label}
-									</a>
+									</Link>
 								</div>
 							</div>
 						</section>
@@ -1497,9 +1465,7 @@ export function OrderCompleteView({
 		{
 			title: "Order Confirmed & Reserved",
 			time: "Completed",
-			copy: order.maskedEmail
-				? `Your payment is verified and your confirmation email is heading to ${order.maskedEmail} (check Promotions or Spam if not in Primary).`
-				: "Your payment is verified and your confirmation receipt is heading to your inbox.",
+			copy: "Keep your order reference for tracking and support. Check your inbox and spam folder for your receipt.",
 			done: true,
 		},
 		{
@@ -1540,9 +1506,9 @@ export function OrderCompleteView({
 						<h1 className="oc-title">{heroTitle}</h1>
 						<p className="oc-lede">
 							{face.lede}{" "}
-							{order.maskedEmail && !confirming ? (
+							{order.maskedEmail && !confirming && state === "confirmed" ? (
 								<>
-									Confirmation sent to <strong>{order.maskedEmail}</strong>.
+									Your order email is <strong>{order.maskedEmail}</strong>.
 								</>
 							) : null}
 						</p>
@@ -1664,11 +1630,9 @@ export function OrderCompleteView({
 					<Details order={order} />
 
 					<section className="oc-help-banner" aria-label="Customer support and tracking">
-						<h2>Need Anything? We&apos;re Here Every Step.</h2>
+						<h2>Need help with your order?</h2>
 						<p>
-							Check live dispatch status anytime or message our UK support team directly
-							with reference <strong>{order.paymentId}</strong> — you will always hear
-							back from a real person.
+							Contact our UK support team with your order reference <strong>{order.paymentId}</strong>.
 						</p>
 						<div className="oc-actions">
 							{face.back ? backToCheckout : null}
@@ -1689,12 +1653,12 @@ export function OrderCompleteView({
 							>
 								Email support@buudy.co.uk
 							</a>
-							<a
+							<Link prefetch={false}
 								className="oc-button oc-button-ghost"
 								href={STORE.continueShopping.href}
 							>
 								{STORE.continueShopping.label}
-							</a>
+							</Link>
 						</div>
 					</section>
 				</div>
@@ -1762,7 +1726,11 @@ export function OrderCompletePageClient({
 	const items = order?.items;
 	const [attemptPage, setAttemptPage] = useState<string | null>(null);
 	useEffect(() => {
-		if (paymentId) setAttemptPage(attemptPageFor(paymentId, tabStorage));
+		const frame = requestAnimationFrame(() => {
+			const page = paymentId ? attemptPageFor(paymentId, tabStorage) : null;
+			setAttemptPage(page?.startsWith("/checkout/") ? page : null);
+		});
+		return () => cancelAnimationFrame(frame);
 	}, [paymentId]);
 	useEffect(() => {
 		if (!paymentId || !paymentState || !items) return;
@@ -1822,7 +1790,7 @@ export function OrderCompletePageClient({
 			w.bingPrimaryUetq.push("event", "UK - Purchase", {
 				event_category: "ecommerce",
 				event_action: "purchase",
-				event_label: "Buudy LED Mask",
+				event_label: order.lines.map((line) => line.label).join(", "),
 				event_value: revenue,
 				revenue_value: revenue,
 				currency,
@@ -1839,7 +1807,7 @@ export function OrderCompletePageClient({
 			w.uetq.push("event", "UK - Purchase", {
 				event_category: "ecommerce",
 				event_action: "purchase",
-				event_label: "Buudy LED Mask",
+				event_label: order.lines.map((line) => line.label).join(", "),
 				event_value: revenue,
 				revenue_value: revenue,
 				currency,

@@ -14,6 +14,7 @@ import type {
 } from "./charge-attempt";
 import type { PaymentState } from "./payment-state";
 import { STORE_UPDATED } from "./messages";
+import { isStorePlan } from "../checkout";
 import { isRecord } from "./shared";
 import {
   CHARGE_CALLS,
@@ -202,7 +203,7 @@ export async function handleReadPaymentState(data: {
 export async function handleReadVariantMethods(data: {
   planId: string;
 }): Promise<MethodsRead> {
-  if (!isRecord(data) || typeof data.planId !== "string") {
+  if (!isRecord(data) || typeof data.planId !== "string" || !isStorePlan(data.planId)) {
     return { configuration: NO_WALLETS };
   }
   const [read = { failed: true }] = await planConfigurations(

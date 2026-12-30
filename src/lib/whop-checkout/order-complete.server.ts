@@ -1,3 +1,4 @@
+import { hasAccess } from "./access.server";
 import type { OrderItem } from "./order";
 import { readPayment, type OrderPayment } from "./order.server";
 import { amountOf, paymentBreakdown, type Amount } from "./order";
@@ -106,7 +107,7 @@ export async function handleLoadOrderComplete(
 ): Promise<OrderCompleteData | PaymentMissing | PaymentCheck | null> {
   const request = isRecord(input) ? input : {};
   const { paymentId, seen } = request;
-  if (typeof paymentId !== "string") return null;
+  if (typeof paymentId !== "string" || !hasAccess(paymentId)) return null;
   const read = await readPayment(
     paymentId,
     typeof seen === "string" ? seen : undefined,

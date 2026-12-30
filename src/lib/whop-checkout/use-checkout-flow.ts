@@ -26,18 +26,20 @@ type CheckoutFlowProps = {
 	methodsKnown?: boolean;
 	openingQuotes?: OpeningQuotes;
 	takesHandedQuote?: boolean;
+	marketingConsent?: () => boolean;
 	termsAccepted?: () => boolean;
 	onItemsRefused?: () => void;
 };
 
 export function useCheckoutFlow(props: CheckoutFlowProps) {
 	const { order, charge, search, adaptivePricing, onItemsRefused } = props;
-	const linkInputsRef = useRef<LinkInputs>({});
 	const orderKey = orderKeyOf(order);
-	linkInputsRef.current = useMemo(
+	const linkInputs = useMemo(
 		() => landingLinkInputs(search, tabStorage, orderKey),
 		[search, orderKey],
 	);
+	const linkInputsRef = useRef<LinkInputs>(linkInputs);
+	useEffect(() => { linkInputsRef.current = linkInputs; }, [linkInputs]);
 	useEffect(() => keepLinkCodes(search, tabStorage), [search]);
 	const quoted = useCheckoutQuote({
 		order,
@@ -63,6 +65,7 @@ export function useCheckoutFlow(props: CheckoutFlowProps) {
 		quoteTicket: quoted.quoteTicket,
 		retireQuote: quoted.retireQuote,
 		onBusyChange: props.onBusyChange,
+		marketingConsent: props.marketingConsent,
 		termsAccepted: props.termsAccepted,
 	});
 	const wallet = useWalletSheet({
@@ -106,8 +109,8 @@ export function useCheckoutFlow(props: CheckoutFlowProps) {
 		// Recovery navigation follows the same retained affiliate and current
 		// coupon as the native payment flow, including a removed/refused coupon.
 		effectiveLinkInputs: {
-			affiliateCode: linkInputsRef.current.affiliateCode,
-			promoCode: quoted.promoRef.current ?? undefined,
+			affiliateCode: linkInputs.affiliateCode,
+			promoCode: quoted.promoAsked ?? undefined,
 		},
 	};
 }

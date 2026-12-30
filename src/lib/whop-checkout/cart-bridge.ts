@@ -71,6 +71,8 @@ function clear() {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem("buudy-cart-v1");
+    window.dispatchEvent(new Event("buudy:cart-cleared"));
     window.localStorage.removeItem("buudy-cart-checkout-snapshot-v1");
     window.dispatchEvent(new Event("storage"));
   } catch {
@@ -95,9 +97,12 @@ export function useCartStore<T>(selector: CartSelector<T>): T {
   }, []);
 
   useEffect(() => {
-    sync();
+    const frame = requestAnimationFrame(sync);
     window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("storage", sync);
+    };
   }, [sync]);
 
   return selector({ lines, removeLine, setQuantity, clear });

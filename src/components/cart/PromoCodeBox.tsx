@@ -63,7 +63,7 @@ export function PromoCodeBox() {
       setMessage(`Code ${canonical} applied successfully.`);
       setStatus("success");
     } else {
-      setMessage("Invalid promo code.");
+      setMessage("These discounts cannot be combined. Remove the current code to use another.");
       setStatus("error");
     }
   }

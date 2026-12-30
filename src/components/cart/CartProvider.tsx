@@ -17,6 +17,7 @@ import { appendAttributionToPath, pickAttributionFromSearch } from "@/lib/attrib
 import { getProductById, type Product } from "@/data/products";
 import {
   calculateCartTotals,
+  canCombinePromos,
   emptyCart,
   ensureProductInCart,
   getAppliedManualPromoCode,
@@ -188,10 +189,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setHydrated(true);
     }
 
+    function paidCartCleared() {
+      setState(emptyCart);
+    }
     recoverStoredCart();
+    window.addEventListener("buudy:cart-cleared", paidCartCleared);
     window.addEventListener("pageshow", recoverStoredCart);
 
-    return () => window.removeEventListener("pageshow", recoverStoredCart);
+    return () => {
+      window.removeEventListener("buudy:cart-cleared", paidCartCleared);
+      window.removeEventListener("pageshow", recoverStoredCart);
+    };
   }, [setState]);
 
   useEffect(() => {
@@ -328,6 +336,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return true;
     }
 
+    if (!canCombinePromos([...existingCodes, canonical])) return false;
     setState((current) => {
       const currCodes =
         current.manualPromoCodes && current.manualPromoCodes.length > 0

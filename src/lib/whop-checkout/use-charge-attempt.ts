@@ -67,6 +67,7 @@ type ChargeAttemptProps = {
 	quoteTicket: () => () => boolean;
 	retireQuote: (quoteId: string) => void;
 	onBusyChange?: (busy: boolean) => void;
+	marketingConsent?: () => boolean;
 	termsAccepted?: () => boolean;
 };
 
@@ -78,7 +79,7 @@ export function useChargeAttempt(props: ChargeAttemptProps) {
 	const { order, charge } = props;
 	const whop = useWhop();
 	const whopRef = useRef(whop);
-	whopRef.current = whop;
+	useEffect(() => { whopRef.current = whop; }, [whop]);
 
 	const [submitting, setSubmitting] = useState(false);
 	const [unsettledKey, setUnsettledKey] = useState<string | null>(null);
@@ -89,7 +90,9 @@ export function useChargeAttempt(props: ChargeAttemptProps) {
 	}
 
 	useEffect(() => {
-		if (charge.restored > 0) busy(false);
+		if (charge.restored <= 0) return;
+		const frame = requestAnimationFrame(() => busy(false));
+		return () => cancelAnimationFrame(frame);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [charge.restored]);
 
@@ -168,6 +171,7 @@ export function useChargeAttempt(props: ChargeAttemptProps) {
 				confirmationToken,
 				address,
 				affiliateCode: props.linkInputsRef.current.affiliateCode,
+				marketingConsent: props.marketingConsent?.(),
 				termsAccepted: props.termsAccepted?.(),
 				requote,
 				run,

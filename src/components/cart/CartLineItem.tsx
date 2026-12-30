@@ -1,5 +1,7 @@
 "use client";
 
+import { singleUnitOnly, resolveWhopPlanIdForLine } from "@/lib/checkout";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Minus, Plus, RefreshCw } from "lucide-react";
@@ -128,6 +130,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
       line.slug === "buudy-led-mask" ||
       line.title.toLowerCase().includes("mask"));
 
+  const limitOne = singleUnitOnly(resolveWhopPlanIdForLine(line));
   const isSubscription = line.type === "product" && !line.locked && isSubscriptionCartLine(line);
   const isShowerheadProduct =
     line.type === "product" &&
@@ -257,8 +260,8 @@ export function CartLineItem({ line }: { line: CartLine }) {
                 aria-label="Increase quantity"
                 className="grid h-9 w-9 place-items-center disabled:opacity-35 disabled:cursor-not-allowed"
                 data-testid={`quantity-increase-${line.productId}`}
-                disabled={isSubscription}
-                title={isSubscription ? "Subscriptions are limited to 1 per order" : undefined}
+                disabled={limitOne || line.quantity >= 100}
+                title={limitOne ? "Limited to one per order" : undefined}
                 onClick={() => setQuantity(line.productId, line.quantity + 1)}
                 type="button"
               >

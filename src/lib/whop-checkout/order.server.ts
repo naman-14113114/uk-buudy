@@ -399,7 +399,7 @@ export async function readPayment(
 	const gone: PaymentMissing = { paymentId, missing: true };
 	if (failed(payment, "missing")) return gone;
 	if (!("value" in payment) || !payment.value) return null;
-	if (payment.value.account_id !== store) return gone;
+	if (payment.value.id !== paymentId || payment.value.account_id !== store) return gone;
 	return "value" in state && state.value
 		? { payment: payment.value, state: state.value }
 		: null;

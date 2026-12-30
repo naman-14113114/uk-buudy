@@ -96,6 +96,7 @@ export type ChargeInputs = {
 	shippingAddress: Address;
 	returnUrl: string;
 	affiliateCode?: string;
+	marketingConsent?: true;
 	termsAccepted?: true;
 };
 
@@ -172,6 +173,7 @@ function isChargeInputs(value: unknown): value is ChargeInputs {
 		isAddress(value.shippingAddress) &&
 		typeof value.returnUrl === "string" &&
 		optionalString(value.affiliateCode) &&
+		(value.marketingConsent === undefined || value.marketingConsent === true) &&
 		(value.termsAccepted === undefined || value.termsAccepted === true)
 	);
 }

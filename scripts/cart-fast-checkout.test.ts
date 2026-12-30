@@ -34,12 +34,11 @@ test('explicit product quantity is applied once, without a loop of increments', 
 test('mask checkout goes straight to the exact Whop quantity with an explicit coupon choice', () => {
   for (const quantity of [1, 2]) for (const promo of ['', 'BUUDY10']) {
     const url = new URL(buildFastWhopCheckoutUrl(cart(quantity).lines, promo ? [promo] : [], {})!);
-    assert.equal(url.origin, 'https://buudy.com');
+    assert.equal(url.origin, 'https://www.buudy.co.uk');
     assert.equal(url.pathname, '/checkout/plan_IY6bXASo3Gh15');
     assert.equal(url.searchParams.get('quantity'), String(quantity));
     assert.equal(url.searchParams.get('items'), `plan_IY6bXASo3Gh15:${quantity}`);
-    assert.equal(url.searchParams.has('promoCode'), true);
-    assert.equal(url.searchParams.get('promoCode'), promo);
+    assert.equal(url.searchParams.get('promoCode') ?? '', promo);
   }
 });
 test('included gift offer and landing aliases do not prevent the direct Whop checkout', () => {
@@ -63,8 +62,25 @@ test('fast checkout preserves campaign attribution without passing private or in
 });
 test('unsupported carts, discounts and invalid quantities keep the validated server path', () => {
   assert.equal(buildFastWhopCheckoutUrl([], [], {}), null);
-  assert.equal(buildFastWhopCheckoutUrl([{productId:'buudy-ipl-device',quantity:1,type:'product'}], [], {}), null);
+  assert.equal(buildFastWhopCheckoutUrl([{productId:'buudy-ipl-device',quantity:2,type:'product'}], [], {}), null);
   assert.equal(buildFastWhopCheckoutUrl([...cart().lines,{productId:'buudy-gift-card',quantity:1,type:'product'}], [], {}), null);
-  assert.equal(buildFastWhopCheckoutUrl(cart().lines, ['9PQ28ENBLJ'], {}), null);
+  assert.equal(new URL(buildFastWhopCheckoutUrl(cart().lines, ['9PQ28ENBLJ'], {})!).searchParams.has('promoCode'), false);
   for(const quantity of [0, -1, 1.5, 101, NaN]) assert.equal(buildFastWhopCheckoutUrl([{productId:mask.id,quantity,type:'product'}], [], {}), null);
+});
+
+test("Whop UK quantities, plan choices and receipt destination", () => {
+  for (const [productId, planId] of [
+    ["buudy-light-activating-hyaluronic-serum", "plan_j074lrPIrDe34"],
+    ["buudy-ipl-device", "plan_l0AqhpIR9dKJj"],
+    ["buudy-red-torch", "plan_QnRz8CSLzBOhH"],
+    ...["plan_woiesAARodl7d", "plan_nEUTP2eVP3iWt", "plan_0gJHJ80KLWzXL"].map(id => ["buudy-shower-head", id]),
+    ...["plan_yoBHvrPDhtwYe", "plan_pZObIwZVGQK4f", "plan_Kn5vGWxL9ErQM", "plan_CPy1iswohfHXl"].map(id => ["buudy-replacement-filter", id]),
+  ]) {
+    const url = new URL(buildFastWhopCheckoutUrl([{productId,planId,quantity:1}], [], {})!);
+    assert.equal(url.origin, "https://www.buudy.co.uk");
+    assert.equal(url.pathname, "/checkout/" + planId);
+    assert.equal(url.searchParams.get("items"), planId + ":1");
+  }
+  assert.equal(buildFastWhopCheckoutUrl([{productId:"buudy-led-mask",planId:"plan_yoBHvrPDhtwYe",quantity:1}], [], {}), null);
+  assert.equal(buildFastWhopCheckoutUrl([{productId:"buudy-shower-head",planId:"plan_nEUTP2eVP3iWt",quantity:2}], [], {}), null);
 });
