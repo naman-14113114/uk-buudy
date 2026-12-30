@@ -41,9 +41,12 @@ export default async function CheckoutRoutePage({
   const hdrs = new Headers();
   reqHeaders.forEach((v, k) => hdrs.set(k, v));
 
-  const loaded = !link
-    ? { refused: ITEM_UNAVAILABLE }
-    : await runWithContext(
+  let loaded = null;
+  if (!link) {
+    loaded = { refused: ITEM_UNAVAILABLE };
+  } else {
+    try {
+      loaded = await runWithContext(
         { headers: hdrs, url: "https://www.buudy.co.uk/checkout/" + encodeURIComponent(planId) },
         () =>
           handleLoadOrder({
@@ -52,6 +55,11 @@ export default async function CheckoutRoutePage({
             settings: settingsFingerprint(),
           }),
       );
+    } catch (err) {
+      console.error("[checkout/[planId]] SSR load failed:", err);
+      loaded = null;
+    }
+  }
 
   return (
     <CheckoutPageClient

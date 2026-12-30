@@ -57,8 +57,8 @@ export function missing(failure: unknown): boolean {
 type ReadBudget = { calls: ClientCalls; deadlineMs: number };
 
 export const PAGE_READ: ReadBudget = {
-  calls: { timeoutInSeconds: 2, maxRetries: 1 },
-  deadlineMs: PAGE_READ_MS,
+  calls: { timeoutInSeconds: 4, maxRetries: 1 },
+  deadlineMs: Math.max(PAGE_READ_MS, 8_000),
 };
 
 export const PAYMENT_READ: ReadBudget = {
