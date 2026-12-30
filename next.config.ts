@@ -116,6 +116,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Canonicalize naked root domain to Apple Pay-verified www.buudy.co.uk (308 permanent)
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "buudy.co.uk",
+          },
+        ],
+        destination: "https://www.buudy.co.uk/:path*",
+        permanent: true,
+      },
       // xPage Drop exact slugs
       {
         source: "/policies/privacy",

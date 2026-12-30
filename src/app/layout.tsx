@@ -127,15 +127,15 @@ export default function RootLayout({
       <body>
         <GlobalImageLoader />
         <CartProvider>
-          <HideOnPaths paths={["/cart", "/pages/buudy-led-mask-preview"]}>
+          <HideOnPaths paths={["/cart", "/checkout", "/order-complete", "/pages/buudy-led-mask-preview"]}>
             <AnnouncementBar />
             <Header />
           </HideOnPaths>
           <main>{children}</main>
-          <HideOnPaths paths={["/cart", "/pages/buudy-led-mask-preview"]}>
+          <HideOnPaths paths={["/cart", "/checkout", "/order-complete", "/pages/buudy-led-mask-preview"]}>
             <Footer />
           </HideOnPaths>
-          <HideOnPaths paths={["/pages/buudy-led-mask-preview"]}>
+          <HideOnPaths paths={["/checkout", "/order-complete", "/pages/buudy-led-mask-preview"]}>
             <CartDrawer />
           </HideOnPaths>
         </CartProvider>

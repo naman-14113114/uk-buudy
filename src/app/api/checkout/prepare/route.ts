@@ -319,7 +319,11 @@ export async function POST(request: NextRequest) {
     }
     const promoToSend = resolveWhopPromoCode(allPromoCodes, ["plan_IY6bXASo3Gh15"]);
     const planId = "plan_IY6bXASo3Gh15";
-    const checkout = new URL(`/checkout/${planId}`, "https://buudy.com");
+    const checkoutOrigin =
+      process.env.NEXT_PUBLIC_EMBEDDED_CHECKOUT === "true"
+        ? "https://www.buudy.co.uk"
+        : "https://buudy.com";
+    const checkout = new URL(`/checkout/${planId}`, checkoutOrigin);
     checkout.searchParams.set("quantity", String(quantity));
     checkout.searchParams.set("items", `${planId}:${quantity}`);
     checkout.searchParams.set("checkoutSource", "buudy-uk");

@@ -193,7 +193,13 @@ export function buildWhopCheckoutUrlForLines(
     whopItems.map((item) => item.planId),
   );
 
-  const checkout = new URL(`/checkout/${primary.planId}`, "https://buudy.com");
+  const checkoutOrigin =
+    process.env.NEXT_PUBLIC_EMBEDDED_CHECKOUT === "true"
+      ? typeof window !== "undefined"
+        ? window.location.origin
+        : "https://www.buudy.co.uk"
+      : "https://buudy.com";
+  const checkout = new URL(`/checkout/${primary.planId}`, checkoutOrigin);
   checkout.searchParams.set("quantity", String(primary.quantity));
   checkout.searchParams.set(
     "items",
