@@ -8,6 +8,7 @@ const contentSecurityPolicy = [
   "font-src 'self' data: https:",
   "connect-src 'self' https: wss:",
   "frame-src https:",
+  "worker-src 'self' blob: https:",
   "media-src 'self' blob: https:",
   "object-src 'none'",
   "base-uri 'self'",
