@@ -1,4 +1,7 @@
 import { test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { OrderCompletePageClient } from "../src/components/whop-checkout/OrderCompletePageClient";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
@@ -96,5 +99,15 @@ test("synthetic quote, charge, retry, receipt and browser ownership", async () =
   } finally {
     if (previous === undefined) delete process.env.BUUDY_RECEIPT_SECRET;
     else process.env.BUUDY_RECEIPT_SECRET = previous;
+  }
+});
+
+test("hosted Whop returns give receipt instructions without confirming an unverified payment", () => {
+  for (const search of [{}, {status:"succeeded",payment_id:"pay_Example"}]) {
+    const html = renderToStaticMarkup(createElement(OrderCompletePageClient, { loaded: null, search }));
+    assert.match(html, /Thank you for choosing Buudy/);
+    assert.match(html, /receipt from Whop/);
+    assert.match(html, /href="\/order-tracking"/);
+    assert.doesNotMatch(html, /Total paid|Order Confirmed|Unlocked Now|pay_Example|href="https:\/\/(www\.)?buudy\.com/i);
   }
 });

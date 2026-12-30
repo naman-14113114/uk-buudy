@@ -262,6 +262,12 @@ export const ORDER_COMPLETE_STYLES = `
 	gap: 36px;
 	align-items: start;
 }
+.oc-shell > .oc-main:only-child {
+	grid-column: 1 / -1;
+	width: 100%;
+	max-width: 680px;
+	justify-self: center;
+}
 .oc-main {
 	min-width: 0;
 	display: flex;
@@ -1401,6 +1407,8 @@ export function OrderCompleteView({
 		);
 	}
 
+	// Hosted Whop returns can arrive without a store-issued receipt cookie.
+	// Acknowledge the visit without confirming a payment or exposing order data.
 	if (state === "unknown" || !order) {
 		return (
 			<div className="oc">
@@ -1413,10 +1421,11 @@ export function OrderCompleteView({
 								<ClockIcon />
 							</div>
 							<p className="oc-eyebrow">Order status</p>
-							<h1 className="oc-title">We couldn&apos;t verify this order</h1>
+							<h1 className="oc-title">Thank you for choosing Buudy</h1>
 							<p className="oc-lede">
-								Open the receipt in the browser you used at checkout. If you tried
-								to pay, check your email or contact support before trying again.
+								Check your email for a receipt from Whop to confirm your payment.
+								If it hasn&apos;t arrived, check your spam folder or contact support
+								before trying to pay again.
 							</p>
 							<div className="oc-trust-row">
 								<div className="oc-actions">
