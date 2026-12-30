@@ -276,7 +276,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
               <span>
                 {isShowerheadProduct ? (
                   <>
-                    First payment <strong>{formatMoney(line.unitPriceCents)}</strong>, then{" "}
+                    Starter bundle <strong>{formatMoney(line.unitPriceCents)}</strong> before discounts, then{" "}
                     <strong>£35 every {subDays} days</strong>
                   </>
                 ) : (

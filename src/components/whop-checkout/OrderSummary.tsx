@@ -544,9 +544,7 @@ export function OrderSummary(props: {
 											<p className="ck-sub-schedule">
 												{sub.isStarterBundle ? (
 													<>
-														First payment{" "}
-														{line.price !== null ? money(line.price, shown) : "£149.00"},
-														{" "}then <strong>£{sub.refillGbp.toFixed(2)}</strong> every {sub.days} days
+														{lines.length === 1 ? `First payment ${money(total, shown)}, then ` : "Filter refills cost "}<strong>£{sub.refillGbp.toFixed(2)}</strong> every {sub.days} days
 													</>
 												) : (
 													<>

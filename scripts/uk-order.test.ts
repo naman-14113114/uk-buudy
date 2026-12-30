@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { OrderSummary } from "../src/components/whop-checkout/OrderSummary";
 import { OrderCompletePageClient } from "../src/components/whop-checkout/OrderCompletePageClient";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -110,4 +111,20 @@ test("hosted Whop returns give receipt instructions without confirming an unveri
     assert.match(html, /href="\/order-tracking"/);
     assert.doesNotMatch(html, /Total paid|Order Confirmed|Unlocked Now|pay_Example|href="https:\/\/(www\.)?buudy\.com/i);
   }
+});
+
+test("subscription schedule includes Whop's first-payment discount without discounting refills", () => {
+  const money = {currency:"gbp",decimals:2,displayDecimals:2};
+  const planId = "plan_nEUTP2eVP3iWt";
+  const line = {planId,quantity:1,price:14900,title:"Showerhead",subtitle:"Starter",image:"/test.png"};
+  const html = renderToStaticMarkup(createElement(OrderSummary, {
+    order: {money, lines:[line], origin:"cart", seller:{accountId:"biz_test",name:"Buudy"}},
+    quote: {id:"pq_Example",money,baseMoney:money,exchangeRate:null,baseTotal:10900,recommendedCurrencies:[],
+      taxStatus:"not_applicable",taxBehavior:null,subtotal:14900,discount:-4000,tax:0,total:10900,
+      lines:[{planId,subtotal:14900}],promoCode:"SHOWER40",estimated:false,lifetimeMs:300000},
+    promo:{visible:true,applied:"SHOWER40",awaiting:null,draft:"",pending:false,error:null,
+      onDraftChange:()=>{},onApply:()=>{},onRemove:()=>{}},
+  }));
+  assert.match(html,/First payment £109\.00, then <strong>£35\.00<\/strong> every 45 days/);
+  assert.doesNotMatch(html,/First payment £149/);
 });
