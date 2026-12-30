@@ -266,10 +266,10 @@ export function EarlyBlackFridayGuarantees() {
           <RotateCcw className="w-4 h-4 shrink-0 text-[var(--gold)] mt-0.5" />
           <div>
             <p className="text-xs font-bold text-[var(--plum)] leading-snug">
-              Extended Christmas Returns
+              UK Returns &amp; Cover
             </p>
             <p className="text-[11px] text-[var(--plum)]/80 leading-relaxed mt-0.5">
-              Stress-free shopping with our extended 90-day trial through January 31st.
+              14-day unused returns &amp; 30-day faulty-item cover (written RMA required).
             </p>
           </div>
         </div>

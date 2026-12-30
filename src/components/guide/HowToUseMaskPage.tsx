@@ -358,12 +358,11 @@ export function HowToUseMaskPage() {
                 <p className="mt-1.5">
                   Do not use if pregnant, breastfeeding, photosensitive, taking photosensitising medication, prone to
                   light-induced migraines/seizures, or over broken/infected skin. These are cosmetic skincare devices,
-                  not medical devices (in a UK medical emergency call 999 or NHS&nbsp;111). Covered by UK statutory
-                  rights under the <strong className="text-[var(--ink)]">Consumer Rights Act 2015</strong>, our{" "}
+                  not medical devices (in a UK medical emergency call 999 or NHS&nbsp;111). Covered by our{" "}
                   <Link href="/policies/return-policy" className="font-semibold text-[var(--plum)] underline">
-                    30-day defective/damage cover &amp; 14-day change-of-mind policy
-                  </Link>
-                  .
+                    30-day faulty-item cover &amp; 14-day unused return policy
+                  </Link>{" "}
+                  (written RMA required; unopened hygiene seals &amp; all bundle gifts required for change-of-mind returns).
                 </p>
               </div>
               <div className="rounded-xl bg-[#FAF5EE] p-5">

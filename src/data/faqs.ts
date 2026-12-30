@@ -8,9 +8,10 @@ export const faqsData: FaqItem[] = [
     question: "What is a return policy?",
     answerHtml: `
       <ul class="list-disc pl-5 space-y-2 text-sm leading-6">
-        <li><strong>Change-of-mind returns (14 days):</strong> Unused items in original sealed packaging with all accessories and complimentary bundle gifts intact can be returned within 14 days of delivery with prior written authorization from <a href="mailto:support@buudy.co.uk" class="underline text-[var(--plum)] font-semibold">support@buudy.co.uk</a> (customer pays tracked return shipping).</li>
-        <li><strong>Defective, damaged, incorrect, or missing items (30 days):</strong> Covered within 30 days of delivery with clear photo or video evidence and written authorization from support. Items must never be returned to the package sender address without written authorization.</li>
-        <li>Once an authorized return is received and inspected, approved refunds are initiated within 14 days to the original payment method. Read our complete <a href="/policies/return-policy" class="underline text-[var(--plum)] font-semibold">Return Policy</a>.</li>
+        <li><strong>Change-of-mind returns (14 days to notify + 14 days to post back):</strong> Unused items with all original packaging, inserts, cables, manuals, eye cushions, and complimentary bundle gifts intact (e.g. Red Light Torch &amp; Travel Case) may be returned with prior written RMA authorisation from <a href="mailto:support@buudy.co.uk" class="underline text-[var(--plum)] font-semibold">support@buudy.co.uk</a>. Return postage is paid by the customer via a tracked service.</li>
+        <li><strong>Condition, hygiene &amp; bundle deductions:</strong> Opened skincare consumables, unsealed replacement filters, and broken hygiene seals are non-returnable for change of mind. Items returned with signs of use, residue, missing/damaged retail packaging, or retained complimentary gifts are subject to proportionate value deductions (standalone retail value deducted for unreturned gifts).</li>
+        <li><strong>Defective, damaged, incorrect, or missing items (30 days):</strong> Report within 30 days of delivery with clear photo or video evidence and written RMA authorisation. Never post items back to the shipping label sender address.</li>
+        <li>Refunds are initiated within 14 days <strong>after receipt and inspection</strong> at our UK returns hub. Read our full <a href="/policies/return-policy" class="underline text-[var(--plum)] font-semibold">Return Policy</a>.</li>
       </ul>
     `
   },
@@ -155,13 +156,13 @@ export const faqsData: FaqItem[] = [
     `
   },
   {
-    question: "What warranty and UK statutory rights cover my order?",
+    question: "What warranty and return cover applies to my order?",
     answerHtml: `
       <ul class="list-disc pl-5 space-y-2 text-sm leading-6">
-        <li><strong>Statutory UK Consumer Rights:</strong> Your purchase is fully protected by UK law, including the <strong>Consumer Rights Act 2015</strong> and the Consumer Contracts Regulations 2013.</li>
-        <li><strong>Defective, damaged, incorrect, or missing items (30 days):</strong> Covered within 30 days of delivery with photo or video evidence — Buudy covers reasonable authorised return shipping for verified faults and arranges a replacement, missing parts, repair, or refund.</li>
-        <li><strong>Change-of-mind returns (14 days):</strong> Unused items in original sealed packaging with all accessories and complimentary bundle gifts intact can be returned within 14 days of delivery with prior written RMA authorisation from <a href="mailto:support@buudy.co.uk" class="underline text-[var(--plum)] font-semibold">support@buudy.co.uk</a> (customer pays tracked return shipping).</li>
-        <li>Full terms are available in our <a href="/policies/return-policy" class="underline text-[var(--plum)] font-semibold">Return Policy</a> and <a href="/policies/refund-policy" class="underline text-[var(--plum)] font-semibold">Refund Policy</a>.</li>
+        <li><strong>Pre-dispatch cancellations (12 hours):</strong> Available strictly within 12 hours of placing your order before dispatch preparation begins.</li>
+        <li><strong>Defective, damaged, incorrect, or missing items (30 days):</strong> Report within 30 days of delivery with clear photo or video evidence so we can troubleshoot quickly and arrange missing parts, a replacement, repair, or refund (Buudy covers reasonable authorised return shipping for verified faults).</li>
+        <li><strong>Change-of-mind returns (14 days + 14 days):</strong> Request written RMA authorisation within 14 days of delivery and ship tracked within 14 days of approval at your own expense. Items must be unused, complete with all original boxes, cables, manuals, eye cushions, and complimentary bundle gifts (Red Light Torch / Travel Case). Opened consumables, unsealed filters, and broken hygiene seals cannot be returned for change of mind, and value deductions apply for signs of use, missing packaging, or retained gifts.</li>
+        <li>Full terms are in our <a href="/policies/return-policy" class="underline text-[var(--plum)] font-semibold">Return Policy</a> and <a href="/policies/refund-policy" class="underline text-[var(--plum)] font-semibold">Refund Policy</a>.</li>
       </ul>
     `
   },

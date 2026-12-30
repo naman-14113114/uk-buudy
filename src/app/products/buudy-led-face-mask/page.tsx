@@ -24,7 +24,7 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Buudy 7 Colour LED Face Mask | Christmas Extended - 60% + £10 OFF",
-  description: "Christmas Extended UK: Save 60% on the Buudy 7 Colour LED Face Mask plus an extra £10 OFF with code CHRISTMAS10. Includes Free £70 Red Torch gift bundle, 90-day money-back guarantee, and fast UK delivery.",
+  description: "Christmas Extended UK: Save 60% on the Buudy 7 Colour LED Face Mask plus an extra £10 OFF with code CHRISTMAS10. Includes Free £70 Red Torch gift bundle, 30-day faulty-item cover, 14-day unused returns, and fast tracked UK delivery.",
   keywords: [
     "best LED face mask UK",
     "LED face mask UK",

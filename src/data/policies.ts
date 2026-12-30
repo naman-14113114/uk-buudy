@@ -133,63 +133,60 @@ export const privacyPolicyHtml = `
 `;
 
 export const returnPolicyHtml = `
-<p><strong>Effective date:</strong> December 2026<br /><strong>Last updated:</strong> December 2026<br /><strong>Version:</strong> 2.0</p>
+<p><strong>Effective date:</strong> December 2026<br /><strong>Last updated:</strong> 30 December 2026<br /><strong>Version:</strong> 2.1</p>
 
 <h2>1. Summary of Return Windows</h2>
 <ul>
-  <li><strong>Order cancellations:</strong> Within <strong>12 hours</strong> of placing your order (before fulfillment begins).</li>
-  <li><strong>Change-of-mind returns:</strong> Within <strong>14 days</strong> of delivery for unused items in original, sealed packaging.</li>
-  <li><strong>Defective, damaged, incorrect or missing items:</strong> Within <strong>30 days</strong> of delivery with photo or video evidence.</li>
+  <li><strong>Order cancellations:</strong> Within <strong>12 hours</strong> of placing your order (strictly before dispatch preparation begins).</li>
+  <li><strong>Change-of-mind returns:</strong> Notify us within <strong>14 days</strong> of delivery and post back tracked within <strong>14 days</strong> of written RMA approval.</li>
+  <li><strong>Defective, damaged, incorrect or missing items:</strong> Report within <strong>30 days</strong> of delivery with clear photo or video evidence.</li>
 </ul>
 
-<h2>2. Contact Support First (Mandatory Return Authorization)</h2>
+<h2>2. Contact Support First (Mandatory Written RMA)</h2>
 <p>Before cancelling or returning any item, contact:</p>
 <p><a href="mailto:support@buudy.co.uk">support@buudy.co.uk</a> or <a href="/pages/contact-us">Contact Us</a></p>
-<p>You must receive written return authorization (RMA instructions and our approved UK return address) before posting any item back. Do not return products to the sender address printed on the shipping label unless Buudy Support confirms that address in writing.</p>
+<p>You must receive written return authorisation (RMA reference, approved UK return hub address, and instructions) <strong>before</strong> posting any item back. Do not return products to the sender address printed on the shipping label unless Buudy Support confirms that address in writing. Unauthorised returns or refused deliveries may be rejected or lost and will delay or prevent resolution.</p>
 
 <h2>3. Order Cancellations (Within 12 Hours)</h2>
-<p>Cancellation requests may be submitted within <strong>12 hours</strong> of placing your order, provided fulfillment has not already begun.</p>
+<p>Cancellation requests may be submitted within <strong>12 hours</strong> of placing your order, provided dispatch preparation has not already begun.</p>
 <p>Once an order enters dispatch preparation, quality calibration or courier handover, cancellation is no longer possible mid-transit; in that case, please wait for delivery and request a return under Section 4 or Section 5.</p>
 
-<h2>4. Change-of-Mind Returns (Within 14 Days)</h2>
-<p>You may request a change-of-mind return within <strong>14 days</strong> of the delivery date.</p>
-<p>To be eligible for a change-of-mind return:</p>
+<h2>4. Change-of-Mind Returns (14 Days to Notify + 14 Days to Return)</h2>
+<p>You may request a change-of-mind return within <strong>14 days</strong> of the delivery date. Once written RMA approval is issued, your parcel must be posted via a <strong>tracked courier service within 14 days</strong> of approval (and you must reply with the tracking number). Requests made outside the 14-day delivery window or parcels posted outside the 14-day return window are not eligible.</p>
+<p>To qualify for a full change-of-mind refund:</p>
 <ol>
-  <li>The product must be <strong>unused, clean and in the same condition</strong> you received it.</li>
-  <li>All original packaging, inserts, charging cables, manuals, protective accessories and hygiene seals must be intact and complete.</li>
-  <li>If your order included complimentary bundle gifts (such as a complimentary Buudy LED Torch or Travel Case), those items must also be returned unused unless otherwise agreed in writing.</li>
-  <li>Return postage for change-of-mind returns is paid by the customer using a tracked service.</li>
+  <li>The product must be <strong>unused, clean, undamaged, and in the same condition</strong> as received.</li>
+  <li>All original retail boxes, inserts, charging cables, manuals, eye cushions, protective accessories and <strong>hygiene seals</strong> must be intact and complete.</li>
+  <li>If your order included complimentary bundle gifts (such as the Buudy Red Light Torch, hard-shell Travel Case, or extra filters), all complimentary items must also be returned unused in their original packaging.</li>
+  <li>Return postage for change-of-mind returns is <strong>strictly paid by the customer</strong> using a tracked service with proof of postage.</li>
 </ol>
-<p>Items showing signs of skin contact use, cosmetic residue, damage, missing accessories or broken hygiene seals (including opened skincare serums, cleansers or creams) cannot be accepted for change-of-mind returns due to hygiene and safety reasons.</p>
+<p><strong>Condition &amp; Diminished-Value Deductions:</strong> Hardware may only be inspected to the extent reasonably permitted in a physical shop. Any returned item showing signs of skin-contact use, cosmetic residue, scratches, worn silicone cushions, missing accessories/manuals, or ripped/missing retail packaging will be subject to a <strong>proportionate value deduction</strong> reflecting the loss in resale value (up to full value where unsaleable). Unsealed hygiene-protected goods, opened serums/cleansers/creams, and opened replacement filters are <strong>non-returnable</strong> for change of mind.</p>
 
 <h2>5. Defective, Damaged, Incorrect or Missing Items (Within 30 Days)</h2>
 <p>If your order arrives faulty, damaged, incomplete or materially incorrect, please contact <a href="mailto:support@buudy.co.uk">support@buudy.co.uk</a> within <strong>30 days</strong> of delivery.</p>
-<p>Please include your order reference (<code>pay_...</code>) along with clear photos or a short video showing the defect, damage or missing contents so our support team can resolve it quickly.</p>
-<p>For validated defective, damaged or incorrect items, Buudy will cover reasonable tracked return shipping (or provide a prepaid return method) and arrange a replacement unit, missing parts, repair or refund as appropriate.</p>
+<p>Please include your order reference (<code>pay_...</code>) along with <strong>clear photos or a short video</strong> demonstrating the issue so our team can run quick troubleshooting checks first (most power queries are resolved in under a minute by unplugging USB-C and tapping the outer bronze forehead panel).</p>
+<p>For verified defective, damaged or incorrect items, Buudy will cover reasonable tracked return shipping (or provide a prepaid return method) and arrange missing parts, a replacement unit, repair or refund as appropriate.</p>
 
 <h2>6. Bundle Items &amp; Promotional Gifts</h2>
-<p>When returning an order for a full change-of-mind refund, all complimentary bundle items shipped with the product must be returned unused in their original packaging. If complimentary promotional items are kept, their standalone retail value may be deducted from the refund.</p>
+<p>When returning an order for a full change-of-mind refund, all complimentary bundle items shipped with the order (such as the Buudy Red Light Torch, Travel Case, or extra filters) must be returned unused in their original packaging. If complimentary promotional items are missing, used, or kept, their <strong>standalone retail value</strong> (e.g. &pound;70 for the Red Light Torch) will be deducted from the refund.</p>
 
-<h2>7. Return Inspection</h2>
-<p>Returned items are inspected upon arrival at our approved return facility to verify:</p>
+<h2>7. Return Inspection &amp; Refund Release</h2>
+<p>No refund is issued prior to arrival and inspection at our approved UK returns hub. Returned parcels are inspected to verify:</p>
 <ol>
-  <li>The returned item matches the authorized order and serial/model.</li>
-  <li>All accessories, cables and bundle components are included.</li>
-  <li>The item is unused (for 14-day change-of-mind returns) or exhibits the reported fault (for 30-day warranty/defect returns).</li>
+  <li>The item matches the authorised order, RMA reference, and model/serial.</li>
+  <li>All accessories, cables, retail packaging, and complimentary bundle components are included.</li>
+  <li>The item is unused and undamaged (for 14-day change-of-mind returns) or exhibits the reported fault (for 30-day defect returns).</li>
 </ol>
-<p>Where permitted by law, a reasonable deduction may apply if returned items are incomplete, damaged through customer handling or missing bundle gifts.</p>
+<p>Refunds are initiated within <strong>14 days of receipt and inspection</strong> back to your original payment method. Where applicable, a proportionate deduction will apply for any signs of use, damage, missing packaging, or retained bundle gifts.</p>
 
 <h2>8. Non-Returnable Items &amp; Refused Deliveries</h2>
 <ul>
-  <li><strong>Digital products:</strong> Downloadable guides, e-books and redeemed gift cards are non-refundable once delivered unless defective.</li>
-  <li><strong>Opened skincare / personal-care consumables:</strong> Serums, gels, creams and cleansers whose protective seal has been opened after delivery are non-returnable unless defective or damaged on arrival.</li>
-  <li><strong>Unauthorized or refused parcels:</strong> Do not refuse delivery or post items back without written return instructions; unauthorized returns may be lost or refused by the carrier and delay resolution.</li>
+  <li><strong>Digital products:</strong> Downloadable guides, Skincare Masterclass e-books, and redeemed gift cards are non-refundable once delivered or accessed unless faulty.</li>
+  <li><strong>Opened skincare, filters &amp; broken hygiene seals:</strong> Serums, gels, creams, cleansers, replacement showerhead filters, and items sealed for hygiene/health protection whose seal has been broken after delivery are non-returnable for change of mind.</li>
+  <li><strong>Unauthorised or refused parcels:</strong> Do not refuse delivery or post items back without written RMA instructions; unauthorised parcels may be refused, lost, or incur unrecoverable courier fees.</li>
 </ul>
 
-<h2>9. Statutory Consumer Rights</h2>
-<p>Nothing in this Return Policy restricts or removes your mandatory statutory rights under UK consumer law (including the Consumer Rights Act 2015 and Consumer Contracts Regulations 2013).</p>
-
-<h2>10. Contact</h2>
+<h2>9. Contact</h2>
 <h3>Buudy Support</h3>
 <p>Email: <a href="mailto:support@buudy.co.uk">support@buudy.co.uk</a></p>
 <p>Contact form: <a href="/pages/contact-us">Contact Us</a></p>
@@ -197,13 +194,13 @@ export const returnPolicyHtml = `
 `;
 
 export const refundPolicyHtml = `
-<p><strong>Effective date:</strong> December 2026<br /><strong>Last updated:</strong> December 2026<br /><strong>Version:</strong> 2.0</p>
+<p><strong>Effective date:</strong> December 2026<br /><strong>Last updated:</strong> 30 December 2026<br /><strong>Version:</strong> 2.1</p>
 
 <h2>1. Refund Windows Overview</h2>
 <ul>
-  <li><strong>Pre-dispatch cancellation:</strong> Full refund if cancelled within <strong>12 hours</strong> of order placement before fulfillment starts.</li>
-  <li><strong>Change-of-mind returns:</strong> Eligible within <strong>14 days</strong> of delivery for unused, complete items in original packaging (customer pays tracked return shipping).</li>
-  <li><strong>Defective, damaged, incorrect or missing items:</strong> Eligible within <strong>30 days</strong> of delivery with photo or video evidence (no return postage cost to you for verified faults).</li>
+  <li><strong>Pre-dispatch cancellation:</strong> Full refund if cancelled within <strong>12 hours</strong> of order placement before dispatch preparation starts.</li>
+  <li><strong>Change-of-mind returns:</strong> Notify us within <strong>14 days</strong> of delivery and post back tracked within <strong>14 days</strong> of RMA approval. Items must be unused and complete (<strong>customer pays tracked return shipping</strong>).</li>
+  <li><strong>Defective, damaged, incorrect or missing items:</strong> Report within <strong>30 days</strong> of delivery with clear photo or video evidence (no return postage cost to you for verified faults).</li>
 </ul>
 
 <h2>2. How to Request a Refund</h2>
@@ -211,42 +208,39 @@ export const refundPolicyHtml = `
 <ol>
   <li>Your order reference (<code>pay_...</code>) and checkout email address.</li>
   <li>Reason for your request (14-day change of mind or 30-day defect/damage/error).</li>
-  <li>Photos or a short video if reporting a defect, transit damage or wrong/missing item.</li>
+  <li>Clear photos or a short video if reporting a defect, transit damage, or wrong/missing item.</li>
 </ol>
-<p>For physical returns, please wait for written return authorization (RMA instructions and our approved UK return address) before sending your parcel back.</p>
+<p>For physical returns, you must wait for written return authorisation (RMA reference and our approved UK returns hub address) before posting anything back.</p>
 
-<h2>3. Refund Processing Times</h2>
-<p>Once a cancellation is confirmed or an authorized return is received and inspected:</p>
-<p><strong>Refund initiation time:</strong> Within <strong>14 days</strong> back to your original payment method.</p>
-<p>Your bank or card issuer may take a few extra working days to post the credit to your statement. Where original shipping fees were charged and are refundable under applicable law, those will be included in the refund.</p>
+<h2>3. Inspection &amp; Refund Processing Times</h2>
+<p><strong>Refunds are processed only after the authorised return arrives and passes inspection</strong> at our UK returns hub (or once a pre-dispatch cancellation is confirmed).</p>
+<p><strong>Refund initiation time:</strong> Within <strong>14 days</strong> of receipt and inspection, back to your original payment method. Your bank or card issuer may take a few extra working days to post the credit. Only standard delivery charges (where applicable) are refundable.</p>
 
 <h2>4. Return Shipping Costs</h2>
 <ul>
-  <li><strong>14-day change-of-mind returns:</strong> Return postage is the customer's responsibility via a tracked courier service.</li>
-  <li><strong>30-day defective, damaged or incorrect items:</strong> Buudy covers reasonable authorized return shipping or provides a prepaid return method once the issue is verified.</li>
+  <li><strong>14-day change-of-mind returns:</strong> Return postage is strictly the customer&rsquo;s responsibility via a tracked courier service with proof of postage.</li>
+  <li><strong>30-day defective, damaged or incorrect items:</strong> Buudy covers reasonable authorised return shipping or provides a prepaid return method once the issue is verified via photo/video evidence.</li>
 </ul>
 
-<h2>5. Partial Refunds, Bundle Gifts &amp; Replacements</h2>
+<h2>5. Condition Deductions, Bundle Gifts &amp; Replacements</h2>
 <ul>
-  <li><strong>Partial refunds:</strong> If you prefer to keep an item with a minor cosmetic blemish or accept a partial goodwill adjustment, a partial refund may be agreed instead of a return.</li>
-  <li><strong>Promotional bundle items:</strong> For full change-of-mind refunds, any complimentary gifts included in the bundle (such as the Buudy LED Torch or Travel Case) must be returned unused with the main product; if promotional items are retained, their standalone retail value may be deducted.</li>
-  <li><strong>Replacements:</strong> For faulty, damaged or missing items reported within 30 days, we can dispatch a replacement unit or missing component at zero additional cost where preferred.</li>
+  <li><strong>Condition &amp; value deductions:</strong> Returned items showing skin-contact use, cosmetic residue, scratches, worn cushions, missing cables/manuals, or missing/damaged retail packaging are subject to a <strong>proportionate deduction</strong> reflecting lost resale value.</li>
+  <li><strong>Promotional bundle items:</strong> All complimentary gifts (such as the Buudy Red Light Torch, Travel Case, or extra filters) must be returned unused in their original packaging. If retained or used, their standalone retail value (e.g. &pound;70 for the Red Light Torch) will be deducted from the refund.</li>
+  <li><strong>Partial goodwill adjustments:</strong> Where preferred by both parties, a partial refund may be agreed so you can keep your items without posting them back.</li>
+  <li><strong>Replacements:</strong> For verified faulty, damaged or missing items reported within 30 days, we can dispatch missing parts or a replacement unit at zero additional cost.</li>
 </ul>
 
 <h2>6. Lost or Severely Delayed Shipments</h2>
-<p>Our standard delivery timeframe is <strong>1–3 business days processing</strong> followed by <strong>5–9 business days tracked delivery</strong>.</p>
+<p>Our standard delivery timeframe is <strong>1&ndash;3 business days processing</strong> followed by <strong>5&ndash;9 business days tracked delivery</strong>.</p>
 <p>If your parcel has materially exceeded the estimated delivery window or is confirmed lost by the carrier, contact <a href="mailto:support@buudy.co.uk">support@buudy.co.uk</a> so we can investigate with the courier and arrange a replacement or full refund.</p>
 
-<h2>7. Digital Products &amp; Gift Cards</h2>
-<p>Digital items (including the Clinical Light Masterclass E-Book and electronic gift cards) are delivered immediately and are non-refundable once accessed or redeemed unless faulty.</p>
+<h2>7. Digital Products, Opened Consumables &amp; Hygiene Seals</h2>
+<p>Digital items (including the Clinical Light Masterclass E-Book and redeemed gift cards) are non-refundable once delivered or accessed unless faulty. Opened skincare consumables, unsealed replacement filters, and broken hygiene seals are non-returnable for change of mind.</p>
 
 <h2>8. Chargebacks &amp; Duplicate Claims</h2>
-<p>Please contact <a href="mailto:support@buudy.co.uk">support@buudy.co.uk</a> before opening a payment dispute so we can resolve your request directly. Filing a bank chargeback does not restrict your statutory rights, but an active dispute places the transaction under your payment provider's review timeline while funds are held.</p>
+<p>Please contact <a href="mailto:support@buudy.co.uk">support@buudy.co.uk</a> before opening a payment dispute so we can resolve your request directly. Filing a bank chargeback places the transaction under your payment provider&rsquo;s review timeline while funds remain frozen and pauses manual refund processing until resolved.</p>
 
-<h2>9. Mandatory Rights</h2>
-<p>Mandatory statutory cancellation, conformity, warranty and refund rights under UK consumer law remain fully applicable and prevail over any conflicting statement in this Policy.</p>
-
-<h2>10. Contact</h2>
+<h2>9. Contact</h2>
 <h3>Buudy Support</h3>
 <p>Email: <a href="mailto:support@buudy.co.uk">support@buudy.co.uk</a></p>
 <p>Contact form: <a href="/pages/contact-us">Contact Us</a></p>
