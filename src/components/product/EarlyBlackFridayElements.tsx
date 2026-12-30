@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Sparkles, Tag, Check, ShieldCheck, RotateCcw, Truck, Flame } from "lucide-react";
+import { Sparkles, Tag, Check, ShieldCheck, Truck, Flame } from "lucide-react";
 
 const INITIAL_TIMER_PLACEHOLDER = "--h : --m : --s";
 
@@ -263,13 +263,13 @@ export function EarlyBlackFridayGuarantees() {
         </div>
 
         <div className="flex items-start gap-2.5">
-          <RotateCcw className="w-4 h-4 shrink-0 text-[var(--gold)] mt-0.5" />
+          <Check className="w-4 h-4 shrink-0 text-[var(--gold)] mt-0.5" />
           <div>
             <p className="text-xs font-bold text-[var(--plum)] leading-snug">
-              UK Returns &amp; Cover
+              Dedicated UK Support
             </p>
             <p className="text-[11px] text-[var(--plum)]/80 leading-relaxed mt-0.5">
-              14-day unused returns &amp; 30-day faulty-item cover (written RMA required).
+              Complete UK setup guide, video walkthroughs &amp; responsive local support.
             </p>
           </div>
         </div>
