@@ -1,4 +1,3 @@
-import { hasAccess } from "./access.server";
 import type { OrderItem } from "./order";
 import { readPayment, type OrderPayment } from "./order.server";
 import { amountOf, paymentBreakdown, type Amount } from "./order";
@@ -9,7 +8,7 @@ import {
   type PaymentMissing,
 } from "./order-complete-checks";
 import type { PaymentState } from "./payment-state";
-import { isRecord } from "./shared";
+import { isRecord, PAYMENT_ID } from "./shared";
 
 export type OrderCompleteLine = {
   planId: string;
@@ -107,7 +106,7 @@ export async function handleLoadOrderComplete(
 ): Promise<OrderCompleteData | PaymentMissing | PaymentCheck | null> {
   const request = isRecord(input) ? input : {};
   const { paymentId, seen } = request;
-  if (typeof paymentId !== "string" || !hasAccess(paymentId)) return null;
+  if (typeof paymentId !== "string" || !PAYMENT_ID.test(paymentId)) return null;
   const read = await readPayment(
     paymentId,
     typeof seen === "string" ? seen : undefined,
