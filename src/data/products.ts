@@ -20,6 +20,8 @@ import {
   replacementFilterCartProduct,
 } from "./buudyReplacementFilter";
 import { SHOWER_HEAD_ID, showerHeadCartProduct } from "./buudyShowerHead";
+import { buudySensitiveScalpShampoo } from "./buudySensitiveScalpShampoo";
+import { buudySensitiveSkinCleanser } from "./buudySensitiveSkinCleanser";
 
 export { standardMaskFaqs, buudyLedMaskFaqs };
 
@@ -2658,6 +2660,8 @@ export const products = [
   theUltimateHydrationDuo,
   antiAgePeptideCollection,
   theUltimateRenewalCollectionBox,
+  buudySensitiveScalpShampoo,
+  buudySensitiveSkinCleanser,
 ];
 
 export const productsById = Object.fromEntries(

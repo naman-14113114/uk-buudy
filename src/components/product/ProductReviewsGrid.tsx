@@ -1530,6 +1530,14 @@ export function ProductReviewsGrid({
                 <>
                   Buudy Purifying Cleanser <em className="buudy-italic">customer reviews</em>.
                 </>
+              ) : productHandle.includes("shampoo") ? (
+                <>
+                  Buudy Sensitive Scalp Shampoo <em className="buudy-italic">customer reviews</em>.
+                </>
+              ) : productHandle.includes("face-body-cleanser") ? (
+                <>
+                  Buudy Face &amp; Body Cleanser <em className="buudy-italic">customer reviews</em>.
+                </>
               ) : productHandle.includes("cream") ? (
                 <>
                   Buudy Peptide Cream <em className="buudy-italic">customer reviews</em>.
@@ -1551,6 +1559,10 @@ export function ProductReviewsGrid({
                 ? "Real feedback from customers who incorporated The Ultimate Renewal Collection Box into their weekly skincare ritual."
                 : productHandle.includes("face-wash")
                 ? "Real feedback from customers who made Buudy Blemish Purifying Face Wash part of their daily cleansing ritual."
+                : productHandle.includes("shampoo")
+                ? "Real feedback from customers who made Buudy Sensitive Scalp Shampoo part of their daily shower routine."
+                : productHandle.includes("face-body-cleanser")
+                ? "Real feedback from customers who made Buudy Sensitive Skin Face & Body Cleanser part of their daily shower routine."
                 : "Real feedback from customers who made Buudy part of their at-home skincare ritual."
             }
           />

@@ -97,6 +97,16 @@ function getProductDisplayInfo(product: Product) {
       subtitle = "Botanical Sebum-Balancing Cleanser";
       benefit = "Gentle pH-balanced daily cleanser formulated with Nordic botanical stem cells to purify pores without stripping moisture.";
       break;
+    case "buudy-sensitive-scalp-shampoo":
+      title = "Buudy Sensitive Scalp Shampoo";
+      subtitle = "COSMOS Natural · 400 ml · Unisex";
+      benefit = "Gentle, low-fragrance daily shampoo with betaine, wheat protein, and organic plum & linden extracts for dry, reactive scalps.";
+      break;
+    case "buudy-sensitive-skin-face-body-cleanser":
+      title = "Buudy Sensitive Skin Face & Body Cleanser";
+      subtitle = "pH 4.6–5.0 · 390 ml · Dual-Use";
+      benefit = "Lightweight ECOCERT COSMOS Natural face and body wash that gently cleanses sensitive, dry skin without stripping moisture.";
+      break;
     case "the-ultimate-renewal-collection-box":
       title = "The Ultimate Renewal Collection Box";
       subtitle = "Luxury 4-Piece Clinical Ritual";

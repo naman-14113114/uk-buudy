@@ -8,6 +8,8 @@ import prebioticReviews from "./reviews/buudy-prebiotics-serum-reviews.json";
 import ahaReviews from "./reviews/buudy-aha-peeling-concentrate-reviews.json";
 import renewalReviews from "./reviews/buudy-renewal-collection-box-reviews.json";
 import showerHeadReviews from "./reviews/buudy-shower-head-reviews.json";
+import shampooReviews from "./reviews/buudy-sensitive-scalp-shampoo-reviews.json";
+import bodyCleanserReviews from "./reviews/buudy-sensitive-skin-face-body-cleanser-reviews.json";
 import { market } from "@/lib/market";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/config";
@@ -86,6 +88,10 @@ const reviewCollections = {
   "buudy-shower-head": showerHeadReviews.map(normalizeStaticReview) as ProductReview[],
   "buudy-replacement-filter": showerHeadReviews.map(normalizeStaticReview) as ProductReview[],
   "replacement-filter": showerHeadReviews.map(normalizeStaticReview) as ProductReview[],
+  "buudy-sensitive-scalp-shampoo": shampooReviews.map(normalizeStaticReview) as ProductReview[],
+  "sensitive-scalp-shampoo": shampooReviews.map(normalizeStaticReview) as ProductReview[],
+  "buudy-sensitive-skin-face-body-cleanser": bodyCleanserReviews.map(normalizeStaticReview) as ProductReview[],
+  "sensitive-skin-face-body-cleanser": bodyCleanserReviews.map(normalizeStaticReview) as ProductReview[],
 } as const;
 
 export type ReviewProductHandle = keyof typeof reviewCollections;
