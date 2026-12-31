@@ -21,6 +21,7 @@ import { ShowerHeadDetailsAccordion } from "@/components/product/ShowerHeadDetai
 import { ShowerHeadExperienceSection } from "@/components/product/ShowerHeadExperienceSection";
 import { ShowerHeadFiltration } from "@/components/product/ShowerHeadFiltration";
 import { ShowerHeadSocialProofCarousel } from "@/components/product/ShowerHeadSocialProofCarousel";
+import { ShowerHeadVideoCarousel } from "@/components/product/ShowerHeadVideoCarousel";
 import { ShowerHeadWaterProblemSection } from "@/components/product/ShowerHeadWaterProblemSection";
 import {
   buudyShowerHead,
@@ -279,94 +280,8 @@ export default function BuudyShowerHeadPage() {
       {/* SECTION 2: ColdLife-Inspired Benefits Marquee */}
       <ShowerHeadBenefitsMarquee />
 
-      {/* SECTION 3: Real Customer UGC & Testimonials */}
-      <section
-        id="customer-proof"
-        className="bg-[var(--cream)] pt-7 pb-10 md:pt-9 md:pb-12"
-        aria-label="Customer Experiences"
-      >
-        <div className="buudy-wrap">
-          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
-            <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
-              Verified Daily Experiences
-            </p>
-            <h2 className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl">
-              See how real customers use it <em className="buudy-italic">every day.</em>
-            </h2>
-            <div className="mt-4 flex items-center justify-center gap-2">
-              <div className="flex text-[var(--gold)]">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} size={18} fill="currentColor" stroke="none" />
-                ))}
-              </div>
-              <span className="font-bold text-[var(--plum)]">{avgRatingDisplay} / 5.0</span>
-              <span className="text-[var(--muted)]">·</span>
-              <span className="text-sm sm:text-base font-semibold text-[var(--muted)]">
-                {fiveStarPercentDisplay}% rate it 5 stars · {totalReviewsDisplay} reviews
-              </span>
-            </div>
-          </div>
-
-          {/* 4 UGC Photo Cards */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {ugcCards.map(({ image, quote, author, badge }) => (
-              <div
-                key={author}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm transition-transform hover:-translate-y-1 duration-200"
-              >
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-white">
-                  <Image
-                    src={image}
-                    alt={quote}
-                    fill
-                    sizes="(min-width: 1024px) 280px, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <p className="text-sm sm:text-base font-playfair italic leading-relaxed text-[var(--plum)]">
-                    “{quote}”
-                  </p>
-                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
-                    <span className="font-bold text-[var(--plum)]">{author}</span>
-                    <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                      <CheckCircle2 size={12} /> {badge}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* 3 Highlight In-Depth Review Quotes */}
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {featuredReviewQuotes.map(({ title, body, author, location }) => (
-              <div
-                key={author}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm"
-              >
-                <div>
-                  <div className="flex text-[var(--gold)] mb-3">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <Star key={i} size={15} fill="currentColor" stroke="none" />
-                    ))}
-                  </div>
-                  <h4 className="font-playfair text-base sm:text-lg font-bold text-[var(--plum)] leading-snug">
-                    {title}
-                  </h4>
-                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
-                    {body}
-                  </p>
-                </div>
-                <div className="mt-5 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)] flex justify-between">
-                  <span className="font-bold text-[var(--plum)]">{author}</span>
-                  <span>{location} · Verified Buyer</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* SECTION 3: Customer Video Reviews Carousel (Muuhu-style interaction, Buudy theme) */}
+      <ShowerHeadVideoCarousel />
 
       {/* SECTION 4: You'll Experience (3-Card Section) */}
       <ShowerHeadExperienceSection />
@@ -499,7 +414,96 @@ export default function BuudyShowerHeadPage() {
       {/* SECTION 8: 25-Stage Vertical Capsule Interactive Section */}
       <ShowerHeadFiltration className="!py-10 md:!py-12" />
 
-      {/* SECTION 9: FAQ Section ("Before you decide") */}
+      {/* SECTION 9: Real Customer UGC & Testimonials (moved just above FAQ) */}
+      <section
+        id="customer-proof"
+        className="bg-[var(--cream)] pt-7 pb-10 md:pt-9 md:pb-12"
+        aria-label="Customer Experiences"
+      >
+        <div className="buudy-wrap">
+          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
+            <p className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
+              Verified Daily Experiences
+            </p>
+            <h2 className="buudy-display mt-2 text-[2.15rem] leading-[1.08] md:text-5xl">
+              See how real customers use it <em className="buudy-italic">every day.</em>
+            </h2>
+            <div className="mt-4 flex items-center justify-center gap-2">
+              <div className="flex text-[var(--gold)]">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star key={i} size={18} fill="currentColor" stroke="none" />
+                ))}
+              </div>
+              <span className="font-bold text-[var(--plum)]">{avgRatingDisplay} / 5.0</span>
+              <span className="text-[var(--muted)]">·</span>
+              <span className="text-sm sm:text-base font-semibold text-[var(--muted)]">
+                {fiveStarPercentDisplay}% rate it 5 stars · {totalReviewsDisplay} reviews
+              </span>
+            </div>
+          </div>
+
+          {/* 4 UGC Photo Cards */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {ugcCards.map(({ image, quote, author, badge }) => (
+              <div
+                key={author}
+                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm transition-transform hover:-translate-y-1 duration-200"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-white">
+                  <Image
+                    src={image}
+                    alt={quote}
+                    fill
+                    sizes="(min-width: 1024px) 280px, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <p className="text-sm sm:text-base font-playfair italic leading-relaxed text-[var(--plum)]">
+                    “{quote}”
+                  </p>
+                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
+                    <span className="font-bold text-[var(--plum)]">{author}</span>
+                    <span className="flex items-center gap-1 text-emerald-700 font-semibold">
+                      <CheckCircle2 size={12} /> {badge}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 3 Highlight In-Depth Review Quotes */}
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {featuredReviewQuotes.map(({ title, body, author, location }) => (
+              <div
+                key={author}
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm"
+              >
+                <div>
+                  <div className="flex text-[var(--gold)] mb-3">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star key={i} size={15} fill="currentColor" stroke="none" />
+                    ))}
+                  </div>
+                  <h4 className="font-playfair text-base sm:text-lg font-bold text-[var(--plum)] leading-snug">
+                    {title}
+                  </h4>
+                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+                    {body}
+                  </p>
+                </div>
+                <div className="mt-5 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)] flex justify-between">
+                  <span className="font-bold text-[var(--plum)]">{author}</span>
+                  <span>{location} · Verified Buyer</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 10: FAQ Section ("Before you decide") */}
       <FAQSection faqs={faqs} className="py-10 md:py-12" />
 
       {/* SECTION 12: Sticky Floating Add to Cart */}
