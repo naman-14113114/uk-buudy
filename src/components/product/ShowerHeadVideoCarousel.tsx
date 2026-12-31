@@ -230,7 +230,7 @@ function ShowerHeadVideoCard({
 
   return (
     <article
-      className="group relative aspect-[9/16] w-40 flex-none cursor-pointer overflow-hidden rounded-[18px] bg-[var(--ink)] transition duration-200 hover:-translate-y-1 md:w-52 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+      className="group relative aspect-[9/16] w-40 flex-none cursor-pointer isolate overflow-hidden rounded-[18px] bg-[var(--ink)] [transform:translateZ(0)] transition-transform duration-200 hover:-translate-y-1 md:w-52 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
       onClick={() => onClick(video)}
       onFocus={() => warmFullVideo(video.fullSrc, true)}
       onKeyDown={(event) => {
@@ -250,7 +250,7 @@ function ShowerHeadVideoCard({
     >
       <video
         aria-label={video.alt}
-        className="pointer-events-none h-full w-full object-cover"
+        className="pointer-events-none h-full w-full rounded-[18px] object-cover"
         disablePictureInPicture
         loop
         autoPlay={isInSectionView}
@@ -274,25 +274,20 @@ function ShowerHeadVideoCard({
 
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-cover bg-center transition-opacity duration-300 ${
+        className={`pointer-events-none absolute inset-0 rounded-[18px] bg-cover bg-center transition-opacity duration-300 ${
           hasPlayableFrame ? "opacity-0" : "opacity-100"
         }`}
         style={{ backgroundImage: `url("${video.poster}")` }}
       />
 
+      {/* Hover Play Button Overlay (Muuhu interaction, Buudy theme, zero shadows) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[rgba(45,19,44,0.42)] to-transparent"
-      />
-
-      {/* Hover Play Button Overlay (Muuhu interaction, Buudy theme) */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center rounded-[18px] transition-opacity duration-300 ${
           isHovered ? "opacity-100" : "opacity-0"
         }`}
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(247,241,232,0.92)] text-[var(--plum)] shadow-[0_6px_18px_rgba(45,19,44,0.28)] ring-1 ring-[rgba(184,149,86,0.48)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 md:h-14 md:w-14">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(247,241,232,0.94)] text-[var(--plum)] ring-1 ring-[rgba(184,149,86,0.48)] transition-transform duration-300 group-hover:scale-110 md:h-14 md:w-14">
           <Play className="ml-0.5 h-5 w-5 fill-current md:h-6 md:w-6" strokeWidth={1.6} />
         </div>
       </div>
@@ -445,7 +440,7 @@ export function ShowerHeadVideoCarousel() {
         </div>
       </div>
 
-      <div className="relative mt-7 w-full overflow-hidden pb-3 pt-1 md:mt-10 md:pb-5">
+      <div className="relative mt-7 w-full overflow-hidden pb-3 pt-3 md:mt-10 md:pb-5">
         <div className="buudy-vr-track flex w-max gap-4">
           {LOOPED_VIDEOS.map((video, index) => (
             <ShowerHeadVideoCard
