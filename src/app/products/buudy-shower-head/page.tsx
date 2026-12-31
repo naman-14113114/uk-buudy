@@ -19,6 +19,7 @@ import {
 } from "@/components/product/ShowerHeadBuyBox";
 import { ShowerHeadDetailsAccordion } from "@/components/product/ShowerHeadDetailsAccordion";
 import { ShowerHeadExperienceSection } from "@/components/product/ShowerHeadExperienceSection";
+import { ShowerHeadExpertSection } from "@/components/product/ShowerHeadExpertSection";
 import { ShowerHeadFiltration } from "@/components/product/ShowerHeadFiltration";
 import { ShowerHeadSocialProofCarousel } from "@/components/product/ShowerHeadSocialProofCarousel";
 import { ShowerHeadVideoCarousel } from "@/components/product/ShowerHeadVideoCarousel";
@@ -295,7 +296,10 @@ export default function BuudyShowerHeadPage() {
         className="py-10 md:py-12"
       />
 
-      {/* SECTION 7: Installs in 2 Minutes */}
+      {/* SECTION 7: Expert / Doctor Video Review (cloned from LED mask ExpertSection) */}
+      <ShowerHeadExpertSection />
+
+      {/* SECTION 8: Installs in 2 Minutes */}
       <section
         id="installation"
         className="bg-white scroll-mt-28 py-10 md:py-12"
