@@ -230,7 +230,7 @@ function ShowerHeadVideoCard({
 
   return (
     <article
-      className="group relative aspect-[9/16] w-40 flex-none cursor-pointer overflow-hidden rounded-[18px] border border-[var(--border)]/70 bg-[var(--ink)] shadow-[0_14px_30px_-20px_rgba(45,19,44,0.42)] transition duration-200 hover:-translate-y-1 md:w-52 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+      className="group relative aspect-[9/16] w-40 flex-none cursor-pointer overflow-hidden rounded-[18px] bg-[var(--ink)] transition duration-200 hover:-translate-y-1 md:w-52 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
       onClick={() => onClick(video)}
       onFocus={() => warmFullVideo(video.fullSrc, true)}
       onKeyDown={(event) => {
@@ -443,19 +443,19 @@ export function ShowerHeadVideoCarousel() {
             Buudy <em className="buudy-italic">reviews</em> &amp; real results
           </h2>
         </div>
+      </div>
 
-        <div className="relative mx-auto mt-7 w-full max-w-[1400px] overflow-hidden pb-3 pt-1 md:mt-10 md:pb-5">
-          <div className="buudy-vr-track flex w-max gap-4">
-            {LOOPED_VIDEOS.map((video, index) => (
-              <ShowerHeadVideoCard
-                key={`${video.id}-${index}`}
-                video={video}
-                hasEnteredView={hasEnteredView}
-                isInSectionView={isInSectionView}
-                onClick={openVideo}
-              />
-            ))}
-          </div>
+      <div className="relative mt-7 w-full overflow-hidden pb-3 pt-1 md:mt-10 md:pb-5">
+        <div className="buudy-vr-track flex w-max gap-4">
+          {LOOPED_VIDEOS.map((video, index) => (
+            <ShowerHeadVideoCard
+              key={`${video.id}-${index}`}
+              video={video}
+              hasEnteredView={hasEnteredView}
+              isInSectionView={isInSectionView}
+              onClick={openVideo}
+            />
+          ))}
         </div>
       </div>
 
