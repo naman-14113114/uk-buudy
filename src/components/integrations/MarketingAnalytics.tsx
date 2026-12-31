@@ -61,6 +61,8 @@ function initGa4() {
         "www.bestproductverdict.com",
         "buudy.co.uk",
         "www.buudy.co.uk",
+        "buudy.com",
+        "www.buudy.com",
       ],
       accept_incoming: true,
     });

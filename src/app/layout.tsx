@@ -141,12 +141,12 @@ export default function RootLayout({
         </CartProvider>
         <AttributionCapture />
         <MarketingAnalytics />
-        <HideOnPaths paths={["/checkout", "/order-complete", "/order-confirmation"]}>
-          <ClarityAnalytics />
+        <ClarityAnalytics />
+        <HideOnPaths paths={["/pages/buudy-led-mask-preview"]}>
+          <TawkToWidget />
         </HideOnPaths>
         <HideOnPaths paths={["/checkout", "/order-complete", "/order-confirmation", "/pages/buudy-led-mask-preview"]}>
           <KlaviyoAnalytics />
-          <TawkToWidget />
         </HideOnPaths>
       </body>
     </html>

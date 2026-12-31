@@ -90,7 +90,15 @@ export function TawkToWidget() {
       }
     };
 
-    const timer = window.setTimeout(load, 800);
+    const path = (window.location.pathname || "/").toLowerCase();
+    const isCheckoutPath =
+      path === "/checkout" ||
+      path.startsWith("/checkout/") ||
+      path === "/order-complete" ||
+      path.startsWith("/order-complete/") ||
+      path === "/order-confirmation" ||
+      path.startsWith("/order-confirmation/");
+    const timer = window.setTimeout(load, isCheckoutPath ? 2500 : 800);
     return () => window.clearTimeout(timer);
   }, []);
 
