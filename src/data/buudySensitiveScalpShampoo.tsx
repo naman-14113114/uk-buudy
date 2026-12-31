@@ -39,6 +39,30 @@ export const buudySensitiveScalpShampoo: Product = {
       alt: "Buudy Sensitive Scalp Shampoo 400ml white pump bottle on cream travertine plinth against deep plum backdrop UK",
     },
     {
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-inside-formula-infographic-uk.webp"),
+      alt: "Buudy Sensitive Scalp Shampoo inside the formula infographic highlighting betaine, wheat protein, organic plum, linden flower and jasmine extract",
+    },
+    {
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-macro-drop-collar-uk.webp"),
+      alt: "Close-up macro of glistening clear Buudy Sensitive Scalp Shampoo droplet from pump nozzle against deep plum silk",
+    },
+    {
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-scalp-benefits-infographic-uk.webp"),
+      alt: "Buudy Sensitive Scalp Shampoo scalp and hair benefits infographic showing gentle cleanse, calm scalp, soft shine and unisex phthalate-free scent",
+    },
+    {
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-plum-hand-hold-uk.webp"),
+      alt: "Hand holding Buudy Sensitive Scalp Shampoo 400ml pump bottle against draped plum silk backdrop",
+    },
+    {
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-botanical-ingredients-uk.webp"),
+      alt: "Buudy Sensitive Scalp Shampoo 400ml surrounded by fresh organic plums, linden blossoms and jasmine flowers on travertine stone",
+    },
+    {
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-formula-numbers-infographic-uk.webp"),
+      alt: "Buudy Sensitive Scalp Shampoo formula in numbers infographic: 98% natural origin, 400ml, COSMOS Natural, unisex",
+    },
+    {
       src: shampooAsset("buudy-sensitive-scalp-shampoo-shower-shelf-uk.webp"),
       alt: "Buudy Sensitive Scalp Shampoo 400ml on warm limestone shower ledge beside folded cream linen towel UK",
     },
@@ -47,8 +71,16 @@ export const buudySensitiveScalpShampoo: Product = {
       alt: "Silky translucent botanical shampoo gel blending into soft airy lather on cream marble slab UK",
     },
     {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-shower-duo-uk.webp"),
-      alt: "Buudy Sensitive Scalp Shampoo 400ml paired with Sensitive Skin Face and Body Cleanser 390ml on shower ledge UK",
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-scalp-massage-lifestyle-uk.webp"),
+      alt: "Woman washing hair under warm shower lathering gentle Buudy Sensitive Scalp Shampoo into scalp",
+    },
+    {
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-how-to-use-infographic-uk.webp"),
+      alt: "Buudy Sensitive Scalp Shampoo who it's for and 3-step how to use guide with filtered water",
+    },
+    {
+      src: shampooAsset("buudy-sensitive-scalp-shampoo-editorial-vanity-uk.webp"),
+      alt: "Buudy Sensitive Scalp Shampoo 400ml styled on sunlit travertine bathroom vanity with ribbed glass and linen towel",
     },
     {
       src: shampooAsset("buudy-sensitive-scalp-shampoo-front-uk.webp"),

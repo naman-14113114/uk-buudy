@@ -16,8 +16,8 @@ import {
   IconFeather,
   IconLeaf,
   IconRecycle,
+  IconCertificate,
   IconShieldCheck,
-  IconSparkles2,
 } from "@tabler/icons-react";
 import { FAQSection } from "@/components/product/FAQSection";
 import { OmniluxProductGallery } from "@/components/product/OmniluxProductGallery";
@@ -660,7 +660,7 @@ export function SelfnamedBathProductPage({ config }: { config: BathProductConfig
               {[
                 { icon: IconLeaf, title: "98% Natural Origin", desc: "Clean plant-derived cleansing base" },
                 { icon: IconAward, title: "ECOCERT COSMOS Natural", desc: "Independently certified formula" },
-                { icon: IconSparkles2, title: "Made in Latvia, EU", desc: "ISO 22716:2007 GMP facility" },
+                { icon: IconCertificate, title: "Made in Latvia, EU", desc: "ISO 22716:2007 GMP facility" },
                 { icon: IconRecycle, title: "Recyclable Packaging", desc: "HDPE #2 bottle & PP #5 pump" },
               ].map(({ icon: Icon, title, desc }) => (
                 <div

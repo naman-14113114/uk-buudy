@@ -39,6 +39,14 @@ export const buudySensitiveSkinCleanser: Product = {
       alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml white pump bottle on cream travertine pedestal against deep plum backdrop UK",
     },
     {
+      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-macro-drop-collar-uk.webp"),
+      alt: "Close-up macro of clear Buudy Sensitive Skin Face and Body Cleanser droplet from pump nozzle against plum silk",
+    },
+    {
+      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-plum-hand-hold-uk.webp"),
+      alt: "Hand holding Buudy Sensitive Skin Face and Body Cleanser 390ml pump bottle against draped plum silk backdrop",
+    },
+    {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-shower-shelf-uk.webp"),
       alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml on warm travertine shower shelf beside frosted glass UK",
     },
@@ -47,8 +55,12 @@ export const buudySensitiveSkinCleanser: Product = {
       alt: "Lightweight clear hydrating face and body cleanser fluid swirl with delicate micro-bubbles on ivory ceramic UK",
     },
     {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-shower-duo-uk.webp"),
-      alt: "Buudy Sensitive Scalp Shampoo 400ml paired with Sensitive Skin Face and Body Cleanser 390ml on shower ledge UK",
+      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-botanical-ingredients-uk.webp"),
+      alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml surrounded by fresh organic plums, linden flowers and jasmine on stone",
+    },
+    {
+      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-skin-glow-lifestyle-uk.webp"),
+      alt: "Hydrated calm shoulder and collarbone skin after showering in waffle linen robe",
     },
     {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-front-uk.webp"),
