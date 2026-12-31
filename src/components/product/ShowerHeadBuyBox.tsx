@@ -13,7 +13,6 @@ import {
   IconHelpCircle,
   IconTruck,
 } from "@tabler/icons-react";
-import Link from "next/link";
 import { ShowerHeadAddToCart } from "@/components/product/ShowerHeadAddToCart";
 import { StickyAddToCart } from "@/components/product/StickyAddToCart";
 import { showerHeadCartProduct } from "@/data/buudyShowerHead";
@@ -388,51 +387,12 @@ export function ShowerHeadBuyBox() {
         </div>
       )}
 
-      {/* Charged Today Summary Row */}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-[var(--muted)]">
-        <span>
-          Charged today:{" "}
-          <strong className="font-bold text-[var(--plum)]">
-            {activeCtaPrice}
-          </strong>
-        </span>
-        <span>
-          {offerMode === "subscribe" ? (
-            <>
-              Then{" "}
-              <strong className="font-semibold text-[var(--plum)]">
-                {refillPrice} every {frequency} days
-              </strong>
-            </>
-          ) : (
-            "Includes 3 cartridges (9 months)"
-          )}
-        </span>
-      </div>
-
       {/* Countdown Bar + Add to Cart CTA */}
-      <div className="mt-2">
+      <div className="mt-3">
         <ShowerHeadAddToCart
           product={selectedProduct}
           ctaPriceLabel={activeCtaPrice}
         />
-      </div>
-
-      <p className="mt-2 text-center text-[11.5px] text-[var(--muted)]">
-        Universal UK ½&quot; BSP fit · Works with combi &amp; standard showers · 2-min tool-free install
-      </p>
-
-      {/* Replacement Cartridge Quick Link */}
-      <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-white/80 px-3.5 py-2.5 text-xs">
-        <span className="text-[var(--muted)]">
-          Already own the Buudy Filtered Showerhead?
-        </span>
-        <Link
-          href="/products/buudy-replacement-filter"
-          className="shrink-0 font-bold text-[var(--plum)] underline decoration-[var(--gold)] underline-offset-4 hover:text-[var(--gold)]"
-        >
-          Shop Filters →
-        </Link>
       </div>
     </div>
   );
