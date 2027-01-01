@@ -78,7 +78,7 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
   const recurringSummary = subscriptionLines
     .map((line) => {
       if (isShowerheadLine(line)) {
-        return "£133 every 30 days";
+        return "£84 every 30 days";
       }
       if (isMonthlyBathLine(line)) {
         return `${formatMoney(line.unitPriceCents)} every 30 days`;

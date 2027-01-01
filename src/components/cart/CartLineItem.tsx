@@ -296,7 +296,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
                 {isShowerheadProduct ? (
                   <>
                     Starter bundle <strong>{formatMoney(line.unitPriceCents)}</strong> today, then{" "}
-                    <strong>£133 every 30 days</strong> (filter + shampoo + cleanser)
+                    <strong>£84 every 30 days</strong> (filter + shampoo)
                   </>
                 ) : isMonthlyBathProduct ? (
                   <>
@@ -322,7 +322,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
                       planId: SHOWERHEAD_ONETIME_PLAN_ID,
                       unitPriceCents: 19900,
                       compareAtCents: 29900,
-                      subtitle: "One-Time Bundle · Showerhead + 2 Extra Filters + Face & Body Cleanser (390 ml) FREE",
+                      subtitle: "One-Time Bundle · Showerhead + 1 Extra Filter + Shampoo (400 ml) + Face & Body Cleanser (390 ml) FREE",
                       isSubscription: false,
                     })
                   }
@@ -427,14 +427,14 @@ export function CartLineItem({ line }: { line: CartLine }) {
                 planId: SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
                 unitPriceCents: 14900,
                 compareAtCents: 29900,
-                subtitle: "Subscription · Includes 1 Extra Filter + Shampoo (400 ml) + Face & Body Cleanser (390 ml) FREE (£133 every 30 days after)",
+                subtitle: "Subscription · Includes 1 Extra Filter + Shampoo (400 ml) FREE (£84 every 30 days after)",
                 isSubscription: true,
               })
             }
             className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[rgba(184,149,86,0.6)] bg-[var(--cream)] px-3 py-1 text-[11px] font-bold text-[var(--plum)] transition hover:bg-[var(--plum)] hover:text-[var(--cream)] cursor-pointer"
           >
             <RefreshCw size={11} strokeWidth={2.2} aria-hidden="true" />
-            Switch &amp; save £50 — Unlock Shampoo FREE (£149)
+            Switch &amp; save £50 — Subscribe (£149)
           </button>
         ) : isFilterOneTime1x ? (
           <button

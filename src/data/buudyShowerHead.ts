@@ -87,14 +87,6 @@ export const SHOWERHEAD_SUBSCRIBE_GIFTS: Product["gifts"] = [
     image: SHOWERHEAD_SHAMPOO_FRONT_IMAGE,
     href: "/products/buudy-sensitive-scalp-shampoo",
   },
-  {
-    id: "buudy-cleanser-bonus",
-    label: "Free Gift",
-    name: "Buudy Sensitive Skin Face & Body Cleanser (390 ml)",
-    valueCents: 4900,
-    image: SHOWERHEAD_CLEANSER_FRONT_IMAGE,
-    href: "/products/buudy-sensitive-skin-face-body-cleanser",
-  },
 ];
 
 export const SHOWERHEAD_ONETIME_GIFTS: Product["gifts"] = [
@@ -107,6 +99,14 @@ export const SHOWERHEAD_ONETIME_GIFTS: Product["gifts"] = [
     href: "/products/buudy-replacement-filter",
   },
   {
+    id: "buudy-shampoo-bonus",
+    label: "Free Gift",
+    name: "Buudy Sensitive Scalp Shampoo (400 ml)",
+    valueCents: 9900,
+    image: SHOWERHEAD_SHAMPOO_FRONT_IMAGE,
+    href: "/products/buudy-sensitive-scalp-shampoo",
+  },
+  {
     id: "buudy-cleanser-bonus",
     label: "Free Gift",
     name: "Buudy Sensitive Skin Face & Body Cleanser (390 ml)",
@@ -117,7 +117,7 @@ export const SHOWERHEAD_ONETIME_GIFTS: Product["gifts"] = [
 ];
 
 export const showerHeadBundleDescription =
-  "Filtered showerhead with its 25-stage filter, plus 2 extra replacement filters & Face & Body Cleanser (390 ml) free.";
+  "Filtered showerhead with its 25-stage filter, plus 1 extra replacement filter, Shampoo (400 ml) & Face & Body Cleanser (390 ml) free.";
 
 export const showerHeadCartProduct: Product = {
   ...buudyShowerHead,
@@ -143,8 +143,9 @@ export const showerHeadCartProduct: Product = {
   included: [
     { quantity: "1", label: "Buudy Filtered Showerhead (polished chrome, 152 mm face)" },
     { quantity: "1", label: "25-Stage Filter Cartridge (pre-installed inside head)" },
-    { quantity: "1–2", label: "Extra Replacement Filter Cartridges (Free gift)" },
-    { quantity: "1", label: "Buudy Sensitive Skin Face & Body Cleanser 390 ml (Free gift)" },
+    { quantity: "1", label: "Extra Replacement Filter Cartridge (Free gift)" },
+    { quantity: "1", label: "Buudy Sensitive Scalp Shampoo 400 ml (Free gift)" },
+    { quantity: "1", label: "Buudy Sensitive Skin Face & Body Cleanser 390 ml (One-Time free gift)" },
     { quantity: "1", label: "Roll of Teflon Thread-Seal Tape & Rubber O-Ring Flow Seal" },
   ],
   highlights: [],

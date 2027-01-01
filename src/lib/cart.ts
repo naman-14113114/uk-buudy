@@ -404,19 +404,19 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
         : isFilterBonus
         ? isShowerSubGift
           ? "Included FREE with your subscription (£35/mo subscription value)"
-          : "Included FREE with your One-Time Bundle (2 extra filters)"
+          : "Included FREE with your One-Time Purchase (£45 value)"
         : isShampooBonus
-        ? "Included FREE with your subscription (£49/mo subscription value)"
-        : isCleanserBonus
         ? isShowerSubGift
           ? "Included FREE with your subscription (£49/mo subscription value)"
-          : "Included FREE with your One-Time Bundle (£99 value)"
+          : "Included FREE with your One-Time Purchase (£99 value)"
+        : isCleanserBonus
+        ? "Included FREE with your One-Time Purchase (£99 value)"
         : `${product.name} free gift unlocked`,
       image: gift.image,
       unitPriceCents: 0,
       compareAtCents:
         gift.valueCents > 0 ? gift.valueCents : undefined,
-      quantity: isFilterBonus && !isShowerSubGift ? normalizedQuantity * 2 : normalizedQuantity,
+      quantity: normalizedQuantity,
       locked: true,
     };
   });
@@ -455,9 +455,9 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
         compareAtCents: 29900,
         gifts: SHOWERHEAD_SUBSCRIBE_GIFTS,
         shortDescription:
-          line.subtitle && line.subtitle.includes("£133")
+          line.subtitle && line.subtitle.includes("£84")
             ? line.subtitle
-            : "Subscription · Includes 1 Extra Filter + Shampoo (400 ml) + Face & Body Cleanser (390 ml) FREE (£133 every 30 days after)",
+            : "Subscription · Includes 1 Extra Filter + Shampoo (400 ml) FREE (£84 every 30 days after)",
       };
     }
 
@@ -469,9 +469,9 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
       compareAtCents: 29900,
       gifts: SHOWERHEAD_ONETIME_GIFTS,
       shortDescription:
-        line.subtitle && !line.subtitle.includes("3 Cartridges")
+        line.subtitle && line.subtitle.includes("Shampoo")
           ? line.subtitle
-          : "One-Time Bundle · Showerhead + 2 Extra Filters + Face & Body Cleanser (390 ml) FREE",
+          : "One-Time Bundle · Showerhead + 1 Extra Filter + Shampoo (400 ml) + Face & Body Cleanser (390 ml) FREE",
     };
   }
 
