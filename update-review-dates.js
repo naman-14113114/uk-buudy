@@ -59,7 +59,8 @@ function updateDatesInFile(filePath) {
     let minDateBefore = '9999-99-99';
 
     reviews.forEach(review => {
-      const curDate = review.displayDate || (review.date ? review.date.slice(0, 10) : '');
+      const dateYmd = review.date && /^\d{4}-\d{2}-\d{2}/.test(review.date) ? review.date.slice(0, 10) : '';
+      const curDate = dateYmd || review.displayDate || '';
       if (curDate && curDate > maxDateBefore) maxDateBefore = curDate;
       if (curDate && curDate < minDateBefore) minDateBefore = curDate;
     });
@@ -75,7 +76,8 @@ function updateDatesInFile(filePath) {
     let maxDateAfter = '';
 
     reviews.forEach(review => {
-      const curYmd = review.displayDate || (review.date ? review.date.slice(0, 10) : '');
+      const dateYmd = review.date && /^\d{4}-\d{2}-\d{2}/.test(review.date) ? review.date.slice(0, 10) : '';
+      const curYmd = dateYmd || review.displayDate || '';
       if (curYmd) {
         const newYmd = addDaysToYmd(curYmd, shift);
         review.displayDate = newYmd;

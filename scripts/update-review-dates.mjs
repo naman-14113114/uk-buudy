@@ -69,6 +69,9 @@ const standardReviewFiles = [
   "src/data/reviews/buudy-face-wash-reviews.json",
   "src/data/reviews/buudy-prebiotics-serum-reviews.json",
   "src/data/reviews/buudy-ipl-hair-removal-device-reviews.json",
+  "src/data/reviews/buudy-shower-head-reviews.json",
+  "src/data/reviews/buudy-sensitive-scalp-shampoo-reviews.json",
+  "src/data/reviews/buudy-sensitive-skin-face-body-cleanser-reviews.json",
 ];
 
 let totalStandardUpdated = 0;
@@ -87,7 +90,8 @@ for (const relPath of standardReviewFiles) {
   let maxDateBefore = "";
 
   for (const review of reviews) {
-    const curDate = review.displayDate || (review.date ? review.date.slice(0, 10) : "");
+    const dateYmd = review.date && /^\d{4}-\d{2}-\d{2}/.test(review.date) ? review.date.slice(0, 10) : "";
+    const curDate = dateYmd || review.displayDate || "";
     if (curDate && curDate < minDateBefore) minDateBefore = curDate;
     if (curDate && curDate > maxDateBefore) maxDateBefore = curDate;
   }
@@ -105,7 +109,8 @@ for (const relPath of standardReviewFiles) {
   let maxDateAfter = "";
 
   for (const review of reviews) {
-    const curYmd = review.displayDate || (review.date ? review.date.slice(0, 10) : "");
+    const dateYmd = review.date && /^\d{4}-\d{2}-\d{2}/.test(review.date) ? review.date.slice(0, 10) : "";
+    const curYmd = dateYmd || review.displayDate || "";
     const newYmd = addDaysToYmd(curYmd, shiftDays);
     review.displayDate = newYmd;
 
