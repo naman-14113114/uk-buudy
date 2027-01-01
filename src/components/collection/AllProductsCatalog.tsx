@@ -354,7 +354,10 @@ export function AllProductsCatalog({ includeShowerHead = false }: { includeShowe
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-7">
               {filteredAndSortedProducts.map((product, index) => {
                 const isAdded = addedProductId === product.id;
-                const imageSrc = product.cartImage || product.gallery?.[0]?.src || "/images/placeholder.webp";
+                const imageSrc =
+                  product.id === "buudy-sensitive-scalp-shampoo"
+                    ? product.gallery?.[0]?.src || product.cartImage || "/images/placeholder.webp"
+                    : product.cartImage || product.gallery?.[0]?.src || "/images/placeholder.webp";
                 const { title, subtitle, benefit } = getProductDisplayInfo(product);
 
                 return (

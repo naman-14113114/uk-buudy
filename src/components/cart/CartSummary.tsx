@@ -62,8 +62,21 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
     (line) => line.type === "product" && line.quantity > 0 && isSubscriptionCartLine(line),
   );
   const hasSubscription = subscriptionLines.length > 0;
+  const isShampooOnlySub =
+    hasSubscription &&
+    subscriptionLines.every(
+      (line) =>
+        line.productId === "buudy-sensitive-scalp-shampoo" ||
+        line.slug === "buudy-sensitive-scalp-shampoo",
+    );
   const recurringSummary = subscriptionLines
     .map((line) => {
+      if (
+        line.productId === "buudy-sensitive-scalp-shampoo" ||
+        line.slug === "buudy-sensitive-scalp-shampoo"
+      ) {
+        return `${formatMoney(line.unitPriceCents)} monthly`;
+      }
       const days =
         line.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID ||
         line.planId === FILTER_SUBSCRIBE_90_PLAN_ID ||
@@ -178,11 +191,15 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
       {hasSubscription ? (
         <div className="mt-3 rounded-xl border border-[rgba(184,149,86,0.45)] bg-[var(--cream)] px-3.5 py-2.5 text-xs text-[var(--plum)]">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold">Recurring refills after</span>
+            <span className="font-semibold">
+              {isShampooOnlySub ? "Recurring monthly refill" : "Recurring refills after"}
+            </span>
             <span className="font-bold">{recurringSummary}</span>
           </div>
           <p className="mt-1 text-[11px] leading-snug text-[var(--muted)]">
-            Starts after your first {subscriptionLines[0]?.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID || subscriptionLines[0]?.planId === FILTER_SUBSCRIBE_90_PLAN_ID || (subscriptionLines[0]?.subtitle || "").includes("90") ? "90" : "45"} days · Pause or cancel anytime.
+            {isShampooOnlySub
+              ? "Starts 30 days after your first order · Pause or cancel anytime."
+              : `Starts after your first ${subscriptionLines[0]?.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID || subscriptionLines[0]?.planId === FILTER_SUBSCRIBE_90_PLAN_ID || (subscriptionLines[0]?.subtitle || "").includes("90") ? "90" : "45"} days · Pause or cancel anytime.`}
           </p>
         </div>
       ) : null}
@@ -191,7 +208,7 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
 
       {hasSubscription && action === "summary" ? (
         <p className="mt-3 text-[11px] leading-relaxed text-[var(--muted)]">
-          One or more items in your bag is an auto-renewing filter subscription. By continuing to checkout, you agree to be charged {recurringSummary} after your initial period until you pause or cancel via{" "}
+          One or more items in your bag is an auto-renewing {isShampooOnlySub ? "monthly subscription" : "filter subscription"}. By continuing to checkout, you agree to be charged {recurringSummary} after your initial period until you pause or cancel via{" "}
           <a href="mailto:support@buudy.co.uk" className="underline hover:text-[var(--plum)]">
             support@buudy.co.uk
           </a>.

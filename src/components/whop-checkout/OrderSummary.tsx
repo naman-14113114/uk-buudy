@@ -87,6 +87,9 @@ function summaryLineImage(planId: string | null, title: string, fallback: string
 	if (lower.includes("shower")) {
 		return "https://www.buudy.co.uk/images/products/buudy-shower-head/01-showerhead-gallery-hero.webp";
 	}
+	if (lower.includes("shampoo")) {
+		return "/images/products/buudy-sensitive-scalp-shampoo/buudy-sensitive-scalp-shampoo-plum-hand-hold-alt-uk.webp";
+	}
 	if (lower.includes("serum")) {
 		return "https://www.buudy.co.uk/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp";
 	}

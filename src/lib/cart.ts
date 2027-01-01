@@ -149,6 +149,9 @@ export function isProtocolProduct(product: Product | { id?: string; slug?: strin
   const template = (product as Product).template;
   const slug = product.slug || "";
   const id = product.id || "";
+  if (id === "buudy-sensitive-scalp-shampoo" || slug === "buudy-sensitive-scalp-shampoo") {
+    return false;
+  }
   return (
     template === "serum" ||
     template === "cleanser" ||
@@ -499,6 +502,28 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
     };
   }
 
+  if (product.id === "buudy-sensitive-scalp-shampoo") {
+    const sub = (line.subtitle || "").toLowerCase();
+    const inferredSub =
+      line.isSubscription || sub.includes("subscription") || line.unitPriceCents === 4900;
+    if (inferredSub) {
+      return {
+        ...product,
+        isSubscription: true,
+        priceCents: 4900,
+        compareAtCents: 9900,
+        shortDescription: "Monthly Refill Subscription · 400 ml / 13.53 fl oz",
+      };
+    }
+    return {
+      ...product,
+      isSubscription: false,
+      priceCents: 9900,
+      compareAtCents: 11900,
+      shortDescription: "One-Time Purchase · 400 ml / 13.53 fl oz",
+    };
+  }
+
   return product;
 }
 
@@ -630,7 +655,8 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
         subtitle:
           (isProtocol ||
             line.productId === "buudy-shower-head" ||
-            line.productId === "buudy-replacement-filter") &&
+            line.productId === "buudy-replacement-filter" ||
+            line.productId === "buudy-sensitive-scalp-shampoo") &&
           line.subtitle
             ? line.subtitle
             : (prod?.shortDescription ?? line.subtitle),

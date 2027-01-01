@@ -137,6 +137,10 @@ export function CartLineItem({ line }: { line: CartLine }) {
     (line.productId === "buudy-shower-head" ||
       line.productId === "buudy-filtered-showerhead" ||
       line.slug === "buudy-shower-head");
+  const isShampooProduct =
+    line.type === "product" &&
+    (line.productId === "buudy-sensitive-scalp-shampoo" ||
+      line.slug === "buudy-sensitive-scalp-shampoo");
   const isFilterProduct =
     line.type === "product" &&
     !isFilterBonus &&
@@ -215,7 +219,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(184,149,86,0.5)] bg-[rgba(184,149,86,0.12)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--plum)]">
                   <RefreshCw size={11} strokeWidth={2.2} aria-hidden="true" />
-                  {subDays}-day subscription
+                  {isShampooProduct ? "Monthly subscription" : `${subDays}-day subscription`}
                 </span>
                 <span className="text-[11px] font-medium text-[var(--muted)]">
                   Pause or cancel anytime
@@ -278,6 +282,10 @@ export function CartLineItem({ line }: { line: CartLine }) {
                   <>
                     Starter bundle <strong>{formatMoney(line.unitPriceCents)}</strong> before discounts, then{" "}
                     <strong>£35 every {subDays} days</strong>
+                  </>
+                ) : isShampooProduct ? (
+                  <>
+                    Renews at <strong>{formatMoney(line.unitPriceCents)} monthly</strong> (free UK delivery)
                   </>
                 ) : (
                   <>
