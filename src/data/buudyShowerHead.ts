@@ -63,7 +63,61 @@ export const buudyShowerHead = {
   hero: gallery[0],
 };
 
-export const showerHeadBundleDescription = "Filtered showerhead with its 25-stage filter, plus 2 extra replacement filters (3 cartridges in total — 9 months of pure water).";
+export const SHOWERHEAD_FILTER_IMAGE =
+  "/images/products/buudy-replacement-filter/04-filter-angle.webp";
+export const SHOWERHEAD_SHAMPOO_FRONT_IMAGE =
+  "/images/products/buudy-shower-head/gifts/buudy-sensitive-scalp-shampoo-gift-front.webp";
+export const SHOWERHEAD_CLEANSER_FRONT_IMAGE =
+  "/images/products/buudy-shower-head/gifts/buudy-sensitive-skin-face-body-cleanser-gift-front.webp";
+
+export const SHOWERHEAD_SUBSCRIBE_GIFTS: Product["gifts"] = [
+  {
+    id: "buudy-replacement-filter-bonus",
+    label: "Free Gift",
+    name: "Buudy 25-Stage Replacement Filter",
+    valueCents: 3500,
+    image: SHOWERHEAD_FILTER_IMAGE,
+    href: "/products/buudy-replacement-filter",
+  },
+  {
+    id: "buudy-shampoo-bonus",
+    label: "Free Gift",
+    name: "Buudy Sensitive Scalp Shampoo (400 ml)",
+    valueCents: 4900,
+    image: SHOWERHEAD_SHAMPOO_FRONT_IMAGE,
+    href: "/products/buudy-sensitive-scalp-shampoo",
+  },
+  {
+    id: "buudy-cleanser-bonus",
+    label: "Free Gift",
+    name: "Buudy Sensitive Skin Face & Body Cleanser (390 ml)",
+    valueCents: 4900,
+    image: SHOWERHEAD_CLEANSER_FRONT_IMAGE,
+    href: "/products/buudy-sensitive-skin-face-body-cleanser",
+  },
+];
+
+export const SHOWERHEAD_ONETIME_GIFTS: Product["gifts"] = [
+  {
+    id: "buudy-replacement-filter-bonus",
+    label: "Free Gift",
+    name: "Buudy 25-Stage Replacement Filter",
+    valueCents: 4500,
+    image: SHOWERHEAD_FILTER_IMAGE,
+    href: "/products/buudy-replacement-filter",
+  },
+  {
+    id: "buudy-cleanser-bonus",
+    label: "Free Gift",
+    name: "Buudy Sensitive Skin Face & Body Cleanser (390 ml)",
+    valueCents: 9900,
+    image: SHOWERHEAD_CLEANSER_FRONT_IMAGE,
+    href: "/products/buudy-sensitive-skin-face-body-cleanser",
+  },
+];
+
+export const showerHeadBundleDescription =
+  "Filtered showerhead with its 25-stage filter, plus 2 extra replacement filters & Face & Body Cleanser (390 ml) free.";
 
 export const showerHeadCartProduct: Product = {
   ...buudyShowerHead,
@@ -84,23 +138,14 @@ export const showerHeadCartProduct: Product = {
   promoCode: "",
   promoLabel: "",
   cartImage: gallery[0].src,
-  gifts: [
-    {
-      id: "buudy-replacement-filter-bonus",
-      label: "Free Gift",
-      name: "Buudy 25-Stage Replacement Filter",
-      valueCents: 4500,
-      image: "/images/products/buudy-replacement-filter/04-filter-angle.webp",
-      href: "/products/buudy-replacement-filter",
-    },
-  ],
+  gifts: SHOWERHEAD_ONETIME_GIFTS,
   specs: [],
   included: [
     { quantity: "1", label: "Buudy Filtered Showerhead (polished chrome, 152 mm face)" },
     { quantity: "1", label: "25-Stage Filter Cartridge (pre-installed inside head)" },
-    { quantity: "2", label: "Extra Replacement Filter Cartridges (3 filters total)" },
-    { quantity: "1", label: "Roll of Teflon Thread-Seal Tape" },
-    { quantity: "1", label: "Rubber O-Ring Flow Seal" },
+    { quantity: "1–2", label: "Extra Replacement Filter Cartridges (Free gift)" },
+    { quantity: "1", label: "Buudy Sensitive Skin Face & Body Cleanser 390 ml (Free gift)" },
+    { quantity: "1", label: "Roll of Teflon Thread-Seal Tape & Rubber O-Ring Flow Seal" },
   ],
   highlights: [],
   faqs: [],

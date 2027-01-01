@@ -229,16 +229,16 @@ export default function BuudyShowerHeadPage() {
               </span>
             </a>
 
-            {/* 25-Stage Filtration Narrative Paragraph */}
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+            {/* 25-Stage Filtration Narrative Paragraph (Kiierr size & spacing, Buudy font/theme) */}
+            <p className="mt-5 text-[15px] sm:text-[15.5px] leading-[1.4] tracking-normal text-[var(--muted)]">
               25-stage filtration with a Vitamin C + Alkaline Ion core removes
               the chlorine and heavy metals that dry out your scalp and weaken
               every strand — so your daily rinse works with your routine, not
               against it.
             </p>
 
-            {/* Benefit-Driven Feature Bullets (Kiierr style in Buudy theme) */}
-            <ul className="mt-2.5 mb-3 flex flex-col gap-1.5 pl-0.5">
+            {/* Benefit-Driven Feature Bullets (Kiierr size & spacing, Buudy font/icons) */}
+            <ul className="my-5 flex flex-col gap-3.5 sm:gap-5 pl-0">
               {[
                 {
                   text: "Reduces chlorine, rust and heavy metals in every rinse",
@@ -255,7 +255,7 @@ export default function BuudyShowerHeadPage() {
               ].map(({ text, icon: Icon }) => (
                 <li
                   key={text}
-                  className="flex items-center gap-3 text-sm sm:text-base font-normal leading-snug text-[var(--plum)] buudy-display"
+                  className="flex items-center gap-3 text-[14px] font-normal leading-[1.2] text-[var(--plum)] buudy-display"
                 >
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[var(--gold)]">
                     <Icon size={17} stroke={1.7} aria-hidden="true" />

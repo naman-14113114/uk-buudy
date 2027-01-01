@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   createContext,
   useContext,
@@ -9,29 +10,34 @@ import {
 } from "react";
 import {
   IconAward,
+  IconCheck,
   IconDiscount2,
   IconHelpCircle,
+  IconLock,
   IconTruck,
 } from "@tabler/icons-react";
 import { ShowerHeadAddToCart } from "@/components/product/ShowerHeadAddToCart";
 import { StickyAddToCart } from "@/components/product/StickyAddToCart";
-import { showerHeadCartProduct } from "@/data/buudyShowerHead";
+import {
+  SHOWERHEAD_CLEANSER_FRONT_IMAGE,
+  SHOWERHEAD_FILTER_IMAGE,
+  SHOWERHEAD_ONETIME_GIFTS,
+  SHOWERHEAD_SHAMPOO_FRONT_IMAGE,
+  SHOWERHEAD_SUBSCRIBE_GIFTS,
+  showerHeadCartProduct,
+} from "@/data/buudyShowerHead";
 import type { Product } from "@/data/products";
 import {
   SHOWERHEAD_ONETIME_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
-  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
 } from "@/lib/checkout";
 import { formatMoney } from "@/lib/money";
 
 export type ShowerHeadOfferMode = "subscribe" | "one-time";
-export type ShowerHeadFrequency = "45" | "90";
 
 interface ShowerHeadOfferContextValue {
   offerMode: ShowerHeadOfferMode;
   setOfferMode: (mode: ShowerHeadOfferMode) => void;
-  frequency: ShowerHeadFrequency;
-  setFrequency: (freq: ShowerHeadFrequency) => void;
   selectedProduct: Product;
 }
 
@@ -41,13 +47,20 @@ const ShowerHeadOfferContext =
 const SUBSCRIBE_PRICE_CENTS = 14900;
 const ONETIME_PRICE_CENTS = 19900;
 const COMPARE_AT_CENTS = 29900;
-const REFILL_PRICE_CENTS = 3500;
-const REFILL_COMPARE_CENTS = 4500;
+
+const FILTER_SUB_CENTS = 3500;
+const FILTER_ONETIME_CENTS = 4500;
+const SHAMPOO_SUB_CENTS = 4900;
+const SHAMPOO_ONETIME_CENTS = 9900;
+const CLEANSER_SUB_CENTS = 4900;
+const CLEANSER_ONETIME_CENTS = 9900;
+const COMBINED_RENEWAL_CENTS =
+  FILTER_SUB_CENTS + SHAMPOO_SUB_CENTS + CLEANSER_SUB_CENTS; // £133 every 30 days
 
 const LOYALTY_REWARDS = [
-  { step: "Filter #2", benefit: "Extra 10% Off", icon: IconDiscount2 },
-  { step: "Filter #3", benefit: "Free Shipping", icon: IconTruck },
-  { step: "Filter #4", benefit: "Extra 20% Off", icon: IconAward },
+  { step: "Month #2", benefit: "Extra 10% Off", icon: IconDiscount2 },
+  { step: "Month #3", benefit: "Free Shipping", icon: IconTruck },
+  { step: "Month #4", benefit: "Extra 20% Off", icon: IconAward },
 ] as const;
 
 export function ShowerHeadOfferProvider({
@@ -56,38 +69,33 @@ export function ShowerHeadOfferProvider({
   children: ReactNode;
 }) {
   const [offerMode, setOfferMode] = useState<ShowerHeadOfferMode>("subscribe");
-  const [frequency, setFrequency] = useState<ShowerHeadFrequency>("45");
 
   const selectedProduct = useMemo<Product>(() => {
     const isSubscribe = offerMode === "subscribe";
-    const freqLabel =
-      frequency === "45" ? "45 days (2+ people)" : "90 days (1 person)";
-    const planId = isSubscribe
-      ? frequency === "45"
-        ? SHOWERHEAD_SUBSCRIBE_45_PLAN_ID
-        : SHOWERHEAD_SUBSCRIBE_90_PLAN_ID
-      : SHOWERHEAD_ONETIME_PLAN_ID;
     return {
       ...showerHeadCartProduct,
-      planId,
+      planId: isSubscribe
+        ? SHOWERHEAD_SUBSCRIBE_45_PLAN_ID
+        : SHOWERHEAD_ONETIME_PLAN_ID,
       isSubscription: isSubscribe,
       priceCents: isSubscribe ? SUBSCRIBE_PRICE_CENTS : ONETIME_PRICE_CENTS,
       compareAtCents: COMPARE_AT_CENTS,
+      gifts: isSubscribe
+        ? SHOWERHEAD_SUBSCRIBE_GIFTS
+        : SHOWERHEAD_ONETIME_GIFTS,
       shortDescription: isSubscribe
-        ? `Filter Subscription · ${freqLabel} — Includes 2 FREE Extra Filters (${formatMoney(REFILL_PRICE_CENTS, showerHeadCartProduct.currency)}/refill after)`
-        : "One-Time Bundle · Showerhead + 2 Extra Filters (3 Cartridges — 9 Months Supply)",
+        ? `Subscription · Includes 1 Extra Filter + Shampoo (400 ml) + Face & Body Cleanser (390 ml) FREE (${formatMoney(COMBINED_RENEWAL_CENTS, showerHeadCartProduct.currency)} every 30 days after)`
+        : "One-Time Bundle · Showerhead + 2 Extra Filters + Face & Body Cleanser (390 ml) FREE",
     };
-  }, [offerMode, frequency]);
+  }, [offerMode]);
 
   const value = useMemo<ShowerHeadOfferContextValue>(
     () => ({
       offerMode,
       setOfferMode,
-      frequency,
-      setFrequency,
       selectedProduct,
     }),
-    [offerMode, frequency, selectedProduct],
+    [offerMode, selectedProduct],
   );
 
   return (
@@ -107,17 +115,235 @@ function useShowerHeadOffer(): ShowerHeadOfferContextValue {
   return ctx;
 }
 
+type GiftTileItem = {
+  id: string;
+  title: string;
+  sublabel: string;
+  image: string;
+  alt: string;
+  strikeCents: number;
+  unlocked: boolean;
+  lockedBadge?: string;
+};
+
+function ColdLifeGiftBar({
+  mode,
+  currency,
+  onUnlockClick,
+}: {
+  mode: ShowerHeadOfferMode;
+  currency: Product["currency"];
+  onUnlockClick: () => void;
+}) {
+  const isSubscribe = mode === "subscribe";
+
+  const tiles: GiftTileItem[] = isSubscribe
+    ? [
+        {
+          id: "filter-sub",
+          title: "1× Extra Filter",
+          sublabel: "25-stage refill",
+          image: SHOWERHEAD_FILTER_IMAGE,
+          alt: "Buudy 25-Stage Replacement Filter Cartridge",
+          strikeCents: FILTER_SUB_CENTS,
+          unlocked: true,
+        },
+        {
+          id: "shampoo-sub",
+          title: "Scalp Shampoo",
+          sublabel: "400 ml bottle",
+          image: SHOWERHEAD_SHAMPOO_FRONT_IMAGE,
+          alt: "Buudy Sensitive Scalp Shampoo 400ml front view",
+          strikeCents: SHAMPOO_SUB_CENTS,
+          unlocked: true,
+        },
+        {
+          id: "cleanser-sub",
+          title: "Body Cleanser",
+          sublabel: "390 ml bottle",
+          image: SHOWERHEAD_CLEANSER_FRONT_IMAGE,
+          alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml front view",
+          strikeCents: CLEANSER_SUB_CENTS,
+          unlocked: true,
+        },
+      ]
+    : [
+        {
+          id: "filter-ot",
+          title: "2× Extra Filters",
+          sublabel: "90-day refills",
+          image: SHOWERHEAD_FILTER_IMAGE,
+          alt: "Buudy 25-Stage Replacement Filter Cartridges",
+          strikeCents: FILTER_ONETIME_CENTS * 2,
+          unlocked: true,
+        },
+        {
+          id: "cleanser-ot",
+          title: "Body Cleanser",
+          sublabel: "390 ml bottle",
+          image: SHOWERHEAD_CLEANSER_FRONT_IMAGE,
+          alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml front view",
+          strikeCents: CLEANSER_ONETIME_CENTS,
+          unlocked: true,
+        },
+        {
+          id: "shampoo-ot",
+          title: "Scalp Shampoo",
+          sublabel: "400 ml bottle",
+          image: SHOWERHEAD_SHAMPOO_FRONT_IMAGE,
+          alt: "Buudy Sensitive Scalp Shampoo 400ml front view (Subscribe only)",
+          strikeCents: SHAMPOO_ONETIME_CENTS,
+          unlocked: false,
+          lockedBadge: "SUB ONLY",
+        },
+      ];
+
+  const unlockedCount = tiles.filter((t) => t.unlocked).length;
+  const freeValueCents = isSubscribe
+    ? COMBINED_RENEWAL_CENTS // £133 subscription value
+    : FILTER_ONETIME_CENTS * 2 + CLEANSER_ONETIME_CENTS; // £189 one-time value
+
+  return (
+    <div className="mt-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-1.5">
+        <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] text-[var(--gold)]">
+          Included Free Gifts
+        </p>
+        <p className="font-sans text-[11px] font-bold text-[var(--plum)]">
+          {unlockedCount} of 3 unlocked ·{" "}
+          {formatMoney(freeValueCents, currency)} FREE
+        </p>
+      </div>
+      <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">
+        {isSubscribe
+          ? "All 3 free gifts included today (individual subscription prices waived)."
+          : "Switch to Subscribe & Save to unlock Shampoo FREE + save £50 today."}
+      </p>
+
+      {/* Progress Rail (ColdLife style) */}
+      <div className="mt-2.5 flex items-center gap-1" aria-hidden="true">
+        {tiles.map((tile, idx) => (
+          <div key={tile.id} className="flex flex-1 items-center gap-1">
+            <span
+              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                tile.unlocked
+                  ? "border-[var(--plum)] bg-[var(--plum)] text-[var(--cream)]"
+                  : "border-[var(--border)] bg-white text-[var(--muted)]"
+              }`}
+            >
+              {tile.unlocked ? (
+                <IconCheck size={10} stroke={3} />
+              ) : (
+                <IconLock size={9} stroke={2.2} />
+              )}
+            </span>
+            {idx < tiles.length - 1 && (
+              <span
+                className={`h-[2px] flex-1 rounded-full ${
+                  tiles[idx + 1].unlocked ? "bg-[var(--plum)]" : "bg-[var(--border)]"
+                }`}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* 3 Gift Tiles */}
+      <div className="mt-2.5 grid grid-cols-3 gap-2">
+        {tiles.map((tile) => {
+          const content = (
+            <>
+              <span
+                className={`absolute right-1.5 top-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full shadow-xs ${
+                  tile.unlocked
+                    ? "bg-[var(--plum)] text-[var(--cream)]"
+                    : "border border-[var(--border)] bg-white text-[var(--muted)]"
+                }`}
+                aria-hidden="true"
+              >
+                {tile.unlocked ? (
+                  <IconCheck size={11} stroke={3} />
+                ) : (
+                  <IconLock size={10} stroke={2.2} />
+                )}
+              </span>
+
+              <div className="relative mx-auto aspect-square w-full max-w-[82px] overflow-hidden rounded-lg bg-[#e8e8eb] border border-[var(--border)]/60">
+                <Image
+                  src={tile.image}
+                  alt={tile.alt}
+                  fill
+                  sizes="84px"
+                  className={`object-cover ${
+                    tile.unlocked ? "" : "grayscale-[0.55] opacity-65"
+                  }`}
+                />
+              </div>
+
+              <span className="mt-1.5 block text-[9.5px] font-bold uppercase tracking-wider text-[var(--gold)]">
+                {tile.unlocked ? "INCLUDED" : tile.lockedBadge}
+              </span>
+              <p className="mt-0.5 text-[11px] font-bold leading-tight text-[var(--plum)]">
+                {tile.title}
+              </p>
+              <p className="text-[10px] leading-tight text-[var(--muted)]">
+                {tile.sublabel}
+              </p>
+
+              <p className="mt-1.5 text-[11px] leading-none">
+                {tile.unlocked ? (
+                  <>
+                    <strong className="font-bold text-emerald-800">FREE</strong>{" "}
+                    <span className="line-through text-[var(--muted)]">
+                      {formatMoney(tile.strikeCents, currency)}
+                    </span>
+                  </>
+                ) : (
+                  <span className="font-semibold text-[var(--muted)]">
+                    Not included
+                  </span>
+                )}
+              </p>
+            </>
+          );
+
+          if (!tile.unlocked) {
+            return (
+              <button
+                key={tile.id}
+                type="button"
+                onClick={onUnlockClick}
+                title="Switch to Subscribe & Save to unlock Shampoo FREE"
+                className="relative flex flex-col items-center rounded-xl border border-dashed border-[var(--border)] bg-[var(--cream)]/70 p-2 text-center opacity-80 transition hover:opacity-100 hover:border-[var(--plum)]/50 cursor-pointer"
+              >
+                {content}
+              </button>
+            );
+          }
+
+          return (
+            <div
+              key={tile.id}
+              className="relative flex flex-col items-center rounded-xl border border-[rgba(58,31,61,0.16)] bg-white p-2 text-center"
+            >
+              {content}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function ShowerHeadBuyBox() {
-  const { offerMode, setOfferMode, frequency, setFrequency, selectedProduct } =
-    useShowerHeadOffer();
+  const { offerMode, setOfferMode, selectedProduct } = useShowerHeadOffer();
   const [showWhySubscribe, setShowWhySubscribe] = useState(false);
 
   const currency = showerHeadCartProduct.currency;
   const subscribePrice = formatMoney(SUBSCRIBE_PRICE_CENTS, currency);
   const oneTimePrice = formatMoney(ONETIME_PRICE_CENTS, currency);
   const compareAt = formatMoney(COMPARE_AT_CENTS, currency);
-  const refillPrice = formatMoney(REFILL_PRICE_CENTS, currency);
-  const refillCompare = formatMoney(REFILL_COMPARE_CENTS, currency);
+  const renewalTotal = formatMoney(COMBINED_RENEWAL_CENTS, currency);
   const switchSave = formatMoney(
     ONETIME_PRICE_CENTS - SUBSCRIBE_PRICE_CENTS,
     currency,
@@ -145,49 +371,53 @@ export function ShowerHeadBuyBox() {
 
       {showWhySubscribe && (
         <div className="mt-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 text-xs leading-relaxed text-[var(--muted)]">
-          Lock in the {subscribePrice} Filtered Showerhead offer with{" "}
+          Get the {subscribePrice} Filtered Showerhead today with{" "}
           <strong className="font-semibold text-[var(--plum)]">
-            2 FREE Extra Filters ({formatMoney(9000, currency)} value — 3 cartridges total)
-          </strong>{" "}
-          plus{" "}
+            3 FREE gifts ({renewalTotal} subscription value)
+          </strong>
+          : 1 extra filter ({formatMoney(FILTER_SUB_CENTS, currency)}), Sensitive
+          Scalp Shampoo 400 ml ({formatMoney(SHAMPOO_SUB_CENTS, currency)}), and
+          Face &amp; Body Cleanser 390 ml (
+          {formatMoney(CLEANSER_SUB_CENTS, currency)}). Renews monthly as one
+          bundle at{" "}
           <strong className="font-semibold text-[var(--plum)]">
-            {refillPrice} replacement cartridges
+            {renewalTotal} every 30 days
           </strong>{" "}
-          delivered on your schedule. Pause, skip, or cancel anytime.
+          — pause, skip, or cancel anytime.
         </div>
       )}
 
-      {/* Segmented Offer Switcher */}
+      {/* Segmented Offer Switcher (ColdLife style in Buudy theme) */}
       <div
         role="tablist"
         aria-label="Purchase offer type"
-        className="mt-2.5 grid grid-cols-2 rounded-xl border border-[var(--border)] bg-[rgba(247,241,232,.7)] p-1 gap-1"
+        className="mt-2.5 grid grid-cols-2 rounded-full border border-[var(--border)] bg-[rgba(247,241,232,.85)] p-1 gap-1"
       >
         <button
           type="button"
           role="tab"
           aria-selected={offerMode === "subscribe"}
           onClick={() => setOfferMode("subscribe")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          className={`flex items-center justify-center rounded-full px-3 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
             offerMode === "subscribe"
               ? "bg-[var(--plum)] text-[var(--cream)] shadow-xs"
               : "text-[var(--plum)]/80 hover:text-[var(--plum)]"
           }`}
         >
-          <span>Subscribe &amp; Save</span>
+          Subscribe &amp; Save
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={offerMode === "one-time"}
           onClick={() => setOfferMode("one-time")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          className={`flex items-center justify-center rounded-full px-3 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
             offerMode === "one-time"
               ? "bg-[var(--plum)] text-[var(--cream)] shadow-xs"
               : "text-[var(--plum)]/80 hover:text-[var(--plum)]"
           }`}
         >
-          <span>One Time Purchase</span>
+          One Time Purchase
         </button>
       </div>
 
@@ -207,7 +437,7 @@ export function ShowerHeadBuyBox() {
               <span className="h-2 w-2 rounded-full bg-[var(--plum)]" />
             </span>
             <span className="font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
-              Showerhead + Filter Subscription
+              Showerhead + Complete Routine Subscription
             </span>
           </div>
 
@@ -224,71 +454,29 @@ export function ShowerHeadBuyBox() {
             </span>
           </div>
 
-          {/* Included 2 Free Filters Callout */}
-          <div className="mt-2.5 rounded-xl border border-emerald-700/20 bg-emerald-50/75 px-3 py-2 text-xs leading-snug text-emerald-950">
-            <strong className="font-bold">+ 2 FREE Extra Replacement Filters Included ({formatMoney(9000, currency)} value)</strong>
-            <span className="block mt-0.5 text-emerald-900/90">
-              Includes Showerhead (with 1 pre-installed filter) + 2 FREE extra cartridges (3 cartridges total — 9 months supply).
-            </span>
-          </div>
-
-          {/* Filter Delivery Price */}
-          <p className="mt-2 text-xs sm:text-sm text-[var(--plum)] font-medium">
-            Filter refills after:{" "}
+          {/* Renewal Line (Single Combined Monthly Subscription — no 45/90 toggle) */}
+          <p className="mt-2 text-xs sm:text-sm text-[var(--plum)] font-medium leading-snug">
+            Then{" "}
             <strong className="font-bold text-[var(--plum)]">
-              {refillPrice}
+              {renewalTotal} every 30 days
             </strong>{" "}
-            <span className="line-through text-[var(--muted)]">
-              {refillCompare}
-            </span>{" "}
             <span className="text-[11.5px] font-normal text-[var(--muted)]">
-              (pause or cancel anytime)
+              ({formatMoney(FILTER_SUB_CENTS, currency)} filter +{" "}
+              {formatMoney(SHAMPOO_SUB_CENTS, currency)} shampoo +{" "}
+              {formatMoney(CLEANSER_SUB_CENTS, currency)} cleanser) · Pause or
+              cancel anytime
             </span>
           </p>
 
-          {/* Frequency Selector (45 days / 2+ people vs 90 days / 1 person) */}
-          <div
-            className="mt-3 grid grid-cols-2 gap-2.5"
-            role="radiogroup"
-            aria-label="Filter delivery schedule"
-          >
-            {(
-              [
-                { value: "45", days: "45 days", household: "2+ people" },
-                { value: "90", days: "90 days", household: "1 person" },
-              ] as const
-            ).map(({ value, days, household }) => {
-              const selected = frequency === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  onClick={() => setFrequency(value)}
-                  className={`flex flex-col items-center justify-center rounded-xl border px-3 py-2 text-center transition-all cursor-pointer ${
-                    selected
-                      ? "border-[var(--plum)] bg-[var(--plum)] text-[var(--cream)] shadow-xs"
-                      : "border-[var(--border)] bg-white text-[var(--plum)] hover:border-[var(--plum)]/50"
-                  }`}
-                >
-                  <span className="font-sans text-xs sm:text-sm font-bold leading-tight">
-                    {days}
-                  </span>
-                  <span
-                    className={`mt-0.5 text-[11px] leading-tight ${
-                      selected ? "text-[var(--cream)]/85" : "text-[var(--muted)]"
-                    }`}
-                  >
-                    {household}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          {/* ColdLife-Style 3-Tile Free Gifts Bar */}
+          <ColdLifeGiftBar
+            mode="subscribe"
+            currency={currency}
+            onUnlockClick={() => setOfferMode("subscribe")}
+          />
 
-          <p className="mt-2 text-[11.5px] text-[var(--muted)]">
-            Pause or cancel anytime · Free tracked UK delivery
+          <p className="mt-2.5 text-[11.5px] text-[var(--muted)]">
+            Pause, skip, or cancel anytime · Free tracked UK delivery
           </p>
 
           {/* Loyalty Rewards Row */}
@@ -355,16 +543,23 @@ export function ShowerHeadBuyBox() {
             </div>
 
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
-              Filtered showerhead with its 25-stage filter + 2 extra replacement
-              filters (9 months supply). No subscription.
+              Filtered showerhead (with 1 installed filter) + 2 extra filters
+              &amp; Face &amp; Body Cleanser (390 ml) free. No subscription.
             </p>
+
+            {/* ColdLife-Style 3-Tile Gift Bar (Shampoo shown LOCKED / UNSELECTED) */}
+            <ColdLifeGiftBar
+              mode="one-time"
+              currency={currency}
+              onUnlockClick={() => setOfferMode("subscribe")}
+            />
           </div>
 
           {/* ColdLife-Style Switch & Save Upsell Strip */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[rgba(184,149,86,0.45)] bg-white px-4 py-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[rgba(58,31,61,0.25)] bg-white px-4 py-3.5">
             <div>
               <p className="text-xs sm:text-sm font-bold text-[var(--plum)]">
-                Same showerhead. Save {switchSave} today{" "}
+                Unlock Shampoo FREE &amp; save {switchSave} today{" "}
                 <span className="ml-1 font-semibold text-[var(--gold)]">
                   {subscribePrice}
                 </span>{" "}
@@ -373,13 +568,14 @@ export function ShowerHeadBuyBox() {
                 </span>
               </p>
               <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">
-                Unlock loyalty rewards &amp; locked {refillPrice} filter refills.
+                Get 1 extra filter + Shampoo (400 ml) + Body Cleanser (390 ml)
+                free, then {renewalTotal} every 30 days.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setOfferMode("subscribe")}
-              className="shrink-0 rounded-full bg-[var(--plum)] px-3.5 py-2 text-xs font-bold text-[var(--cream)] hover:opacity-90 transition cursor-pointer"
+              className="shrink-0 rounded-full bg-[var(--plum)] px-4 py-2 text-xs font-bold text-[var(--cream)] hover:opacity-90 transition cursor-pointer"
             >
               Switch &amp; Save {switchSave}
             </button>

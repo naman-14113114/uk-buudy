@@ -16,6 +16,12 @@ import { useRouter } from "next/navigation";
 import { appendAttributionToPath, pickAttributionFromSearch } from "@/lib/attribution";
 import { getProductById, type Product } from "@/data/products";
 import {
+  SHOWERHEAD_ONETIME_GIFTS,
+  SHOWERHEAD_SUBSCRIBE_GIFTS,
+  showerHeadCartProduct,
+} from "@/data/buudyShowerHead";
+import {
+  buildProductCartLines,
   calculateCartTotals,
   canCombinePromos,
   emptyCart,
@@ -286,6 +292,32 @@ export function CartProvider({ children }: { children: ReactNode }) {
     next: { planId: string; unitPriceCents: number; compareAtCents?: number; subtitle: string; isSubscription: boolean },
   ) {
     setState((current) => {
+      if (productId === "buudy-shower-head") {
+        const existing = current.lines.find(
+          (line) => line.type === "product" && line.productId === productId,
+        );
+        if (!existing) return current;
+        const targetQty = next.isSubscription ? 1 : existing.quantity;
+        const otherLines = current.lines.filter((line) => line.productId !== productId);
+        const rebuilt = buildProductCartLines(
+          {
+            ...showerHeadCartProduct,
+            planId: next.planId,
+            isSubscription: next.isSubscription,
+            priceCents: next.unitPriceCents,
+            compareAtCents: next.compareAtCents ?? showerHeadCartProduct.compareAtCents,
+            shortDescription: next.subtitle,
+            gifts: next.isSubscription
+              ? SHOWERHEAD_SUBSCRIBE_GIFTS
+              : SHOWERHEAD_ONETIME_GIFTS,
+          },
+          targetQty,
+        );
+        const nextState = { ...current, lines: [...otherLines, ...rebuilt] };
+        writeCheckoutSnapshot(nextState);
+        return nextState;
+      }
+
       const updatedLines = current.lines.map((line) => {
         if (line.type !== "product" || line.productId !== productId) return line;
         return {

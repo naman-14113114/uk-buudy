@@ -1,5 +1,9 @@
 import { getProductById, getProductBySlug, type Product } from "@/data/products";
-import { showerHeadCartProduct } from "@/data/buudyShowerHead";
+import {
+  SHOWERHEAD_ONETIME_GIFTS,
+  SHOWERHEAD_SUBSCRIBE_GIFTS,
+  showerHeadCartProduct,
+} from "@/data/buudyShowerHead";
 import {
   CLEANSER_ONETIME_PLAN_ID,
   CLEANSER_SUBSCRIBE_30_PLAN_ID,
@@ -370,6 +374,9 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
     const isTravelBox = gift.id === "premium-travel-box";
     const isTorch = gift.id === "buudy-led-torch" || gift.id.includes("torch");
     const isFilterBonus = gift.id === "buudy-replacement-filter-bonus";
+    const isShampooBonus = gift.id === "buudy-shampoo-bonus";
+    const isCleanserBonus = gift.id === "buudy-cleanser-bonus";
+    const isShowerSubGift = product.id === "buudy-shower-head" && isSubscription;
     return {
       id: `${product.id}:${gift.id}`,
       productId: product.id,
@@ -381,6 +388,10 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
         ? "red-light-torch"
         : isFilterBonus
         ? "buudy-replacement-filter"
+        : isShampooBonus
+        ? "buudy-sensitive-scalp-shampoo"
+        : isCleanserBonus
+        ? "buudy-sensitive-skin-face-body-cleanser"
         : product.slug,
       type: "gift",
       title: isTravelBox ? "Premium Travel Case" : gift.name,
@@ -391,13 +402,21 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
         : isTorch
         ? "Targeted red and near-infrared light therapy device"
         : isFilterBonus
-        ? "Included FREE with your Filtered Showerhead (3 filters total — 9 months supply)"
+        ? isShowerSubGift
+          ? "Included FREE with your subscription (£35/mo subscription value)"
+          : "Included FREE with your One-Time Bundle (2 extra filters)"
+        : isShampooBonus
+        ? "Included FREE with your subscription (£49/mo subscription value)"
+        : isCleanserBonus
+        ? isShowerSubGift
+          ? "Included FREE with your subscription (£49/mo subscription value)"
+          : "Included FREE with your One-Time Bundle (£99 value)"
         : `${product.name} free gift unlocked`,
       image: gift.image,
       unitPriceCents: 0,
       compareAtCents:
         gift.valueCents > 0 ? gift.valueCents : undefined,
-      quantity: isFilterBonus ? normalizedQuantity * 2 : normalizedQuantity,
+      quantity: isFilterBonus && !isShowerSubGift ? normalizedQuantity * 2 : normalizedQuantity,
       locked: true,
     };
   });
@@ -428,17 +447,17 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
       line.unitPriceCents === 9900;
 
     if (inferredSub) {
-      const is90 = line.planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID || sub.includes("90");
       return {
         ...product,
-        planId: is90 ? SHOWERHEAD_SUBSCRIBE_90_PLAN_ID : SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+        planId: SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
         isSubscription: true,
         priceCents: 14900,
         compareAtCents: 29900,
+        gifts: SHOWERHEAD_SUBSCRIBE_GIFTS,
         shortDescription:
-          line.subtitle && !line.subtitle.includes("£35.00/delivery")
+          line.subtitle && line.subtitle.includes("£133")
             ? line.subtitle
-            : `Filter Subscription · ${is90 ? "90 days (1 person)" : "45 days (2+ people)"} — Includes 2 FREE Extra Filters (£35.00/refill after)`,
+            : "Subscription · Includes 1 Extra Filter + Shampoo (400 ml) + Face & Body Cleanser (390 ml) FREE (£133 every 30 days after)",
       };
     }
 
@@ -448,9 +467,11 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
       isSubscription: false,
       priceCents: 19900,
       compareAtCents: 29900,
+      gifts: SHOWERHEAD_ONETIME_GIFTS,
       shortDescription:
-        line.subtitle ||
-        "One-Time Bundle · Showerhead + 2 Extra Filters (3 Cartridges — 9 Months Supply)",
+        line.subtitle && !line.subtitle.includes("3 Cartridges")
+          ? line.subtitle
+          : "One-Time Bundle · Showerhead + 2 Extra Filters + Face & Body Cleanser (390 ml) FREE",
     };
   }
 
@@ -769,6 +790,8 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
   const lineOrder = (line: CartLine) => {
     if (line.type === "product") return 0;
     if (line.id.includes("buudy-replacement-filter-bonus")) return 1;
+    if (line.id.includes("buudy-shampoo-bonus")) return 2;
+    if (line.id.includes("buudy-cleanser-bonus")) return 3;
     if (line.id.includes("buudy-led-torch") || line.title.toLowerCase().includes("torch")) return 1;
     if (line.id.includes("premium-travel-box") || line.title.toLowerCase().includes("travel")) return 2;
     if (line.id.includes("skincare-ebook") || line.title.toLowerCase().includes("ebook") || line.title.toLowerCase().includes("e-book")) return 3;

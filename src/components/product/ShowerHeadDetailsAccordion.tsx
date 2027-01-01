@@ -120,9 +120,19 @@ const boxItems = [
     tag: "Pre-installed",
   },
   {
-    quantity: "2x",
+    quantity: "1–2x",
     label: "Extra Replacement 25-Stage Filter Cartridges",
     tag: "Free gift",
+  },
+  {
+    quantity: "1x",
+    label: "Buudy Sensitive Skin Face & Body Cleanser (390 ml)",
+    tag: "Free gift",
+  },
+  {
+    quantity: "1x",
+    label: "Buudy Sensitive Scalp Shampoo (400 ml)",
+    tag: "Sub only",
   },
   {
     quantity: "1x",
