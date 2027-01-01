@@ -9,13 +9,13 @@ const SHOWERHEAD_SUB_PLANS = new Set([
 const showerHeadSubscribeGifts = [
   {
     name: "1× Extra 25-Stage Replacement Filter",
-    subtitle: "Refill cartridge · £35/90d subscription value",
+    subtitle: "25-stage refill cartridge",
     value: "£35.00",
     image: "/images/products/buudy-replacement-filter/04-filter-angle.webp",
   },
   {
     name: "Buudy Sensitive Scalp Shampoo (400 ml)",
-    subtitle: "One-time free gift · not a subscription",
+    subtitle: "Unisex COSMOS Natural shampoo",
     value: "£99.00",
     image: "/images/products/buudy-sensitive-scalp-shampoo/buudy-sensitive-scalp-shampoo-art-book-flatlay-uk.webp",
   },

@@ -403,12 +403,12 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
         ? "Targeted red and near-infrared light therapy device"
         : isFilterBonus
         ? isShowerSubGift
-          ? "Included FREE with your filter subscription (£35/90d value)"
-          : "Included FREE with your One-Time Purchase (£45 value)"
+          ? "Included FREE with your filter subscription"
+          : "Included FREE with your order"
         : isShampooBonus
-        ? "Included FREE with your order (£99 one-time value)"
+        ? "Included FREE with your order"
         : isCleanserBonus
-        ? "Included FREE with your One-Time Purchase (£99 value)"
+        ? "Included FREE with your order"
         : `${product.name} free gift unlocked`,
       image: gift.image,
       unitPriceCents: 0,
@@ -780,6 +780,25 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
           line.type === "gift"
             ? line.compareAtCents || 1900
             : line.compareAtCents,
+      };
+    }
+    if (line.type === "gift" && line.id.includes("buudy-replacement-filter-bonus")) {
+      const cleanSubtitle =
+        line.subtitle && line.subtitle.toLowerCase().includes("filter subscription")
+          ? "Included FREE with your filter subscription"
+          : "Included FREE with your order";
+      return {
+        ...line,
+        subtitle: cleanSubtitle,
+      };
+    }
+    if (
+      line.type === "gift" &&
+      (line.id.includes("buudy-shampoo-bonus") || line.id.includes("buudy-cleanser-bonus"))
+    ) {
+      return {
+        ...line,
+        subtitle: "Included FREE with your order",
       };
     }
     return line;
