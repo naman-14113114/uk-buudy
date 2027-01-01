@@ -392,11 +392,13 @@ export function useCheckoutQuote(props: CheckoutQuoteProps) {
 			const current = (promoRef.current || "").replace(/\s+/g, "").toUpperCase();
 			if (
 				(current === "BUUDY10" &&
-					(normalized === "HOLIDAY10" ||
+					(normalized === "NEWYEAR10" ||
+      normalized === "HOLIDAY10" ||
 						normalized === "CHRISTMAS10" ||
 						normalized === "CYBERMONDAY10" ||
 						normalized === "BLACKFRIDAY10")) ||
-				((current === "HOLIDAY10" ||
+				((current === "NEWYEAR10" ||
+      current === "HOLIDAY10" ||
 					current === "CHRISTMAS10" ||
 					current === "CYBERMONDAY10" ||
 					current === "BLACKFRIDAY10") &&

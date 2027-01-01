@@ -150,7 +150,7 @@ const faqs = [
   {
     question: "How often do I replace the filter cartridge?",
     answer:
-      "Every 90 days (roughly 37,850 litres) — sooner if your household showers multiple times a day. The Christmas Extended bundle includes 3 total cartridges (9 months of pure filtered water). Swapping a cartridge takes about 30 seconds: simply twist open the housing, pop in the fresh cartridge, and hand-tighten.",
+      "Every 90 days (roughly 37,850 litres) — sooner if your household showers multiple times a day. The New Year Sale bundle includes 3 total cartridges (9 months of pure filtered water). Swapping a cartridge takes about 30 seconds: simply twist open the housing, pop in the fresh cartridge, and hand-tighten.",
   },
   {
     question: "Is it safe for color-treated or keratin-treated hair?",
@@ -168,7 +168,7 @@ const faqs = [
       "Almost certainly. It is engineered with a standard G 1/2\" universal threaded connection that screws directly onto standard fixed shower arms across the UK and Europe. No tools or plumbing modifications required.",
   },
   {
-    question: "What is included in the Christmas Extended bundle?",
+    question: "What is included in the New Year Sale bundle?",
     answer:
       "You receive the complete Buudy Filtered Showerhead in mirror-polished chrome, 1 pre-installed 25-stage filter cartridge, 2 additional replacement cartridges (9 months total supply), plumber's Teflon seal tape, and a leak-proof rubber O-ring.",
   },

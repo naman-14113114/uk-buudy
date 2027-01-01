@@ -67,6 +67,8 @@ export const VALID_PROMO_CODES: Record<
   HOLIDAY20: { code: "HOLIDAY20", discountCents: 2000, type: "promo" },
   CYBERMONDAY10: { code: "CYBERMONDAY10", discountCents: 1000, type: "promo" },
   CHRISTMAS10: { code: "CHRISTMAS10", discountCents: 1000, type: "promo" },
+  NEWYEAR10: { code: "NEWYEAR10", discountCents: 1000, type: "promo" },
+  NEWYEAR20: { code: "NEWYEAR20", discountCents: 2000, type: "promo" },
   BUUDY10: { code: "BUUDY10", discountCents: 1000, type: "promo" },
   BUUDY: { code: "BUUDY10", discountCents: 1000, type: "promo" },
   BUUDYBF20: { code: "BUUDYBF20", discountCents: 2000, type: "promo" },
@@ -109,7 +111,7 @@ export function getAppliedManualPromoCode(code: string | null | undefined) {
 
 export function canCombinePromos(codes: string[]) {
   if (codes.length <= 1) return true;
-  const seasonal = ["HOLIDAY10", "CYBERMONDAY10", "CHRISTMAS10", "BLACKFRIDAY10"];
+  const seasonal = ["NEWYEAR10", "HOLIDAY10", "CYBERMONDAY10", "CHRISTMAS10", "BLACKFRIDAY10"];
   return codes.length === 2 && codes.includes("BUUDY10") && codes.some((code) => seasonal.includes(code));
 }
 

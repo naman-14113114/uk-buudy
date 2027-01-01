@@ -23,8 +23,8 @@ const pageProduct = {
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Buudy 7 Colour LED Face Mask | Christmas Extended - 60% + £10 OFF",
-  description: "Christmas Extended UK: Save 60% on the Buudy 7 Colour LED Face Mask plus an extra £10 OFF with code CHRISTMAS10. Includes Free £70 Red Torch gift bundle, travel case, skincare e-book, and fast tracked UK delivery.",
+  title: "Buudy 7 Colour LED Face Mask | New Year Sale - 60% + £10 OFF",
+  description: "New Year Sale UK: Save 60% on the Buudy 7 Colour LED Face Mask plus an extra £10 OFF with code NEWYEAR10. Includes Free £70 Red Torch gift bundle, travel case, skincare e-book, and fast tracked UK delivery.",
   keywords: [
     "best LED face mask UK",
     "LED face mask UK",
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Buudy 7 Colour LED Face Mask | Christmas Extended - 60% + £10 OFF",
-    description: "Christmas Extended UK: Save 60% on the Buudy 7 Colour LED Face Mask plus an extra £10 OFF with code CHRISTMAS10. Includes Free £70 Red Torch gift bundle.",
+    title: "Buudy 7 Colour LED Face Mask | New Year Sale - 60% + £10 OFF",
+    description: "New Year Sale UK: Save 60% on the Buudy 7 Colour LED Face Mask plus an extra £10 OFF with code NEWYEAR10. Includes Free £70 Red Torch gift bundle.",
     url: absoluteUrl(pagePath),
     type: "website",
     images: [
@@ -67,8 +67,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Buudy 7 Colour LED Face Mask | Christmas Extended - 60% + £10 OFF",
-    description: "Christmas Extended UK: Save 60% on the Buudy 7 Colour LED Face Mask plus an extra £10 OFF with code CHRISTMAS10. Includes Free £70 Red Torch gift bundle.",
+    title: "Buudy 7 Colour LED Face Mask | New Year Sale - 60% + £10 OFF",
+    description: "New Year Sale UK: Save 60% on the Buudy 7 Colour LED Face Mask plus an extra £10 OFF with code NEWYEAR10. Includes Free £70 Red Torch gift bundle.",
     images: [pageProduct.gallery[0].src],
   },
 };

@@ -184,7 +184,9 @@ export function PromoCode(props: { promo: PromoControls }) {
 						<TagIcon />
 						{promo.applied.toUpperCase() === "BUUDYBF20" ||
 						promo.applied.toUpperCase() === "BUUDY10BLACKFRIDAY10" ||
-						promo.applied.toUpperCase() === "HOLIDAY20"
+						promo.applied.toUpperCase() === "NEWYEAR20"
+      ? "BUUDY10 + NEWYEAR10"
+      : promo.applied.toUpperCase() === "HOLIDAY20"
 							? "BUUDY10 + CHRISTMAS10"
 							: promo.applied}
 					</span>
@@ -493,7 +495,9 @@ export function OrderSummary(props: {
 	const discountLabel = quote?.promoCode
 		? quote.promoCode.toUpperCase() === "BUUDYBF20" ||
 			quote.promoCode.toUpperCase() === "BUUDY10BLACKFRIDAY10" ||
-			quote.promoCode.toUpperCase() === "HOLIDAY20"
+			quote.promoCode.toUpperCase() === "NEWYEAR20"
+      ? "Discount (BUUDY10 + NEWYEAR10)"
+      : quote.promoCode.toUpperCase() === "HOLIDAY20"
 			? "Discount (BUUDY10 + CHRISTMAS10)"
 			: `Discount (${quote.promoCode})`
 		: "Discount";

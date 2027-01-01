@@ -145,16 +145,19 @@ export function resolveWhopPromoCode(
 
   const hasBuudy = has("BUUDY10") || has("BUUDY");
   const hasSeasonal =
+    has("NEWYEAR10") ||
     has("HOLIDAY10") ||
     has("CYBERMONDAY10") ||
     has("CHRISTMAS10") ||
     has("BLACKFRIDAY10");
 
+  if (has("NEWYEAR20")) return "NEWYEAR20";
   if (has("HOLIDAY20")) return "HOLIDAY20";
   if ((hasBuudy && hasSeasonal) || has("BUUDYBF20") || has("BUUDY10BLACKFRIDAY10")) {
     return "BUUDYBF20";
   }
   for (const single of [
+    "NEWYEAR10",
     "HOLIDAY10",
     "CYBERMONDAY10",
     "CHRISTMAS10",
