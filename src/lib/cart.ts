@@ -1,6 +1,8 @@
 import { getProductById, getProductBySlug, type Product } from "@/data/products";
 import { showerHeadCartProduct } from "@/data/buudyShowerHead";
 import {
+  CLEANSER_ONETIME_PLAN_ID,
+  CLEANSER_SUBSCRIBE_30_PLAN_ID,
   FILTER_ONETIME_1_PLAN_ID,
   FILTER_ONETIME_3_PLAN_ID,
   FILTER_SUBSCRIBE_45_PLAN_ID,
@@ -8,6 +10,8 @@ import {
   isWhopSubscriptionPlan,
   resolveWhopPlanIdForLine,
   resolveWhopPromoCode,
+  SHAMPOO_ONETIME_PLAN_ID,
+  SHAMPOO_SUBSCRIBE_30_PLAN_ID,
   SHOWERHEAD_ONETIME_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
@@ -149,7 +153,12 @@ export function isProtocolProduct(product: Product | { id?: string; slug?: strin
   const template = (product as Product).template;
   const slug = product.slug || "";
   const id = product.id || "";
-  if (id === "buudy-sensitive-scalp-shampoo" || slug === "buudy-sensitive-scalp-shampoo") {
+  if (
+    id === "buudy-sensitive-scalp-shampoo" ||
+    slug === "buudy-sensitive-scalp-shampoo" ||
+    id === "buudy-sensitive-skin-face-body-cleanser" ||
+    slug === "buudy-sensitive-skin-face-body-cleanser"
+  ) {
     return false;
   }
   return (
@@ -505,10 +514,14 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
   if (product.id === "buudy-sensitive-scalp-shampoo") {
     const sub = (line.subtitle || "").toLowerCase();
     const inferredSub =
-      line.isSubscription || sub.includes("subscription") || line.unitPriceCents === 4900;
+      line.isSubscription ||
+      line.planId === SHAMPOO_SUBSCRIBE_30_PLAN_ID ||
+      sub.includes("subscription") ||
+      (line.planId !== SHAMPOO_ONETIME_PLAN_ID && line.unitPriceCents === 4900);
     if (inferredSub) {
       return {
         ...product,
+        planId: SHAMPOO_SUBSCRIBE_30_PLAN_ID,
         isSubscription: true,
         priceCents: 4900,
         compareAtCents: 9900,
@@ -517,10 +530,38 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
     }
     return {
       ...product,
+      planId: SHAMPOO_ONETIME_PLAN_ID,
       isSubscription: false,
       priceCents: 9900,
       compareAtCents: 11900,
       shortDescription: "One-Time Purchase · 400 ml / 13.53 fl oz",
+    };
+  }
+
+  if (product.id === "buudy-sensitive-skin-face-body-cleanser") {
+    const sub = (line.subtitle || "").toLowerCase();
+    const inferredSub =
+      line.isSubscription ||
+      line.planId === CLEANSER_SUBSCRIBE_30_PLAN_ID ||
+      sub.includes("subscription") ||
+      (line.planId !== CLEANSER_ONETIME_PLAN_ID && line.unitPriceCents === 4900);
+    if (inferredSub) {
+      return {
+        ...product,
+        planId: CLEANSER_SUBSCRIBE_30_PLAN_ID,
+        isSubscription: true,
+        priceCents: 4900,
+        compareAtCents: 9900,
+        shortDescription: "Monthly Refill Subscription · 390 ml / 13.19 fl oz",
+      };
+    }
+    return {
+      ...product,
+      planId: CLEANSER_ONETIME_PLAN_ID,
+      isSubscription: false,
+      priceCents: 9900,
+      compareAtCents: 11900,
+      shortDescription: "One-Time Purchase · 390 ml / 13.19 fl oz",
     };
   }
 
@@ -564,7 +605,13 @@ export function ensureProductInCart(
     if (existing && existing.quantity === requestedQuantity) return state;
     return { ...state, lines: upsertProductCartLines(state.lines, product, requestedQuantity) };
   }
-  if ((product.id === "buudy-shower-head" || product.id === "buudy-replacement-filter") && existing) {
+  if (
+    (product.id === "buudy-shower-head" ||
+      product.id === "buudy-replacement-filter" ||
+      product.id === "buudy-sensitive-scalp-shampoo" ||
+      product.id === "buudy-sensitive-skin-face-body-cleanser") &&
+    existing
+  ) {
     const sameOffer =
       existing.planId === product.planId &&
       existing.unitPriceCents === product.priceCents &&
@@ -656,7 +703,8 @@ export function getDisplayLines(lines: CartLine[]): CartLine[] {
           (isProtocol ||
             line.productId === "buudy-shower-head" ||
             line.productId === "buudy-replacement-filter" ||
-            line.productId === "buudy-sensitive-scalp-shampoo") &&
+            line.productId === "buudy-sensitive-scalp-shampoo" ||
+            line.productId === "buudy-sensitive-skin-face-body-cleanser") &&
           line.subtitle
             ? line.subtitle
             : (prod?.shortDescription ?? line.subtitle),

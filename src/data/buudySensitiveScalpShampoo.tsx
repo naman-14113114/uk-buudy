@@ -1,4 +1,8 @@
 import { market } from "@/lib/market";
+import {
+  SHAMPOO_ONETIME_PLAN_ID,
+  SHAMPOO_SUBSCRIBE_30_PLAN_ID,
+} from "@/lib/checkout";
 import type { Product } from "./products";
 import type { BathProductConfig } from "@/components/product/SelfnamedBathProductPage";
 
@@ -13,6 +17,7 @@ export const buudySensitiveScalpShampoo: Product = {
   id: SHAMPOO_ID,
   sku: "BUUDY-SHAMPOO-SENS-400",
   slug: SHAMPOO_ID,
+  planId: SHAMPOO_ONETIME_PLAN_ID,
   template: "cleanser",
   name: "Buudy Sensitive Scalp Shampoo (400ml)",
   heroTitle: "Buudy Sensitive Scalp Shampoo",
@@ -182,6 +187,8 @@ export const buudySensitiveScalpShampoo: Product = {
 export const shampooPageConfig: BathProductConfig = {
   product: buudySensitiveScalpShampoo,
   subscriptionPriceCents: SHAMPOO_SUBSCRIBE_PRICE_CENTS,
+  subscriptionPlanId: SHAMPOO_SUBSCRIBE_30_PLAN_ID,
+  oneTimePlanId: SHAMPOO_ONETIME_PLAN_ID,
   eyebrow: "Buudy Hair & Scalp Care · 400 ml",
   headline: (
     <>

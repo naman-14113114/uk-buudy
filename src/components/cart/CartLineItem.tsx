@@ -9,9 +9,13 @@ import { useState } from "react";
 import type { CartLine } from "@/lib/cart";
 import { isSubscriptionCartLine } from "@/lib/cart";
 import {
+  CLEANSER_ONETIME_PLAN_ID,
+  CLEANSER_SUBSCRIBE_30_PLAN_ID,
   FILTER_ONETIME_1_PLAN_ID,
   FILTER_SUBSCRIBE_45_PLAN_ID,
   FILTER_SUBSCRIBE_90_PLAN_ID,
+  SHAMPOO_ONETIME_PLAN_ID,
+  SHAMPOO_SUBSCRIBE_30_PLAN_ID,
   SHOWERHEAD_ONETIME_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
@@ -141,6 +145,11 @@ export function CartLineItem({ line }: { line: CartLine }) {
     line.type === "product" &&
     (line.productId === "buudy-sensitive-scalp-shampoo" ||
       line.slug === "buudy-sensitive-scalp-shampoo");
+  const isCleanserProduct =
+    line.type === "product" &&
+    (line.productId === "buudy-sensitive-skin-face-body-cleanser" ||
+      line.slug === "buudy-sensitive-skin-face-body-cleanser");
+  const isMonthlyBathProduct = isShampooProduct || isCleanserProduct;
   const isFilterProduct =
     line.type === "product" &&
     !isFilterBonus &&
@@ -219,7 +228,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(184,149,86,0.5)] bg-[rgba(184,149,86,0.12)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--plum)]">
                   <RefreshCw size={11} strokeWidth={2.2} aria-hidden="true" />
-                  {isShampooProduct ? "Monthly subscription" : `${subDays}-day subscription`}
+                  {isMonthlyBathProduct ? "30-day subscription" : `${subDays}-day subscription`}
                 </span>
                 <span className="text-[11px] font-medium text-[var(--muted)]">
                   Pause or cancel anytime
@@ -283,9 +292,9 @@ export function CartLineItem({ line }: { line: CartLine }) {
                     Starter bundle <strong>{formatMoney(line.unitPriceCents)}</strong> before discounts, then{" "}
                     <strong>£35 every {subDays} days</strong>
                   </>
-                ) : isShampooProduct ? (
+                ) : isMonthlyBathProduct ? (
                   <>
-                    Renews at <strong>{formatMoney(line.unitPriceCents)} monthly</strong> (free UK delivery)
+                    Renews at <strong>{formatMoney(line.unitPriceCents)} every 30 days</strong> (free UK delivery)
                   </>
                 ) : (
                   <>
@@ -365,7 +374,47 @@ export function CartLineItem({ line }: { line: CartLine }) {
                 </button>
               </div>
             ) : null}
+            {isMonthlyBathProduct ? (
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-[var(--border)]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    switchLinePlan(line.productId, {
+                      planId: isShampooProduct ? SHAMPOO_ONETIME_PLAN_ID : CLEANSER_ONETIME_PLAN_ID,
+                      unitPriceCents: 9900,
+                      compareAtCents: 11900,
+                      subtitle: isShampooProduct
+                        ? "One-Time Purchase · 400 ml / 13.53 fl oz"
+                        : "One-Time Purchase · 390 ml / 13.19 fl oz",
+                      isSubscription: false,
+                    });
+                  }}
+                  className="text-[11px] font-semibold text-[var(--muted)] underline decoration-[var(--gold)]/70 underline-offset-2 hover:text-[var(--plum)] cursor-pointer"
+                >
+                  Switch to one-time (£99)
+                </button>
+              </div>
+            ) : null}
           </div>
+        ) : isMonthlyBathProduct ? (
+          <button
+            type="button"
+            onClick={() =>
+              switchLinePlan(line.productId, {
+                planId: isShampooProduct ? SHAMPOO_SUBSCRIBE_30_PLAN_ID : CLEANSER_SUBSCRIBE_30_PLAN_ID,
+                unitPriceCents: 4900,
+                compareAtCents: 9900,
+                subtitle: isShampooProduct
+                  ? "Monthly Refill Subscription · 400 ml / 13.53 fl oz"
+                  : "Monthly Refill Subscription · 390 ml / 13.19 fl oz",
+                isSubscription: true,
+              })
+            }
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[rgba(184,149,86,0.6)] bg-[var(--cream)] px-3 py-1 text-[11px] font-bold text-[var(--plum)] transition hover:bg-[var(--plum)] hover:text-[var(--cream)] cursor-pointer"
+          >
+            <RefreshCw size={11} strokeWidth={2.2} aria-hidden="true" />
+            Switch &amp; save £50 — Subscribe (£49/mo)
+          </button>
         ) : isShowerheadProduct ? (
           <button
             type="button"

@@ -54,6 +54,10 @@ const FILTER_1X_PLAN = "plan_yoBHvrPDhtwYe";
 const FILTER_3PACK_PLAN = "plan_pZObIwZVGQK4f";
 const FILTER_SUB_45_PLAN = "plan_Kn5vGWxL9ErQM";
 const FILTER_SUB_90_PLAN = "plan_CPy1iswohfHXl";
+const SHAMPOO_ONETIME_PLAN = "plan_U7AXQ9czu3sYB";
+const SHAMPOO_SUB_30_PLAN = "plan_3c2T0U86BVNqw";
+const CLEANSER_ONETIME_PLAN = "plan_EwLcv6iEqWN0j";
+const CLEANSER_SUB_30_PLAN = "plan_InrFKtfUqWFyh";
 const SERUM_PLAN = "plan_j074lrPIrDe34";
 
 const WHOP_SUPPORT_URL = "https://whop.com/joined/buudy-526b/support/";
@@ -136,6 +140,12 @@ function productThumbnailFor(planId: string, label: string): string {
 	if (planId === FILTER_1X_PLAN || planId === FILTER_SUB_45_PLAN || planId === FILTER_SUB_90_PLAN) {
 		return "/images/products/buudy-replacement-filter/04-filter-angle.webp";
 	}
+	if (planId === SHAMPOO_ONETIME_PLAN || planId === SHAMPOO_SUB_30_PLAN) {
+		return "/images/products/buudy-sensitive-scalp-shampoo/buudy-sensitive-scalp-shampoo-plum-hand-hold-alt-uk.webp";
+	}
+	if (planId === CLEANSER_ONETIME_PLAN || planId === CLEANSER_SUB_30_PLAN) {
+		return "/images/products/buudy-sensitive-skin-face-body-cleanser/buudy-sensitive-skin-face-body-cleanser-hero-plum-plinth-uk.webp";
+	}
 	if (planId === SERUM_PLAN) {
 		return "https://www.buudy.co.uk/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp";
 	}
@@ -149,6 +159,12 @@ function productThumbnailFor(planId: string, label: string): string {
 	}
 	if (lower.includes("shower")) {
 		return "https://www.buudy.co.uk/images/products/buudy-shower-head/01-showerhead-gallery-hero.webp";
+	}
+	if (lower.includes("shampoo")) {
+		return "/images/products/buudy-sensitive-scalp-shampoo/buudy-sensitive-scalp-shampoo-plum-hand-hold-alt-uk.webp";
+	}
+	if (lower.includes("face & body") || lower.includes("body cleanser") || lower.includes("sensitive skin")) {
+		return "/images/products/buudy-sensitive-skin-face-body-cleanser/buudy-sensitive-skin-face-body-cleanser-hero-plum-plinth-uk.webp";
 	}
 	if (lower.includes("serum") || lower.includes("hyaluronic")) {
 		return "https://www.buudy.co.uk/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp";

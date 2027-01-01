@@ -1,4 +1,8 @@
 import { market } from "@/lib/market";
+import {
+  CLEANSER_ONETIME_PLAN_ID,
+  CLEANSER_SUBSCRIBE_30_PLAN_ID,
+} from "@/lib/checkout";
 import type { Product } from "./products";
 import type { BathProductConfig } from "@/components/product/SelfnamedBathProductPage";
 
@@ -13,6 +17,7 @@ export const buudySensitiveSkinCleanser: Product = {
   id: BODY_CLEANSER_ID,
   sku: "BUUDY-CLEANSER-FB-390",
   slug: BODY_CLEANSER_ID,
+  planId: CLEANSER_ONETIME_PLAN_ID,
   template: "cleanser",
   name: "Buudy Sensitive Skin Face & Body Cleanser (390ml)",
   heroTitle: "Buudy Sensitive Skin Face & Body Cleanser",
@@ -184,6 +189,8 @@ export const buudySensitiveSkinCleanser: Product = {
 export const bodyCleanserPageConfig: BathProductConfig = {
   product: buudySensitiveSkinCleanser,
   subscriptionPriceCents: BODY_CLEANSER_SUBSCRIBE_PRICE_CENTS,
+  subscriptionPlanId: CLEANSER_SUBSCRIBE_30_PLAN_ID,
+  oneTimePlanId: CLEANSER_ONETIME_PLAN_ID,
   eyebrow: "Buudy Face & Body Care · 390 ml",
   headline: (
     <>

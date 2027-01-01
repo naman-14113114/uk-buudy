@@ -128,3 +128,80 @@ test("subscription schedule includes Whop's first-payment discount without disco
   assert.match(html,/First payment £109\.00, then <strong>£35\.00<\/strong> every 45 days/);
   assert.doesNotMatch(html,/First payment £149/);
 });
+
+test("shampoo and cleanser subscriptions wire to £49/30d plans and never leak 140ml or £35 filter terms", async () => {
+  const cleanser = getProductById("buudy-sensitive-skin-face-body-cleanser")!;
+  const shampoo = getProductById("buudy-sensitive-scalp-shampoo")!;
+
+  const cleanserSubLines = buildProductCartLines({
+    ...cleanser,
+    planId: "plan_InrFKtfUqWFyh",
+    isSubscription: true,
+    priceCents: 4900,
+    compareAtCents: 9900,
+    shortDescription: "Monthly Refill Subscription · 390 ml / 13.19 fl oz",
+  }, 2);
+  assert.equal(cleanserSubLines[0]!.quantity, 1);
+  assert.equal(cleanserSubLines[0]!.unitPriceCents, 4900);
+  assert.equal(cleanserSubLines[0]!.compareAtCents, 9900);
+  assert.match(cleanserSubLines[0]!.subtitle!, /390 ml/);
+  assert.doesNotMatch(cleanserSubLines[0]!.subtitle!, /140ml/);
+  assert.equal(calculateCartTotals(normalizeCartLines(cleanserSubLines)).totalCents, 4900);
+
+  const cleanserOneTimeLines = buildProductCartLines({
+    ...cleanser,
+    planId: "plan_EwLcv6iEqWN0j",
+    isSubscription: false,
+    priceCents: 9900,
+    compareAtCents: 11900,
+    shortDescription: "One-Time Purchase · 390 ml / 13.19 fl oz",
+  }, 1);
+  assert.equal(cleanserOneTimeLines[0]!.unitPriceCents, 9900);
+  assert.doesNotMatch(cleanserOneTimeLines[0]!.subtitle!, /140ml/);
+
+  const shampooSubLines = buildProductCartLines({
+    ...shampoo,
+    planId: "plan_3c2T0U86BVNqw",
+    isSubscription: true,
+    priceCents: 4900,
+    compareAtCents: 9900,
+    shortDescription: "Monthly Refill Subscription · 400 ml / 13.53 fl oz",
+  }, 1);
+  assert.equal(calculateCartTotals(normalizeCartLines(shampooSubLines)).totalCents, 4900);
+
+  for (const [productId, planId, qty] of [
+    ["buudy-sensitive-scalp-shampoo", "plan_3c2T0U86BVNqw", 1],
+    ["buudy-sensitive-scalp-shampoo", "plan_U7AXQ9czu3sYB", 2],
+    ["buudy-sensitive-skin-face-body-cleanser", "plan_InrFKtfUqWFyh", 1],
+    ["buudy-sensitive-skin-face-body-cleanser", "plan_EwLcv6iEqWN0j", 2],
+  ] as const) {
+    const res = await prepare(post("/api/checkout/prepare", { cart: { lines: [{ productId, planId, quantity: qty }] } }));
+    assert.equal(res.status, 200);
+    const url = new URL((await res.json()).checkoutUrl);
+    assert.equal(url.origin, origin);
+    assert.equal(url.searchParams.get("items"), `${planId}:${qty}`);
+  }
+
+  for (const subPlan of ["plan_3c2T0U86BVNqw", "plan_InrFKtfUqWFyh"]) {
+    assert.ok("refusal" in quoteItems({ items: [{ planId: subPlan, quantity: 2 }] }));
+  }
+
+  const money = { currency: "gbp", decimals: 2, displayDecimals: 2 };
+  for (const [planId, title, vol] of [
+    ["plan_3c2T0U86BVNqw", "Buudy Sensitive Scalp Shampoo", "400 ml"],
+    ["plan_InrFKtfUqWFyh", "Buudy Sensitive Skin Face & Body Cleanser", "390 ml"],
+  ] as const) {
+    const html = renderToStaticMarkup(createElement(OrderSummary, {
+      order: { money, lines: [{ planId, quantity: 1, price: 4900, title, subtitle: "", image: "/test.png" }], origin: "cart", seller: { accountId: "biz_test", name: "Buudy" } },
+      quote: { id: "pq_Bath", money, baseMoney: money, exchangeRate: null, baseTotal: 4900, recommendedCurrencies: [],
+        taxStatus: "not_applicable", taxBehavior: null, subtotal: 4900, discount: 0, tax: 0, total: 4900,
+        lines: [{ planId, subtotal: 4900 }], promoCode: null, estimated: false, lifetimeMs: 300000 },
+      promo: { visible: true, applied: null, awaiting: null, draft: "", pending: false, error: null,
+        onDraftChange: () => {}, onApply: () => {}, onRemove: () => {} },
+    }));
+    assert.match(html, /30-day subscription/);
+    assert.match(html, /Auto-renews at <strong>£49\.00<\/strong> every 30 days/);
+    assert.match(html, new RegExp(vol));
+    assert.doesNotMatch(html, /£35\.00|45 days|filter refill/i);
+  }
+});

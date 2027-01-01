@@ -50,6 +50,10 @@ const FILTER_1X_PLAN = "plan_yoBHvrPDhtwYe";
 const FILTER_3PACK_PLAN = "plan_pZObIwZVGQK4f";
 const FILTER_SUB_45_PLAN = "plan_Kn5vGWxL9ErQM";
 const FILTER_SUB_90_PLAN = "plan_CPy1iswohfHXl";
+const SHAMPOO_ONETIME_PLAN = "plan_U7AXQ9czu3sYB";
+const SHAMPOO_SUB_30_PLAN = "plan_3c2T0U86BVNqw";
+const CLEANSER_ONETIME_PLAN = "plan_EwLcv6iEqWN0j";
+const CLEANSER_SUB_30_PLAN = "plan_InrFKtfUqWFyh";
 
 function summaryLineImage(planId: string | null, title: string, fallback: string): string {
 	if (planId === MASK_BUNDLE_PLAN) return MASK_GALLERY_FIRST_IMAGE;
@@ -71,6 +75,12 @@ function summaryLineImage(planId: string | null, title: string, fallback: string
 	) {
 		return "/images/products/buudy-replacement-filter/04-filter-angle.webp";
 	}
+	if (planId === SHAMPOO_ONETIME_PLAN || planId === SHAMPOO_SUB_30_PLAN) {
+		return "/images/products/buudy-sensitive-scalp-shampoo/buudy-sensitive-scalp-shampoo-plum-hand-hold-alt-uk.webp";
+	}
+	if (planId === CLEANSER_ONETIME_PLAN || planId === CLEANSER_SUB_30_PLAN) {
+		return "/images/products/buudy-sensitive-skin-face-body-cleanser/buudy-sensitive-skin-face-body-cleanser-hero-plum-plinth-uk.webp";
+	}
 	if (planId === "plan_j074lrPIrDe34") {
 		return "https://www.buudy.co.uk/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp";
 	}
@@ -90,6 +100,9 @@ function summaryLineImage(planId: string | null, title: string, fallback: string
 	if (lower.includes("shampoo")) {
 		return "/images/products/buudy-sensitive-scalp-shampoo/buudy-sensitive-scalp-shampoo-plum-hand-hold-alt-uk.webp";
 	}
+	if (lower.includes("face & body") || lower.includes("body cleanser") || lower.includes("sensitive skin")) {
+		return "/images/products/buudy-sensitive-skin-face-body-cleanser/buudy-sensitive-skin-face-body-cleanser-hero-plum-plinth-uk.webp";
+	}
 	if (lower.includes("serum")) {
 		return "https://www.buudy.co.uk/images/products/buudy-serum/buudy-hyaluronic-campaign-pair-4k.webp";
 	}
@@ -98,7 +111,7 @@ function summaryLineImage(planId: string | null, title: string, fallback: string
 
 export function subscriptionPlanInfo(
 	planId: string | null | undefined,
-): { days: 45 | 90; refillGbp: number; isStarterBundle: boolean } | null {
+): { days: 30 | 45 | 90; refillGbp: number; isStarterBundle: boolean } | null {
 	if (planId === SHOWERHEAD_SUB_45_PLAN) {
 		return { days: 45, refillGbp: 35, isStarterBundle: true };
 	}
@@ -110,6 +123,9 @@ export function subscriptionPlanInfo(
 	}
 	if (planId === FILTER_SUB_90_PLAN) {
 		return { days: 90, refillGbp: 35, isStarterBundle: false };
+	}
+	if (planId === SHAMPOO_SUB_30_PLAN || planId === CLEANSER_SUB_30_PLAN) {
+		return { days: 30, refillGbp: 49, isStarterBundle: false };
 	}
 	return null;
 }
@@ -136,6 +152,18 @@ function summaryLineSubtitle(planId: string | null, fallback: string): string {
 	}
 	if (planId === FILTER_SUB_90_PLAN) {
 		return "Auto-delivered Replacement Filter Cartridge";
+	}
+	if (planId === SHAMPOO_SUB_30_PLAN) {
+		return "Monthly Refill Subscription · 400 ml / 13.53 fl oz";
+	}
+	if (planId === SHAMPOO_ONETIME_PLAN) {
+		return "One-Time Purchase · 400 ml / 13.53 fl oz";
+	}
+	if (planId === CLEANSER_SUB_30_PLAN) {
+		return "Monthly Refill Subscription · 390 ml / 13.19 fl oz";
+	}
+	if (planId === CLEANSER_ONETIME_PLAN) {
+		return "One-Time Purchase · 390 ml / 13.19 fl oz";
 	}
 	return fallback;
 }
@@ -652,7 +680,7 @@ export function OrderSummary(props: {
 								</p>
 							))}
 							<p className="ck-payment-summary-foot">
-								First filter refill bills {subLines[0]!.sub.days} days from today · Free tracked delivery · Pause or cancel anytime via support@buudy.co.uk.
+								First {subLines[0]!.sub.days === 30 ? "refill" : "filter refill"} bills {subLines[0]!.sub.days} days from today · Free tracked delivery · Pause or cancel anytime via support@buudy.co.uk.
 							</p>
 						</div>
 					) : null}

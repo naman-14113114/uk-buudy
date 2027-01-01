@@ -21,10 +21,26 @@ export const FILTER_ONETIME_3_PLAN_ID = "plan_pZObIwZVGQK4f";
 export const FILTER_SUBSCRIBE_45_PLAN_ID = "plan_Kn5vGWxL9ErQM";
 export const FILTER_SUBSCRIBE_90_PLAN_ID = "plan_CPy1iswohfHXl";
 
+export const SHAMPOO_ONETIME_PLAN_ID = "plan_U7AXQ9czu3sYB";
+export const SHAMPOO_SUBSCRIBE_30_PLAN_ID = "plan_3c2T0U86BVNqw";
+
+export const CLEANSER_ONETIME_PLAN_ID = "plan_EwLcv6iEqWN0j";
+export const CLEANSER_SUBSCRIBE_30_PLAN_ID = "plan_InrFKtfUqWFyh";
+
 const SHOWERHEAD_PLAN_IDS = new Set([
   SHOWERHEAD_ONETIME_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
   SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
+]);
+
+const SHAMPOO_PLAN_IDS = new Set([
+  SHAMPOO_ONETIME_PLAN_ID,
+  SHAMPOO_SUBSCRIBE_30_PLAN_ID,
+]);
+
+const CLEANSER_PLAN_IDS = new Set([
+  CLEANSER_ONETIME_PLAN_ID,
+  CLEANSER_SUBSCRIBE_30_PLAN_ID,
 ]);
 
 export const WHOP_PRODUCT_PLANS: Record<string, string> = {
@@ -34,6 +50,8 @@ export const WHOP_PRODUCT_PLANS: Record<string, string> = {
   "buudy-filtered-showerhead": SHOWERHEAD_ONETIME_PLAN_ID,
   "buudy-replacement-filter": FILTER_ONETIME_1_PLAN_ID,
   "replacement-filter": FILTER_ONETIME_1_PLAN_ID,
+  "buudy-sensitive-scalp-shampoo": SHAMPOO_ONETIME_PLAN_ID,
+  "buudy-sensitive-skin-face-body-cleanser": CLEANSER_ONETIME_PLAN_ID,
   "buudy-red-torch": "plan_QnRz8CSLzBOhH",
   "buudy-ipl-device": "plan_l0AqhpIR9dKJj",
   "buudy-light-activating-hyaluronic-serum": "plan_j074lrPIrDe34",
@@ -47,6 +65,8 @@ const KNOWN_WHOP_PLAN_IDS = new Set<string>([
   FILTER_ONETIME_3_PLAN_ID,
   FILTER_SUBSCRIBE_45_PLAN_ID,
   FILTER_SUBSCRIBE_90_PLAN_ID,
+  SHAMPOO_SUBSCRIBE_30_PLAN_ID,
+  CLEANSER_SUBSCRIBE_30_PLAN_ID,
 ]);
 
 const SUBSCRIPTION_WHOP_PLAN_IDS = new Set<string>([
@@ -54,6 +74,8 @@ const SUBSCRIPTION_WHOP_PLAN_IDS = new Set<string>([
   SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
   FILTER_SUBSCRIBE_45_PLAN_ID,
   FILTER_SUBSCRIBE_90_PLAN_ID,
+  SHAMPOO_SUBSCRIBE_30_PLAN_ID,
+  CLEANSER_SUBSCRIBE_30_PLAN_ID,
 ]);
 
 export function isWhopSubscriptionPlan(planId: string | null | undefined): boolean {
@@ -98,6 +120,8 @@ export function resolveWhopPlanIdForLine(line: CheckoutLine): string | null {
   if (line.planId) {
     if (basePlan === SHOWERHEAD_ONETIME_PLAN_ID && SHOWERHEAD_PLAN_IDS.has(line.planId)) return line.planId;
     if (basePlan === FILTER_ONETIME_1_PLAN_ID && FILTER_PLAN_IDS.has(line.planId)) return line.planId;
+    if (basePlan === SHAMPOO_ONETIME_PLAN_ID && SHAMPOO_PLAN_IDS.has(line.planId)) return line.planId;
+    if (basePlan === CLEANSER_ONETIME_PLAN_ID && CLEANSER_PLAN_IDS.has(line.planId)) return line.planId;
     return line.planId === basePlan ? basePlan : null;
   }
 
@@ -118,6 +142,20 @@ export function resolveWhopPlanIdForLine(line: CheckoutLine): string | null {
       return FILTER_ONETIME_3_PLAN_ID;
     }
     return FILTER_ONETIME_1_PLAN_ID;
+  }
+
+  if (canonical === "buudy-sensitive-scalp-shampoo") {
+    if (sub.includes("subscription") || line.unitPriceCents === 4900) {
+      return SHAMPOO_SUBSCRIBE_30_PLAN_ID;
+    }
+    return SHAMPOO_ONETIME_PLAN_ID;
+  }
+
+  if (canonical === "buudy-sensitive-skin-face-body-cleanser") {
+    if (sub.includes("subscription") || line.unitPriceCents === 4900) {
+      return CLEANSER_SUBSCRIBE_30_PLAN_ID;
+    }
+    return CLEANSER_ONETIME_PLAN_ID;
   }
 
   return resolveWhopPlanId(line.productId);

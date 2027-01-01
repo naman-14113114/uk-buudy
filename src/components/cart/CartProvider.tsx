@@ -291,6 +291,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return {
           ...line,
           planId: next.planId,
+          isSubscription: next.isSubscription,
           unitPriceCents: next.unitPriceCents,
           compareAtCents: next.compareAtCents ?? line.compareAtCents,
           subtitle: next.subtitle,
