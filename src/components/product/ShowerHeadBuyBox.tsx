@@ -197,7 +197,7 @@ function ColdLifeGiftBar({
   return (
     <div className="mt-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-5 sm:py-5">
       <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] text-[var(--gold)]">
-        Free Gifts Included
+        New Year Gifts
       </p>
       <p className="mt-0.5 font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
         {isSubscribe
@@ -376,43 +376,24 @@ export function ShowerHeadBuyBox() {
         </div>
       )}
 
-      {/* Segmented Pill Offer Switcher (ColdLife style in Buudy theme) */}
+      {/* Stacked Vertical Offer Radio Cards (Subscribe & Save on top, One Time Purchase below) */}
       <div
-        role="tablist"
+        role="radiogroup"
         aria-label="Purchase offer type"
-        className="mt-2.5 grid grid-cols-2 rounded-full border border-[var(--border)] bg-[rgba(247,241,232,.85)] p-1 gap-1"
+        className="mt-2.5 flex flex-col gap-2.5"
       >
+        {/* Option 1: Subscribe & Save */}
         <button
           type="button"
-          role="tab"
-          aria-selected={offerMode === "subscribe"}
+          role="radio"
+          aria-checked={offerMode === "subscribe"}
           onClick={() => setOfferMode("subscribe")}
-          className={`flex items-center justify-center rounded-full px-3 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          className={`relative w-full rounded-2xl p-4 sm:p-5 text-left transition-all cursor-pointer ${
             offerMode === "subscribe"
-              ? "bg-[var(--plum)] text-[var(--cream)] shadow-xs"
-              : "text-[var(--plum)]/80 hover:text-[var(--plum)]"
+              ? "border-2 border-[var(--plum)] bg-[var(--card)] shadow-sm"
+              : "border border-[var(--border)] bg-white/80 hover:border-[var(--plum)]/45"
           }`}
         >
-          Subscribe &amp; Save
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={offerMode === "one-time"}
-          onClick={() => setOfferMode("one-time")}
-          className={`flex items-center justify-center rounded-full px-3 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-            offerMode === "one-time"
-              ? "bg-[var(--plum)] text-[var(--cream)] shadow-xs"
-              : "text-[var(--plum)]/80 hover:text-[var(--plum)]"
-          }`}
-        >
-          One Time Purchase
-        </button>
-      </div>
-
-      {/* Compact Active Offer Card (NO gift bar inside, NO Loyalty Rewards) */}
-      {offerMode === "subscribe" ? (
-        <div className="relative mt-3 rounded-2xl border-2 border-[var(--plum)] bg-[var(--card)] p-4 sm:p-5 shadow-sm">
           <span className="absolute right-4 top-4 rounded-full border border-[rgba(184,149,86,0.5)] bg-[var(--plum)] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#f3dca8]">
             50% OFF
           </span>
@@ -422,14 +403,16 @@ export function ShowerHeadBuyBox() {
               className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-[var(--plum)]"
               aria-hidden="true"
             >
-              <span className="h-2 w-2 rounded-full bg-[var(--plum)]" />
+              {offerMode === "subscribe" && (
+                <span className="h-2 w-2 rounded-full bg-[var(--plum)]" />
+              )}
             </span>
             <span className="font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
               Showerhead + Filter &amp; Shampoo Subscription
             </span>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+          <div className="mt-2.5 flex flex-wrap items-center gap-2.5 pl-6">
             <span className="buudy-display text-3xl sm:text-[2.15rem] leading-none text-[var(--plum)]">
               {subscribePrice}
             </span>
@@ -441,7 +424,7 @@ export function ShowerHeadBuyBox() {
             </span>
           </div>
 
-          <p className="mt-2 text-xs sm:text-sm text-[var(--plum)] font-medium leading-snug">
+          <p className="mt-2 pl-6 text-xs sm:text-sm text-[var(--plum)] font-medium leading-snug">
             Then{" "}
             <strong className="font-bold text-[var(--plum)]">
               {subRenewal} every 30 days
@@ -452,69 +435,82 @@ export function ShowerHeadBuyBox() {
               cancel anytime
             </span>
           </p>
-        </div>
-      ) : (
-        <div className="mt-3 space-y-3">
-          <div className="relative rounded-2xl border-2 border-[var(--plum)] bg-[var(--card)] p-4 sm:p-5 shadow-sm">
-            <span className="absolute right-4 top-4 rounded-full border border-[rgba(184,149,86,0.5)] bg-[var(--plum)] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#f3dca8]">
-              33% OFF
-            </span>
+        </button>
 
-            <div className="flex items-center gap-2.5 pr-20">
-              <span
-                className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-[var(--plum)]"
-                aria-hidden="true"
-              >
+        {/* Option 2: One Time Purchase */}
+        <button
+          type="button"
+          role="radio"
+          aria-checked={offerMode === "one-time"}
+          onClick={() => setOfferMode("one-time")}
+          className={`relative w-full rounded-2xl p-4 sm:p-5 text-left transition-all cursor-pointer ${
+            offerMode === "one-time"
+              ? "border-2 border-[var(--plum)] bg-[var(--card)] shadow-sm"
+              : "border border-[var(--border)] bg-white/80 hover:border-[var(--plum)]/45"
+          }`}
+        >
+          <span className="absolute right-4 top-4 rounded-full border border-[rgba(184,149,86,0.5)] bg-[var(--plum)] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#f3dca8]">
+            33% OFF
+          </span>
+
+          <div className="flex items-center gap-2.5 pr-20">
+            <span
+              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-[var(--plum)]"
+              aria-hidden="true"
+            >
+              {offerMode === "one-time" && (
                 <span className="h-2 w-2 rounded-full bg-[var(--plum)]" />
-              </span>
-              <span className="font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
-                One Time Purchase
-              </span>
-            </div>
+              )}
+            </span>
+            <span className="font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
+              One Time Purchase
+            </span>
+          </div>
 
-            <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
-              <span className="buudy-display text-3xl sm:text-[2.15rem] leading-none text-[var(--plum)]">
+          <div className="mt-2.5 flex flex-wrap items-center gap-2.5 pl-6">
+            <span className="buudy-display text-3xl sm:text-[2.15rem] leading-none text-[var(--plum)]">
+              {oneTimePrice}
+            </span>
+            <span className="buudy-display text-base sm:text-lg line-through text-[var(--muted)]">
+              {compareAt}
+            </span>
+            <span className="rounded-full bg-[rgba(184,149,86,0.22)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--plum)]">
+              SAVE {formatMoney(COMPARE_AT_CENTS - ONETIME_PRICE_CENTS, currency)}
+            </span>
+          </div>
+
+          <p className="mt-2 pl-6 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+            Filtered showerhead (with 1 installed filter) + all 3 free gifts
+            below. No subscription.
+          </p>
+        </button>
+      </div>
+
+      {/* ColdLife-Style Switch & Save Nudge Card when One-Time selected */}
+      {offerMode === "one-time" && (
+        <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[rgba(58,31,61,0.25)] bg-white px-4 py-3.5">
+          <div>
+            <p className="text-xs sm:text-sm font-bold text-[var(--plum)]">
+              Same showerhead. Save {switchSave} today{" "}
+              <span className="ml-1 font-semibold text-[var(--gold)]">
+                {subscribePrice}
+              </span>{" "}
+              <span className="line-through text-[var(--muted)] font-normal">
                 {oneTimePrice}
               </span>
-              <span className="buudy-display text-base sm:text-lg line-through text-[var(--muted)]">
-                {compareAt}
-              </span>
-              <span className="rounded-full bg-[rgba(184,149,86,0.22)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--plum)]">
-                SAVE {formatMoney(COMPARE_AT_CENTS - ONETIME_PRICE_CENTS, currency)}
-              </span>
-            </div>
-
-            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
-              Filtered showerhead (with 1 installed filter) + all 3 free gifts
-              below. No subscription.
+            </p>
+            <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">
+              Get 1 extra filter + Shampoo (400 ml) free, then {subRenewal}{" "}
+              every 30 days.
             </p>
           </div>
-
-          {/* ColdLife-Style Switch & Save Nudge Card */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[rgba(58,31,61,0.25)] bg-white px-4 py-3.5">
-            <div>
-              <p className="text-xs sm:text-sm font-bold text-[var(--plum)]">
-                Same showerhead. Save {switchSave} today{" "}
-                <span className="ml-1 font-semibold text-[var(--gold)]">
-                  {subscribePrice}
-                </span>{" "}
-                <span className="line-through text-[var(--muted)] font-normal">
-                  {oneTimePrice}
-                </span>
-              </p>
-              <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">
-                Get 1 extra filter + Shampoo (400 ml) free, then {subRenewal}{" "}
-                every 30 days.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setOfferMode("subscribe")}
-              className="shrink-0 rounded-full bg-[var(--plum)] px-4 py-2 text-xs font-bold text-[var(--cream)] hover:opacity-90 transition cursor-pointer"
-            >
-              Switch &amp; Save {switchSave}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOfferMode("subscribe")}
+            className="shrink-0 rounded-full bg-[var(--plum)] px-4 py-2 text-xs font-bold text-[var(--cream)] hover:opacity-90 transition cursor-pointer"
+          >
+            Switch &amp; Save {switchSave}
+          </button>
         </div>
       )}
 

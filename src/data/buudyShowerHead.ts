@@ -66,9 +66,9 @@ export const buudyShowerHead = {
 export const SHOWERHEAD_FILTER_IMAGE =
   "/images/products/buudy-replacement-filter/04-filter-angle.webp";
 export const SHOWERHEAD_SHAMPOO_FRONT_IMAGE =
-  "/images/products/buudy-shower-head/gifts/buudy-sensitive-scalp-shampoo-gift-front.webp";
+  "/images/products/buudy-sensitive-scalp-shampoo/buudy-sensitive-scalp-shampoo-art-book-flatlay-uk.webp";
 export const SHOWERHEAD_CLEANSER_FRONT_IMAGE =
-  "/images/products/buudy-shower-head/gifts/buudy-sensitive-skin-face-body-cleanser-gift-front.webp";
+  "/images/products/buudy-sensitive-skin-face-body-cleanser/buudy-sensitive-skin-face-body-cleanser-mirror-over-shoulder-uk.webp";
 
 export const SHOWERHEAD_SUBSCRIBE_GIFTS: Product["gifts"] = [
   {
