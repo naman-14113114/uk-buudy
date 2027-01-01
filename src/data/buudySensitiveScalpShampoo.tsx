@@ -71,10 +71,6 @@ export const buudySensitiveScalpShampoo: Product = {
       alt: "Over-the-shoulder bathroom mirror editorial holding Buudy Sensitive Scalp Shampoo 400ml in warm amber light",
     },
     {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-who-is-it-for-infographic-uk.webp"),
-      alt: "Buudy Sensitive Scalp Shampoo who is it for infographic covering dry, itchy, tight or reactive scalps, hard-water buildup, all hair types, how to use and showerhead pairing",
-    },
-    {
       src: shampooAsset("buudy-sensitive-scalp-shampoo-travertine-sink-flatlay-uk.webp"),
       alt: "Buudy Sensitive Scalp Shampoo 400ml lying diagonally across sunlit travertine stone bathroom ledge",
     },
@@ -95,52 +91,12 @@ export const buudySensitiveScalpShampoo: Product = {
       alt: "Buudy Sensitive Scalp Shampoo formula in numbers infographic: 98% natural origin, 400ml, COSMOS Natural, unisex",
     },
     {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-bottle-over-hand-gel-uk.webp"),
-      alt: "Buudy Sensitive Scalp Shampoo 400ml held above glistening clear botanical shampoo gel ribbon on back of hand",
-    },
-    {
       src: shampooAsset("buudy-sensitive-scalp-shampoo-key-ingredients-infographic-uk.webp"),
       alt: "Buudy Sensitive Scalp Shampoo key ingredients infographic: betaine, wheat protein, organic plum, linden and jasmine",
     },
     {
       src: shampooAsset("buudy-sensitive-scalp-shampoo-how-to-use-infographic-uk.webp"),
       alt: "Buudy Sensitive Scalp Shampoo who it's for and 3-step how to use guide with filtered water",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-two-hand-pump-ritual-uk.webp"),
-      alt: "Two hands cradling Buudy Sensitive Scalp Shampoo 400ml pump bottle in warm sunlit window shadows",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-macro-clear-gel-drip-uk.webp"),
-      alt: "Macro close-up of crystal-clear botanical Buudy Sensitive Scalp Shampoo gel dripping down white pump shoulder",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-linen-vanity-vignette-uk.webp"),
-      alt: "Sunlit linen tabletop vignette dispensing a clear droplet of Buudy Sensitive Scalp Shampoo beside scalloped ceramics",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-macro-clear-gel-pour-uk.webp"),
-      alt: "Ultra-tight macro of viscous crystal-clear Buudy Sensitive Scalp Shampoo gel pouring over white pump collar",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-two-hand-pump-catch-uk.webp"),
-      alt: "Close-up dispensing a clear glossy dollop of Buudy Sensitive Scalp Shampoo onto fingertip",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-horizontal-gel-pour-uk.webp"),
-      alt: "Minimalist studio shot of clear Buudy Sensitive Scalp Shampoo gel pouring onto horizontal 400ml pump bottle",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-crystal-coupe-ribbon-uk.webp"),
-      alt: "Buudy Sensitive Scalp Shampoo 400ml styled in clear crystal coupe glass with plum satin ribbon on scalloped plates",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-two-hands-dispensing-ritual-uk.webp"),
-      alt: "Two-hand ritual pressing Buudy Sensitive Scalp Shampoo pump nozzle to release a clear botanical gel droplet",
-    },
-    {
-      src: shampooAsset("buudy-sensitive-scalp-shampoo-manicure-bottle-portrait-uk.webp"),
-      alt: "Olive-manicured hand holding Buudy Sensitive Scalp Shampoo 400ml against draped warm cream fabric",
     },
   ],
   gifts: [],
