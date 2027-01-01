@@ -43,16 +43,8 @@ export const buudySensitiveSkinCleanser: Product = {
       alt: "Buudy Sensitive Skin Face and Body Cleanser inside the formula infographic highlighting Sodium PCA, Lactic Acid, organic plum, linden and jasmine extract",
     },
     {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-macro-drop-collar-uk.webp"),
-      alt: "Close-up macro of clear Buudy Sensitive Skin Face and Body Cleanser droplet from pump nozzle against plum silk",
-    },
-    {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-skin-benefits-infographic-uk.webp"),
       alt: "Buudy Sensitive Skin Face and Body Cleanser benefits infographic: dual-use cleanse, pH 4.6-5.0 barrier balance, Sodium PCA hydration and allergen-free scent",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-plum-hand-hold-uk.webp"),
-      alt: "Hand holding Buudy Sensitive Skin Face and Body Cleanser 390ml pump bottle against draped plum silk backdrop",
     },
     {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-botanical-ingredients-uk.webp"),
@@ -65,14 +57,6 @@ export const buudySensitiveSkinCleanser: Product = {
     {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-shower-shelf-uk.webp"),
       alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml on warm travertine shower shelf beside frosted glass UK",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-fluid-texture-uk.webp"),
-      alt: "Lightweight clear hydrating face and body cleanser fluid swirl with delicate micro-bubbles on ivory ceramic UK",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-skin-glow-lifestyle-uk.webp"),
-      alt: "Hydrated calm shoulder and collarbone skin after showering in waffle linen robe",
     },
     {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-how-to-use-infographic-uk.webp"),
@@ -95,14 +79,6 @@ export const buudySensitiveSkinCleanser: Product = {
       alt: "Buudy Sensitive Skin Face and Body Cleanser who is it for infographic: skin concerns, skin types, how to use and showerhead pairing",
     },
     {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-neck-collarbone-portrait-uk.webp"),
-      alt: "Editorial beauty portrait holding Buudy Sensitive Skin Face and Body Cleanser 390ml against sunlit neck and collarbone",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-two-hand-pump-ritual-uk.webp"),
-      alt: "Two hands cradling Buudy Sensitive Skin Face and Body Cleanser 390ml pump bottle in warm sunlit shadows",
-    },
-    {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-mirror-over-shoulder-uk.webp"),
       alt: "Over-the-shoulder bathroom mirror editorial holding Buudy Sensitive Skin Face and Body Cleanser 390ml in warm amber light",
     },
@@ -111,80 +87,20 @@ export const buudySensitiveSkinCleanser: Product = {
       alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml lying diagonally across sunlit travertine bathroom sink ledge",
     },
     {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-macro-clear-fluid-drip-uk.webp"),
-      alt: "Macro close-up of crystal-clear Buudy Sensitive Skin Face and Body Cleanser fluid dripping down white pump shoulder",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-torso-cradle-portrait-uk.webp"),
-      alt: "Minimalist torso-level portrait cradling Buudy Sensitive Skin Face and Body Cleanser 390ml in cupped palms",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-linen-vanity-vignette-uk.webp"),
-      alt: "Sunlit linen tabletop vignette dispensing clear Buudy Sensitive Skin Face and Body Cleanser beside scalloped ceramic plates",
-    },
-    {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-art-book-flatlay-uk.webp"),
       alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml overhead flatlay on open monochrome art book",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-macro-clear-fluid-pour-uk.webp"),
-      alt: "Ultra-tight macro of viscous crystal-clear Buudy Sensitive Skin Face and Body Cleanser pouring over white pump collar",
     },
     {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-smiling-skin-portrait-uk.webp"),
       alt: "Smiling skincare portrait holding Buudy Sensitive Skin Face and Body Cleanser 390ml beside luminous jawline and shoulder",
     },
     {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-hand-gel-swatch-uk.webp"),
-      alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml held above glossy clear hydrating gel swatch on hand",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-two-hand-pump-catch-uk.webp"),
-      alt: "Close-up dispensing a clear glossy dollop of Buudy Sensitive Skin Face and Body Cleanser onto fingertip",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-horizontal-fluid-pour-uk.webp"),
-      alt: "Minimalist studio shot of clear Buudy Sensitive Skin Face and Body Cleanser pouring onto horizontal 390ml pump bottle",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-plum-hand-hold-alt-uk.webp"),
-      alt: "Hand holding Buudy Sensitive Skin Face and Body Cleanser 390ml tilted against solid deep plum studio backdrop",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-crystal-coupe-ribbon-uk.webp"),
-      alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml styled in clear crystal coupe glass with plum satin ribbon on scalloped plates",
-    },
-    {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-diagonal-travertine-flatlay-uk.webp"),
       alt: "Overhead diagonal flatlay of Buudy Sensitive Skin Face and Body Cleanser 390ml on warm beige travertine stone",
     },
     {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-model-collarbone-warm-uk.webp"),
-      alt: "Warm sunlit beauty portrait holding Buudy Sensitive Skin Face and Body Cleanser 390ml near neck and collarbone",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-bottle-over-hand-gel-uk.webp"),
-      alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml held above clear hydrating cleanser gel ribbon on back of hand",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-two-hands-dispensing-ritual-uk.webp"),
-      alt: "Two-hand ritual pressing Buudy Sensitive Skin Face and Body Cleanser pump nozzle releasing a clear droplet",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-manicure-bottle-portrait-uk.webp"),
-      alt: "Olive-manicured hand holding Buudy Sensitive Skin Face and Body Cleanser 390ml against draped warm cream fabric",
-    },
-    {
       src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-front-back-sage-duo-uk.webp"),
       alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml front and back pump bottles side by side on sage-grey stone counter",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-front-uk.webp"),
-      alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml cream-label pump bottle studio front view UK",
-    },
-    {
-      src: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-back-uk.webp"),
-      alt: "Buudy Sensitive Skin Face and Body Cleanser 390ml back label with INCI ingredients and ECOCERT COSMOS Natural symbols UK",
     },
   ],
   gifts: [],
@@ -293,8 +209,8 @@ export const bodyCleanserPageConfig: BathProductConfig = {
   ),
   formulaCopy:
     "Harsh shower gels disrupt skin's acid mantle and leave skin feeling tight before you even step onto the bath mat. Balanced at pH 4.6–5.0 with Coco-Glucoside, Sodium PCA, Lactic Acid, and organic Plum & Linden Flower extracts, this fluid cleanser lifts impurities gently and leaves zero film.",
-  formulaImage: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-fluid-texture-uk.webp"),
-  formulaImageAlt: "Clear lightweight face and body cleanser fluid macro texture with pearlescent bubbles",
+  formulaImage: bodyCleanserAsset("buudy-sensitive-skin-face-body-cleanser-botanical-ingredients-uk.webp"),
+  formulaImageAlt: "Buudy Sensitive Skin Face and Body Cleanser 390ml surrounded by fresh organic plums, linden flowers and jasmine on stone",
   keyActives: [
     {
       tag: "pH 4.6–5",
