@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 
 const SHOWER_HEAD_EXPERT_VIDEO = {
   src: "/videos/shower-head/buudy-filtered-showerhead-dermatology-expert-review-uk.mp4",
-  poster: "/videos/shower-head/buudy-filtered-showerhead-dermatology-expert-review-uk-poster.jpg",
+  poster: "/videos/shower-head/buudy-filtered-showerhead-dermatology-expert-review-uk-poster.jpg?v=2",
   alt: "Doctor and dermatology researcher reviewing how the Buudy 25-stage filtered showerhead reduces chlorine for healthier skin and hair in the UK",
 };
 
