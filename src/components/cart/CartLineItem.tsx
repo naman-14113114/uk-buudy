@@ -234,7 +234,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(184,149,86,0.5)] bg-[rgba(184,149,86,0.12)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--plum)]">
                   <RefreshCw size={11} strokeWidth={2.2} aria-hidden="true" />
-                  {isShowerheadProduct || isMonthlyBathProduct ? "30-day subscription" : `${subDays}-day subscription`}
+                  {isMonthlyBathProduct ? "30-day subscription" : isShowerheadProduct ? "90-day filter subscription" : `${subDays}-day subscription`}
                 </span>
                 <span className="text-[11px] font-medium text-[var(--muted)]">
                   Pause or cancel anytime
@@ -296,7 +296,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
                 {isShowerheadProduct ? (
                   <>
                     Starter bundle <strong>{formatMoney(line.unitPriceCents)}</strong> today, then{" "}
-                    <strong>£84 every 30 days</strong> (filter + shampoo)
+                    <strong>£35 every 90 days</strong> (filter refill only)
                   </>
                 ) : isMonthlyBathProduct ? (
                   <>
@@ -424,10 +424,10 @@ export function CartLineItem({ line }: { line: CartLine }) {
             type="button"
             onClick={() =>
               switchLinePlan(line.productId, {
-                planId: SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+                planId: SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
                 unitPriceCents: 14900,
                 compareAtCents: 29900,
-                subtitle: "Subscription · Includes 1 Extra Filter + Shampoo (400 ml) FREE (£84 every 30 days after)",
+                subtitle: "Filter Subscription · Includes 1 Extra Filter + Shampoo (400 ml) FREE (£35 every 90 days after)",
                 isSubscription: true,
               })
             }

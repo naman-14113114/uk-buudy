@@ -403,12 +403,10 @@ export function buildProductCartLines(product: Product, quantity = 1): CartLine[
         ? "Targeted red and near-infrared light therapy device"
         : isFilterBonus
         ? isShowerSubGift
-          ? "Included FREE with your subscription (£35/mo subscription value)"
+          ? "Included FREE with your filter subscription (£35/90d value)"
           : "Included FREE with your One-Time Purchase (£45 value)"
         : isShampooBonus
-        ? isShowerSubGift
-          ? "Included FREE with your subscription (£49/mo subscription value)"
-          : "Included FREE with your One-Time Purchase (£99 value)"
+        ? "Included FREE with your order (£99 one-time value)"
         : isCleanserBonus
         ? "Included FREE with your One-Time Purchase (£99 value)"
         : `${product.name} free gift unlocked`,
@@ -449,15 +447,15 @@ export function resolveProductVariantForLine(product: Product, line?: CartLine):
     if (inferredSub) {
       return {
         ...product,
-        planId: SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+        planId: SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
         isSubscription: true,
         priceCents: 14900,
         compareAtCents: 29900,
         gifts: SHOWERHEAD_SUBSCRIBE_GIFTS,
         shortDescription:
-          line.subtitle && line.subtitle.includes("£84")
+          line.subtitle && line.subtitle.includes("£35 every 90 days")
             ? line.subtitle
-            : "Subscription · Includes 1 Extra Filter + Shampoo (400 ml) FREE (£84 every 30 days after)",
+            : "Filter Subscription · Includes 1 Extra Filter + Shampoo (400 ml) FREE (£35 every 90 days after)",
       };
     }
 

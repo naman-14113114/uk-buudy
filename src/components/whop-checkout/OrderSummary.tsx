@@ -133,13 +133,13 @@ export function subscriptionPlanInfo(
 function summaryLineSubtitle(planId: string | null, fallback: string): string {
 	if (planId === MASK_BUNDLE_PLAN) return "Cleopatra Edition · Face & Neck Coverage";
 	if (planId === SHOWERHEAD_ONETIME_PLAN) {
-		return "25-Stage Filter · +2 Extra Cartridges (3 Total)";
+		return "25-Stage Filter · +3 Free New Year Gifts (£243 value)";
 	}
 	if (planId === SHOWERHEAD_SUB_45_PLAN) {
-		return "Filter Subscription · +2 FREE Extra Filters (3 Total)";
+		return "Filter Subscription · +1 Extra Filter & Shampoo FREE";
 	}
 	if (planId === SHOWERHEAD_SUB_90_PLAN) {
-		return "Filter Subscription · +2 FREE Extra Filters (3 Total)";
+		return "Filter Subscription · +1 Extra Filter & Shampoo FREE";
 	}
 	if (planId === FILTER_1X_PLAN) {
 		return "1x White 25-Stage Replacement Cartridge (3 Months)";

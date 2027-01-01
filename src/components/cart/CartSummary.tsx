@@ -72,13 +72,13 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
     line.productId === "buudy-sensitive-skin-face-body-cleanser" ||
     line.slug === "buudy-sensitive-skin-face-body-cleanser";
   const isMonthlyBathOnlySub =
-    hasSubscription && subscriptionLines.every((line) => isMonthlyBathLine(line) || isShowerheadLine(line));
+    hasSubscription && subscriptionLines.every(isMonthlyBathLine);
   const isFilterOnlySub =
-    hasSubscription && subscriptionLines.every((line) => !isMonthlyBathLine(line) && !isShowerheadLine(line));
+    hasSubscription && subscriptionLines.every((line) => !isMonthlyBathLine(line));
   const recurringSummary = subscriptionLines
     .map((line) => {
       if (isShowerheadLine(line)) {
-        return "£84 every 30 days";
+        return "£35 every 90 days";
       }
       if (isMonthlyBathLine(line)) {
         return `${formatMoney(line.unitPriceCents)} every 30 days`;
@@ -93,14 +93,15 @@ export function CartSummary({ action = "summary", children }: CartSummaryProps) 
     })
     .join(" + ");
   const firstRecurringDays = subscriptionLines[0]
-    ? isMonthlyBathLine(subscriptionLines[0]) || isShowerheadLine(subscriptionLines[0])
+    ? isMonthlyBathLine(subscriptionLines[0])
       ? "30"
-      : subscriptionLines[0].planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID ||
+      : isShowerheadLine(subscriptionLines[0]) ||
+          subscriptionLines[0].planId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID ||
           subscriptionLines[0].planId === FILTER_SUBSCRIBE_90_PLAN_ID ||
           (subscriptionLines[0].subtitle || "").includes("90")
         ? "90"
         : "45"
-    : "30";
+    : "90";
 
   return (
     <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">

@@ -26,7 +26,7 @@ import {
 import type { Product } from "@/data/products";
 import {
   SHOWERHEAD_ONETIME_PLAN_ID,
-  SHOWERHEAD_SUBSCRIBE_45_PLAN_ID,
+  SHOWERHEAD_SUBSCRIBE_90_PLAN_ID,
 } from "@/lib/checkout";
 import { formatMoney } from "@/lib/money";
 
@@ -47,12 +47,11 @@ const COMPARE_AT_CENTS = 29900;
 
 const FILTER_SUB_CENTS = 3500;
 const FILTER_ONETIME_CENTS = 4500;
-const SHAMPOO_SUB_CENTS = 4900;
 const SHAMPOO_ONETIME_CENTS = 9900;
 const CLEANSER_ONETIME_CENTS = 9900;
-const SUB_RENEWAL_CENTS = FILTER_SUB_CENTS + SHAMPOO_SUB_CENTS; // £84 every 30 days
+const SUB_GIFT_VALUE_CENTS = FILTER_SUB_CENTS + SHAMPOO_ONETIME_CENTS; // £35 + £99 = £134 FREE
 const ONETIME_GIFT_VALUE_CENTS =
-  FILTER_ONETIME_CENTS + SHAMPOO_ONETIME_CENTS + CLEANSER_ONETIME_CENTS; // £243
+  FILTER_ONETIME_CENTS + SHAMPOO_ONETIME_CENTS + CLEANSER_ONETIME_CENTS; // £45 + £99 + £99 = £243 FREE
 
 export function ShowerHeadOfferProvider({
   children,
@@ -66,7 +65,7 @@ export function ShowerHeadOfferProvider({
     return {
       ...showerHeadCartProduct,
       planId: isSubscribe
-        ? SHOWERHEAD_SUBSCRIBE_45_PLAN_ID
+        ? SHOWERHEAD_SUBSCRIBE_90_PLAN_ID
         : SHOWERHEAD_ONETIME_PLAN_ID,
       isSubscription: isSubscribe,
       priceCents: isSubscribe ? SUBSCRIBE_PRICE_CENTS : ONETIME_PRICE_CENTS,
@@ -75,7 +74,7 @@ export function ShowerHeadOfferProvider({
         ? SHOWERHEAD_SUBSCRIBE_GIFTS
         : SHOWERHEAD_ONETIME_GIFTS,
       shortDescription: isSubscribe
-        ? `Subscription · Includes 1 Extra Filter + Shampoo (400 ml) FREE (${formatMoney(SUB_RENEWAL_CENTS, showerHeadCartProduct.currency)} every 30 days after)`
+        ? `Filter Subscription · Includes 1 Extra Filter + Shampoo (400 ml) FREE (${formatMoney(FILTER_SUB_CENTS, showerHeadCartProduct.currency)} every 90 days after)`
         : "One-Time Bundle · Showerhead + 1 Extra Filter + Shampoo (400 ml) + Face & Body Cleanser (390 ml) FREE",
     };
   }, [offerMode]);
@@ -146,7 +145,7 @@ function ColdLifeGiftBar({
           sublabel: "400 ml bottle",
           image: SHOWERHEAD_SHAMPOO_FRONT_IMAGE,
           alt: "Buudy Sensitive Scalp Shampoo 400ml front view",
-          strikeCents: SHAMPOO_SUB_CENTS,
+          strikeCents: SHAMPOO_ONETIME_CENTS,
           unlocked: true,
           eyebrow: "INCLUDED",
         },
@@ -195,23 +194,25 @@ function ColdLifeGiftBar({
       ];
 
   return (
-    <div className="mt-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-5 sm:py-5">
-      <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] text-[var(--gold)]">
-        New Year Gifts
-      </p>
-      <p className="mt-0.5 font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
+    <div className="mt-3.5 rounded-xl border border-[var(--border)] bg-[var(--cream)]/65 px-3 py-3 sm:px-3.5 sm:py-3.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-1">
+        <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] text-[var(--gold)]">
+          New Year Gifts
+        </p>
+        <p className="font-sans text-[11px] font-bold text-[var(--plum)]">
+          {isSubscribe
+            ? `2 of 3 unlocked · ${formatMoney(SUB_GIFT_VALUE_CENTS, currency)} FREE`
+            : `All 3 unlocked · ${formatMoney(ONETIME_GIFT_VALUE_CENTS, currency)} FREE`}
+        </p>
+      </div>
+      <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">
         {isSubscribe
-          ? `Filter + Shampoo unlocked (${formatMoney(SUB_RENEWAL_CENTS, currency)} FREE)`
-          : `All gifts unlocked! ${formatMoney(ONETIME_GIFT_VALUE_CENTS, currency)} in free gifts`}
-      </p>
-      <p className="mt-0.5 text-xs text-[var(--muted)]">
-        {isSubscribe
-          ? "Individual subscription prices waived · Choose One-Time to unlock all 3 free gifts"
-          : "Individual one-time prices waived · Added free at checkout"}
+          ? "Filter subscription price & Shampoo one-time price waived · Choose One-Time for all 3"
+          : "All 3 individual one-time prices waived · Added free at checkout"}
       </p>
 
       {/* ColdLife 3-Node Progress Rail */}
-      <div className="mt-3 flex items-center" aria-hidden="true">
+      <div className="mt-2.5 flex items-center" aria-hidden="true">
         {tiles.map((tile, idx) => (
           <div key={tile.id} className="flex flex-1 items-center">
             {idx > 0 && (
@@ -222,16 +223,16 @@ function ColdLifeGiftBar({
               />
             )}
             <span
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
+              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
                 tile.unlocked
                   ? "border-[var(--plum)] bg-[var(--plum)] text-[var(--cream)]"
                   : "border-[var(--border)] bg-white text-[var(--muted)]"
               }`}
             >
               {tile.unlocked ? (
-                <IconCheck size={12} stroke={3} />
+                <IconCheck size={11} stroke={3} />
               ) : (
-                <IconLock size={11} stroke={2.2} />
+                <IconLock size={10} stroke={2.2} />
               )}
             </span>
             {idx < tiles.length - 1 && (
@@ -246,12 +247,12 @@ function ColdLifeGiftBar({
       </div>
 
       {/* ColdLife 3 Gift Tiles */}
-      <div className="mt-3 grid grid-cols-3 gap-2.5">
+      <div className="mt-2.5 grid grid-cols-3 gap-2">
         {tiles.map((tile) => {
           const inner = (
             <>
               <span
-                className={`absolute right-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded-full shadow-xs ${
+                className={`absolute right-1.5 top-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full shadow-xs ${
                   tile.unlocked
                     ? "bg-[var(--plum)] text-[var(--cream)]"
                     : "border border-[var(--border)] bg-white text-[var(--muted)]"
@@ -265,7 +266,7 @@ function ColdLifeGiftBar({
                 )}
               </span>
 
-              <div className="relative mx-auto aspect-square w-full max-w-[82px] overflow-hidden rounded-lg bg-[#e8e8eb]">
+              <div className="relative mx-auto aspect-square w-full max-w-[78px] overflow-hidden rounded-lg bg-[#e8e8eb]">
                 <Image
                   src={tile.image}
                   alt={tile.alt}
@@ -277,13 +278,13 @@ function ColdLifeGiftBar({
                 />
               </div>
 
-              <span className="mt-2 block text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+              <span className="mt-1.5 block text-[9.5px] font-bold uppercase tracking-wider text-[var(--muted)]">
                 {tile.eyebrow}
               </span>
-              <p className="mt-0.5 text-[11.5px] font-bold leading-tight text-[var(--plum)]">
+              <p className="mt-0.5 text-[11px] font-bold leading-tight text-[var(--plum)]">
                 {tile.title}
               </p>
-              <p className="mt-1 text-[11.5px] leading-none">
+              <p className="mt-1 text-[11px] leading-none">
                 <strong
                   className={`font-bold ${
                     tile.unlocked ? "text-[var(--plum)]" : "text-[var(--muted)]"
@@ -303,9 +304,12 @@ function ColdLifeGiftBar({
               <button
                 key={tile.id}
                 type="button"
-                onClick={onUnlockAllClick}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onUnlockAllClick();
+                }}
                 title="Switch to One Time Purchase to unlock all 3 free gifts"
-                className="relative flex flex-col items-center rounded-xl border border-dashed border-[var(--border)] bg-[var(--cream)]/60 p-2.5 text-center transition hover:border-[var(--plum)]/50 hover:bg-white cursor-pointer"
+                className="relative flex flex-col items-center rounded-xl border border-dashed border-[var(--border)] bg-white/60 p-2 text-center transition hover:border-[var(--plum)]/50 hover:bg-white cursor-pointer"
               >
                 {inner}
               </button>
@@ -315,7 +319,7 @@ function ColdLifeGiftBar({
           return (
             <div
               key={tile.id}
-              className="relative flex flex-col items-center rounded-xl border border-[rgba(58,31,61,0.12)] bg-[rgba(247,241,232,0.55)] p-2.5 text-center"
+              className="relative flex flex-col items-center rounded-xl border border-[rgba(58,31,61,0.12)] bg-white p-2 text-center"
             >
               {inner}
             </div>
@@ -334,7 +338,8 @@ export function ShowerHeadBuyBox() {
   const subscribePrice = formatMoney(SUBSCRIBE_PRICE_CENTS, currency);
   const oneTimePrice = formatMoney(ONETIME_PRICE_CENTS, currency);
   const compareAt = formatMoney(COMPARE_AT_CENTS, currency);
-  const subRenewal = formatMoney(SUB_RENEWAL_CENTS, currency);
+  const filterRefillPrice = formatMoney(FILTER_SUB_CENTS, currency);
+  const subGiftValue = formatMoney(SUB_GIFT_VALUE_CENTS, currency);
   const switchSave = formatMoney(
     ONETIME_PRICE_CENTS - SUBSCRIBE_PRICE_CENTS,
     currency,
@@ -364,30 +369,36 @@ export function ShowerHeadBuyBox() {
         <div className="mt-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 text-xs leading-relaxed text-[var(--muted)]">
           Lock in the {subscribePrice} Filtered Showerhead today with{" "}
           <strong className="font-semibold text-[var(--plum)]">
-            2 FREE gifts ({subRenewal} subscription value)
+            2 FREE gifts ({subGiftValue} value)
           </strong>
-          : 1 extra filter ({formatMoney(FILTER_SUB_CENTS, currency)}) + Sensitive
-          Scalp Shampoo 400 ml ({formatMoney(SHAMPOO_SUB_CENTS, currency)}).
-          Renews at{" "}
+          : 1 extra filter ({filterRefillPrice} refill value) + Sensitive Scalp
+          Shampoo 400 ml ({formatMoney(SHAMPOO_ONETIME_CENTS, currency)} one-time
+          value — not a subscription). Only your filter auto-renews at{" "}
           <strong className="font-semibold text-[var(--plum)]">
-            {subRenewal} every 30 days
+            {filterRefillPrice} every 90 days
           </strong>{" "}
           — pause, skip, or cancel anytime.
         </div>
       )}
 
-      {/* Stacked Vertical Offer Radio Cards (Subscribe & Save on top, One Time Purchase below) */}
+      {/* Stacked Vertical Offer Radio Cards with NEW YEAR GIFTS Inside Active Container */}
       <div
         role="radiogroup"
         aria-label="Purchase offer type"
         className="mt-2.5 flex flex-col gap-2.5"
       >
-        {/* Option 1: Subscribe & Save */}
-        <button
-          type="button"
+        {/* Option 1: Subscribe & Save (Filter ONLY — £35 every 90 days) */}
+        <div
           role="radio"
+          tabIndex={0}
           aria-checked={offerMode === "subscribe"}
           onClick={() => setOfferMode("subscribe")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setOfferMode("subscribe");
+            }
+          }}
           className={`relative w-full rounded-2xl p-4 sm:p-5 text-left transition-all cursor-pointer ${
             offerMode === "subscribe"
               ? "border-2 border-[var(--plum)] bg-[var(--card)] shadow-sm"
@@ -408,7 +419,7 @@ export function ShowerHeadBuyBox() {
               )}
             </span>
             <span className="font-sans text-sm sm:text-base font-bold text-[var(--plum)]">
-              Showerhead + Filter &amp; Shampoo Subscription
+              Showerhead + Filter Subscription
             </span>
           </div>
 
@@ -427,22 +438,34 @@ export function ShowerHeadBuyBox() {
           <p className="mt-2 pl-6 text-xs sm:text-sm text-[var(--plum)] font-medium leading-snug">
             Then{" "}
             <strong className="font-bold text-[var(--plum)]">
-              {subRenewal} every 30 days
+              {filterRefillPrice} every 90 days
             </strong>{" "}
             <span className="text-[11.5px] font-normal text-[var(--muted)]">
-              ({formatMoney(FILTER_SUB_CENTS, currency)} filter +{" "}
-              {formatMoney(SHAMPOO_SUB_CENTS, currency)} shampoo) · Pause or
-              cancel anytime
+              (filter refill only · pause or cancel anytime)
             </span>
           </p>
-        </button>
+
+          {offerMode === "subscribe" && (
+            <ColdLifeGiftBar
+              mode="subscribe"
+              currency={currency}
+              onUnlockAllClick={() => setOfferMode("one-time")}
+            />
+          )}
+        </div>
 
         {/* Option 2: One Time Purchase */}
-        <button
-          type="button"
+        <div
           role="radio"
+          tabIndex={0}
           aria-checked={offerMode === "one-time"}
           onClick={() => setOfferMode("one-time")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setOfferMode("one-time");
+            }
+          }}
           className={`relative w-full rounded-2xl p-4 sm:p-5 text-left transition-all cursor-pointer ${
             offerMode === "one-time"
               ? "border-2 border-[var(--plum)] bg-[var(--card)] shadow-sm"
@@ -480,10 +503,18 @@ export function ShowerHeadBuyBox() {
           </div>
 
           <p className="mt-2 pl-6 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
-            Filtered showerhead (with 1 installed filter) + all 3 free gifts
-            below. No subscription.
+            Filtered showerhead (with 1 installed filter) + all 3 free gifts.
+            No subscription.
           </p>
-        </button>
+
+          {offerMode === "one-time" && (
+            <ColdLifeGiftBar
+              mode="one-time"
+              currency={currency}
+              onUnlockAllClick={() => setOfferMode("one-time")}
+            />
+          )}
+        </div>
       </div>
 
       {/* ColdLife-Style Switch & Save Nudge Card when One-Time selected */}
@@ -500,8 +531,8 @@ export function ShowerHeadBuyBox() {
               </span>
             </p>
             <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">
-              Get 1 extra filter + Shampoo (400 ml) free, then {subRenewal}{" "}
-              every 30 days.
+              Get 1 extra filter + Shampoo (400 ml) free, then{" "}
+              {filterRefillPrice} every 90 days (filter refill only).
             </p>
           </div>
           <button
@@ -521,13 +552,6 @@ export function ShowerHeadBuyBox() {
           ctaPriceLabel={activeCtaPrice}
         />
       </div>
-
-      {/* ColdLife-Style 3-Tile Free Gifts Bar — Below Add to Cart */}
-      <ColdLifeGiftBar
-        mode={offerMode}
-        currency={currency}
-        onUnlockAllClick={() => setOfferMode("one-time")}
-      />
     </div>
   );
 }

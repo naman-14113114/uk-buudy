@@ -83,7 +83,7 @@ export const SHOWERHEAD_SUBSCRIBE_GIFTS: Product["gifts"] = [
     id: "buudy-shampoo-bonus",
     label: "Free Gift",
     name: "Buudy Sensitive Scalp Shampoo (400 ml)",
-    valueCents: 4900,
+    valueCents: 9900,
     image: SHOWERHEAD_SHAMPOO_FRONT_IMAGE,
     href: "/products/buudy-sensitive-scalp-shampoo",
   },

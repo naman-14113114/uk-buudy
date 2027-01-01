@@ -129,7 +129,7 @@ export function resolveWhopPlanIdForLine(line: CheckoutLine): string | null {
 
   if (canonical === "buudy-shower-head" || canonical === "buudy-filtered-showerhead") {
     if (sub.includes("subscription")) {
-      return sub.includes("90") ? SHOWERHEAD_SUBSCRIBE_90_PLAN_ID : SHOWERHEAD_SUBSCRIBE_45_PLAN_ID;
+      return SHOWERHEAD_SUBSCRIBE_90_PLAN_ID;
     }
     return SHOWERHEAD_ONETIME_PLAN_ID;
   }
@@ -266,10 +266,7 @@ export function buildWhopCheckoutUrlForLines(
       sub.includes("subscription")
     ) {
       checkout.searchParams.set("offer", "subscribe");
-      checkout.searchParams.set(
-        "frequency",
-        resolvedId === SHOWERHEAD_SUBSCRIBE_90_PLAN_ID || sub.includes("90") ? "90d" : "45d",
-      );
+      checkout.searchParams.set("frequency", "90d");
     } else if (sub.includes("one-time") || resolvedId === SHOWERHEAD_ONETIME_PLAN_ID) {
       checkout.searchParams.set("offer", "one-time");
     }
